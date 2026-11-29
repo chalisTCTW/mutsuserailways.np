@@ -5046,5 +5046,11 @@ window.HK_I18N_DICT = {
 "高架橋下的初海一番通與兩旁店家": ["高架下の初海一番通と両側の店", "Hatsumi Ichiban-dori and its shops beneath the viaduct"],
 "高架橋下的老街": ["高架下の古い通り", "The old street under the viaduct"],
 "初海市一番通": ["初海市一番通", "Ichiban-dori, Hatsumi City"],
-"初海市": ["初海市", "Hatsumi City"]
+"初海市": ["初海市", "Hatsumi City"],
+"平倉市咲海地區的城鎮中心，也是花川本線北段沿線的主要車站。": ["平倉市咲海地区の中心で、花川本線北部の主要駅です。", "The town centre of the Seiumi area of Heikura City and a major station on the northern Hanakawa Main Line."],
+"御笠市的中心車站。特急スーパーしらたか從松澤國際空港、東平倉一車直達，花川本線也從這裡繼續開往照宮、鷹田；站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅。特急スーパーしらたかが松沢国際空港・東平倉から乗り換えなしで結び、花川本線はここから照宮・鷹田へと延びています。駅前には市役所・商店街・バスターミナルがあり、天照地方の玄関口です。", "The central station of Mikasa City. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the Hanakawa Main Line continues on to Terunomiya and Takada. City Hall, a shopping street and the bus terminal are by the station — the gateway to the Tensho Region."],
+"初海市的中央車站，也是鷹田～千瀨初海營運移管後花川本線的新終點。初海市是天照地方的直隸市，人口二十多萬，特急スーパーしらたか、特急しらたか與花川本線普通都以這裡為起訖站。": ["初海市の中央駅で、鷹田〜千瀬初海の営業移管後、花川本線の新しい終点です。初海市は天照地方の直轄市で、人口は二十数万人。特急スーパーしらたか、特急しらたか、花川本線普通がここを起終点としています。", "The central station of Hatsumi and the new terminus of the Hanakawa Main Line since the Takada–Chise-Hatsumi section was transferred to Hikarise Urban Railway. Hatsumi, a directly governed city in the Tensho Region with over 200,000 residents, is where the Limited Express Super Shirataka, the Limited Express Shirataka and Hanakawa Main Line local trains start and end."],
+"特急スーパーしらたか　登場　延長運轉至御笠市，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　御笠市まで延長運転、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: service extended to Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
+"特急スーパーしらたか 登場 延長運轉至御笠市，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　御笠市まで延長運転、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: service extended to Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
+"月台另一側就是河面和對岸的山林；傍晚時分夕陽映在河面上，方格月台被染成金色，是花川本線北段最受歡迎的拍照地點。": ["ホームの向こうは川面と対岸の山並み。夕方には夕日が川面に映り、市松模様のホームが金色に染まる、花川本線北部でいちばん人気の撮影スポットです。", "Beyond the platform lie the river and wooded hills; at sunset the light on the water turns the checkered platform gold, making it the most popular photo spot on the northern Hanakawa Main Line."]
 };
