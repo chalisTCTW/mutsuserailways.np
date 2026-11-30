@@ -42,6 +42,12 @@
    "zh": "天照地方",
    "ja": "天照地方",
    "en": "Tensho Region"
+  },
+  {
+   "id": "sense",
+   "zh": "千瀨地方",
+   "ja": "千瀬地方",
+   "en": "Sense Region"
   }
  ],
  "districts": [
@@ -323,7 +329,7 @@
   },
   {
    "id": "hatsumi",
-   "region": "tensho",
+   "region": "sense",
    "zh": "初海市",
    "ja": "初海市",
    "en": "Hatsumi City",
@@ -331,6 +337,30 @@
     "zh": "初海市",
     "ja": "初海市",
     "en": "Hatsumi City"
+   }
+  },
+  {
+   "id": "otori",
+   "region": "sense",
+   "zh": "音織市",
+   "ja": "音織市",
+   "en": "Otori City",
+   "full": {
+    "zh": "音織市",
+    "ja": "音織市",
+    "en": "Otori City"
+   }
+  },
+  {
+   "id": "hatama",
+   "region": "sense",
+   "zh": "千瀨端間街",
+   "ja": "千瀬端間街",
+   "en": "Sense-Hatama Gai",
+   "full": {
+    "zh": "千瀨端間街",
+    "ja": "千瀬端間街",
+    "en": "Sense-Hatama Gai"
    }
   }
  ],
@@ -438,7 +468,13 @@
   "井上追分": "hatsumi",
   "栗田": "kurita",
   "紫市工業団地": "murasaki",
-  "船井大島城跡前": "kurita"
+  "船井大島城跡前": "kurita",
+  "音織": "otori",
+  "小仁浦": "otori",
+  "千瀨端間": "hatama",
+  "香崎": "hatsumi",
+  "千瀨鹿部": "hatsumi",
+  "北初海": "hatsumi"
  },
  "transfer": [
   "みつせ",
