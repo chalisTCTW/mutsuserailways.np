@@ -84,8 +84,44 @@
     }
     return false;
   }
+  /** 2.21.2：高速鉄道的直線虛線如果跟一般路線重疊一段（例：新光瀨～新勝守跟白藏山線在古道みどり野～新勝守疊在一起），
+   *  就整段往旁邊平移 14px（避開車站那一側），兩端用 45° 短斜線接回車站。 */
+  function avoidRailOverlap(hs, rail, pos) {
+    const pts0 = pos ? [...pos.values()].map(v => [v.x, v.y]) : [];
+    const near = (A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy || 1; return pts0.filter(p => { const t = ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / L2; if (t <= 0.02 || t >= 0.98) return false; return Math.hypot(A[0] + dx * t - p[0], A[1] + dy * t - p[1]) < 10; }).length; };
+    const segs = rail.flatMap(p => p.pts.slice(1).map((q, i) => [p.pts[i], q]));
+    const overlap = (A, B) => {
+      const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy); if (L < 1) return 0;
+      const ux = dx / L, uy = dy / L; let tot = 0;
+      for (const [P, Q] of segs) {
+        const d1 = Math.abs((P[0] - A[0]) * uy - (P[1] - A[1]) * ux), d2 = Math.abs((Q[0] - A[0]) * uy - (Q[1] - A[1]) * ux);
+        if (d1 > 4 || d2 > 4) continue;
+        const t1 = (P[0] - A[0]) * ux + (P[1] - A[1]) * uy, t2 = (Q[0] - A[0]) * ux + (Q[1] - A[1]) * uy;
+        tot += Math.max(0, Math.min(L, Math.max(t1, t2)) - Math.max(0, Math.min(t1, t2)));
+      }
+      return tot;
+    };
+    return hs.map(h => {
+      if (h.walk || h.pts.length !== 2) return h;
+      const [A, B] = h.pts; if (overlap(A, B) < 16) return h;
+      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, o = 14;
+      let best = null;
+      [1, -1].forEach(sg => {
+        const nx = -uy * o * sg, ny = ux * o * sg, A2 = [A[0] + ux * o + nx, A[1] + uy * o + ny], B2 = [B[0] - ux * o + nx, B[1] - uy * o + ny];
+        const c = overlap(A2, B2) + 100 * near(A2, B2);
+        if (!best || c < best.c) best = { c, pts: [A, A2, B2, B] };
+      });
+      return Object.assign({}, h, { pts: best.pts });
+    });
+  }
   function layoutHsPaths(H, pos) {
-    const all = (H.hsEdges || []).filter(e => e.a !== e.b && pos.has(e.a) && pos.has(e.b) && !hsChordCovered(H.adj, e.a, e.b) && !hsChordCovered(H.adj, e.b, e.a));
+    /* 2.21.2：站外步行轉乘（walk）不參與方向分配——它只是很短的連結，以前會佔走分歧站的一個方向，害主線被迫繞彎 */
+    const ok = e => e.a !== e.b && pos.has(e.a) && pos.has(e.b) && !hsChordCovered(H.adj, e.a, e.b) && !hsChordCovered(H.adj, e.b, e.a);
+    const walks = (H.hsEdges || []).filter(e => e.walk && ok(e)).map(e => ({ a: e.a, b: e.b, pts: [[pos.get(e.a).x, pos.get(e.a).y], [pos.get(e.b).x, pos.get(e.b).y]], walk: true }));
+    return layoutHsMain(H, pos).concat(walks);
+  }
+  function layoutHsMain(H, pos) {
+    const all = (H.hsEdges || []).filter(e => !e.walk && e.a !== e.b && pos.has(e.a) && pos.has(e.b) && !hsChordCovered(H.adj, e.a, e.b) && !hsChordCovered(H.adj, e.b, e.a));
     const ids = [...new Set(all.flatMap(e => [e.a, e.b]))];
     const vidx = new Map(ids.map((id, i) => [id, i]));
     const n = ids.length, m = all.length;
@@ -97,6 +133,11 @@
     const dirOf = new Array(m).fill(-1);
     const dirFrom = (k, v) => dirOf[k] < 0 ? -1 : (E[k].i === v ? dirOf[k] : (dirOf[k] + 4) % 8);
     const setFrom = (k, v, d) => { dirOf[k] = E[k].i === v ? d : (d + 4) % 8; };
+    { // 2.21.2：指定某段高速鉄道從哪一站往哪個方向出發：CFG.mapHsDir { '甲>乙': 方向 }
+      const CFGX = (root.HK && root.HK.CFG) || root.HK_CONFIG || {}, fd = H._hsDir || CFGX.mapHsDir || {};
+      const zh = i => (H.stById[ids[i]] || {}).zh;
+      E.forEach((e, k) => { const f1 = fd[zh(e.i) + '>' + zh(e.j)], f2 = fd[zh(e.j) + '>' + zh(e.i)]; if (f1 != null) setFrom(k, e.i, f1); else if (f2 != null) setFrom(k, e.j, f2); });
+    }
     const B = 2.5;
     const turnCost = t => t < 0.5 ? 0 : t < 1.5 ? B : t < 2.5 ? 2.5 * B : t < 3.5 ? 6 * B : 12 * B;
     // 分歧站（含「高速鉄道有停＋一般路網轉乘」節點）：每條線分到不同方向，順序不變（跟 layoutOnce 步驟 1 相同）
@@ -148,7 +189,8 @@
     for (let k = 0; k < m; k++) if (dirOf[k] < 0) dirOf[k] = Math.round(geo[k]) % 8;
     return E.map((e, k) => {
       const A = [pos.get(ids[e.i]).x, pos.get(ids[e.i]).y], Bp = [pos.get(ids[e.j]).x, pos.get(ids[e.j]).y];
-      return { a: all[k].a, b: all[k].b, pts: decompose(A, Bp, dirOf[k]), walk: !!all[k].walk };
+      const vx = Bp[0] - A[0], vy = Bp[1] - A[1], al = DIRS8.some(u => Math.abs(vx * u[1] - vy * u[0]) < 2.5 && vx * u[0] + vy * u[1] > 0);   // 2.21.2：兩站剛好在 8 方向上，就直接拉直線
+      return { a: all[k].a, b: all[k].b, pts: al ? [A, Bp] : decompose(A, Bp, dirOf[k]), walk: !!all[k].walk };
     });
   }
 
@@ -638,7 +680,19 @@
     let maxX = 0, maxY = 0;
     posMap.forEach(v => { maxX = Math.max(maxX, v.x); maxY = Math.max(maxY, v.y); });
     paths.forEach(p => p.pts.forEach(q => { maxX = Math.max(maxX, q[0]); maxY = Math.max(maxY, q[1]); }));
-    const hsPaths = layoutHsPaths(H, posMap);
+    /* 2.21.2：只有高速鉄道停的車站（一般路網沒有連線）可以照設定對齊到別站：{ 站: { x: '對齊 x 的站', y: '對齊 y 的站', dx, dy } } */
+    {
+      const CFGX = (root.HK && root.HK.CFG) || root.HK_CONFIG || {}, place = opts.hsPlace || CFGX.mapHsPlace || {};
+      const byZh = new Map(st.map((s, i) => [s.zh, i]));
+      Object.keys(place).forEach(zh => {
+        const i = byZh.get(zh); if (i == null || adj[i].length) return;
+        const c = place[zh], v = posMap.get(st[i].id), ref = n => { const j = byZh.get(n); return j == null ? null : posMap.get(st[j].id); };
+        const rx = c.x ? ref(c.x) : null, ry = c.y ? ref(c.y) : null;
+        if (rx) v.x = rx.x; if (ry) v.y = ry.y;
+        v.x += c.dx || 0; v.y += c.dy || 0;
+      });
+    }
+    const hsPaths = avoidRailOverlap(layoutHsPaths(H, posMap), paths, posMap);
     hsPaths.forEach(hp2 => hp2.pts.forEach(q => { maxX = Math.max(maxX, q[0]); maxY = Math.max(maxY, q[1]); }));
     const R = { pos: posMap, paths, hsPaths, width: maxX + PAD, height: maxY + PAD, grid: GRID, v3: true };
     return Object.assign(R, v3Diag(H, R));

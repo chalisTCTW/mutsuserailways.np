@@ -150,12 +150,16 @@ window.HK_CONFIG = {
   // 2.21.0：路線圖的線形固定（只給方向，不固定位置）：[null, null, 方向] 或 [null, null, { 鄰站: 方向 }]。方向 0＝右、2＝下、4＝左、5＝左上、6＝上。
   // data/layout.json 的 override 有寫同一站時以 layout.json 為準。
   mapPins: {
-    '鷹田': [null, null, { '*': 5, '井上': 5, '鷹田団地前': 2 }],
+    '鷹田': [null, null, 2],
     '井上': [null, null, 5], '四万': [null, null, 5], '井上追分': [null, null, 5],
     '千瀨初海': [null, null, 4],
     '北初海': [null, null, 5], '千瀨鹿部': [null, null, 5], '香崎': [null, null, 5], '千瀨端間': [null, null, 5], '小仁浦': [null, null, 5],
     '音織': [null, null, 6],
+    '鷹田団地前': [null, null, 2], '佐日原': [null, null, 2], '綾野': [null, null, 2], '照宮': [null, null, 2], '雲中瀬': [null, null, 2], '南雲中瀬': [null, null, 2],
   },
+  // 2.21.2：高速鉄道。只停高速鉄道的車站可以對齊別站的 x／y（dx、dy 是再偏移的 px）；mapHsDir 指定某段從哪站往哪個方向出發。
+  mapHsPlace: { '新光瀨': { x: '新勝守' }, '花宮天照': { x: '照宮', y: '照宮', dx: -96 }, '咲海': { x: '花宮天照' } },
+  mapHsDir: { '新勝守>新光瀨': 6, '新光瀨>東平倉': 7 },
   // 2.21.0：站名放大加粗的大站
   mapMajorStations: ['みつせ', '東平倉', '戸宮', '谷山', '名島港', '新勝守', '紫市', '松沢国際空港', '御笠市', '千瀨初海', '音織', '汐崎'],
   // 2.21.0：近郊路線圖的範圍。center 往外走到 bounds 為止；bounds 外面還有路線時畫箭頭寫「往○○方向」。

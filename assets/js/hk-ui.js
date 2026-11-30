@@ -324,7 +324,8 @@
         const P = e.pts;
         for (let k = 0; k + 1 < P.length; k++) { const len = Math.hypot(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]); (segsBy.get(ls[0]) || segsBy.set(ls[0], []).get(ls[0])).push({ a: P[k], b: P[k + 1], len, bw: bundle[e.i] || 4 }); }
       });
-      const nb = [];
+      const nb = [], hsPt = [];
+      (L.hsPaths || []).forEach(h => { for (let k = 0; k + 1 < h.pts.length; k++) { const A = h.pts[k], B = h.pts[k + 1], n = Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / 6); for (let j = 0; j <= n; j++) hsPt.push([A[0] + (B[0] - A[0]) * j / n, A[1] + (B[1] - A[1]) * j / n]); } });
       LMD.LINES.forEach(ln => {
         const sg = (segsBy.get(ln.id) || []).sort((x, y) => y.len - x.len); if (!sg.length) return;
         const total = sg.reduce((t, x) => t + x.len, 0), want = total > 1600 ? 2 : 1, fs = 12, tw = textW(ln.zh, fs) + 8, th = fs + 4, got = [];
@@ -341,6 +342,7 @@
             let pen = 0;
             boxes.forEach(b => { if (overlap(bx, b)) pen += 100; });
             nb.forEach(b => { if (overlap(bx, b)) pen += 100; });
+            if (hsPt.some(pt => pt[0] > bx.x - 2 && pt[0] < bx.x + bx.w + 2 && pt[1] > bx.y - 2 && pt[1] < bx.y + bx.h + 2)) pen += 100;
             pts.forEach(pt => { if (pt[0] > bx.x - 6 && pt[0] < bx.x + bx.w + 6 && pt[1] > bx.y - 6 && pt[1] < bx.y + bx.h + 6) pen += 40; });
             if (got.some(q => Math.hypot(q[0] - cx, q[1] - cy) < 500)) pen += 1000;
             if (!best || pen < best.pen) best = { pen, cx, cy, bx };
