@@ -75,6 +75,7 @@ window.HK_CONFIG = {
       { line: '白藏山線', a: '新勝守', b: '本磯島' },
       { line: '上羽本線', a: '新勝守', b: '汐崎' },
       { line: '松歲線', a: '東松沢', b: '松沢国際空港' },
+      { line: '花川本線', a: '滝井川', b: '音織' },
       { line: '高速鉄道', all: true }
     ],
     // 人工櫃台（自動售票機＝所有車站）
@@ -146,4 +147,17 @@ window.HK_CONFIG = {
   mapWildCodes: ['MTS', 'HIK'],
   stationAlias: { '五原千歳': '五原千歲' },
   mapDefaultMode: { map: 'B', home: 'B', live: 'A' },
+  // 2.21.0：路線圖的線形固定（只給方向，不固定位置）：[null, null, 方向] 或 [null, null, { 鄰站: 方向 }]。方向 0＝右、2＝下、4＝左、5＝左上、6＝上。
+  // data/layout.json 的 override 有寫同一站時以 layout.json 為準。
+  mapPins: {
+    '鷹田': [null, null, { '*': 5, '井上': 5, '鷹田団地前': 2 }],
+    '井上': [null, null, 5], '四万': [null, null, 5], '井上追分': [null, null, 5],
+    '千瀨初海': [null, null, 4],
+    '北初海': [null, null, 5], '千瀨鹿部': [null, null, 5], '香崎': [null, null, 5], '千瀨端間': [null, null, 5], '小仁浦': [null, null, 5],
+    '音織': [null, null, 6],
+  },
+  // 2.21.0：站名放大加粗的大站
+  mapMajorStations: ['みつせ', '東平倉', '戸宮', '谷山', '名島港', '新勝守', '紫市', '松沢国際空港', '御笠市', '千瀨初海', '音織', '汐崎'],
+  // 2.21.0：近郊路線圖的範圍。center 往外走到 bounds 為止；bounds 外面還有路線時畫箭頭寫「往○○方向」。
+  mapSuburb: { center: 'みつせ', bounds: ['上羽神別', '天鳥崎中央', '十万浦市', '咲海研究学園都市', '松沢国際空港', '滝井川'] },
 };

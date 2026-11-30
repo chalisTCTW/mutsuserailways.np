@@ -12,6 +12,7 @@
   'use strict';
   const GRID = 12, SQ = Math.SQRT1_2;
   const DIRS8 = [[1, 0], [SQ, SQ], [0, 1], [-SQ, SQ], [-1, 0], [-SQ, -SQ], [0, -1], [SQ, -SQ]];
+  const hasXY = o => Array.isArray(o) && Number.isFinite(o[0]) && Number.isFinite(o[1]);   // 2.21.0：override 可以只給方向（[null, null, 方向]），位置照算
   const angIdx = (dx, dy) => { const a = Math.atan2(dy, dx) / (Math.PI / 4); return ((a % 8) + 8) % 8; };
   const cdiff = (a, b) => { let d = Math.abs(a - b) % 8; return d > 4 ? 8 - d : d; };
   function segDist(px, py, ax, ay, bx, by) {
@@ -232,7 +233,7 @@
     const sc0 = med(Lt) / med(E.map(e => e.real)) * prm.pull;              // 位置牽引用的全域縮放
     const p0 = st.map(s => [(s.x - minx) * sc0 + PAD, (s.z - minz) * sc0 + PAD]);
     const ov = opts.override || {}, fixed = new Map();
-    st.forEach((s, i) => { if (ov[s.zh]) fixed.set(i, [ov[s.zh][0] * GRID, ov[s.zh][1] * GRID]); });
+    st.forEach((s, i) => { if (hasXY(ov[s.zh])) fixed.set(i, [ov[s.zh][0] * GRID, ov[s.zh][1] * GRID]); });
     const ml = new Array(m).fill(1);
     let p = null;
     for (let iter = 0; iter < 8; iter++) {
@@ -411,7 +412,7 @@
     const geoDir = E.map(e => angIdx(st[e.j].x - st[e.i].x, st[e.j].z - st[e.i].z));
 
     const fixed = new Set(), ov = opts.override || {};
-    st.forEach((s, i) => { if (ov[s.zh]) { pos[i] = [ov[s.zh][0], ov[s.zh][1]]; fixed.add(i); } });
+    st.forEach((s, i) => { if (hasXY(ov[s.zh])) { pos[i] = [ov[s.zh][0], ov[s.zh][1]]; fixed.add(i); } });
 
     // 地理上最近的鄰居（相對位置保持的對象）
     const K = 6, nb = [];
@@ -594,15 +595,16 @@
 
     const Lt = E.map((e, k) => Math.max(P.target * 0.55, Math.hypot(hp[e.j][0] - hp[e.i][0], hp[e.j][1] - hp[e.i][1])));
     const ov = opts.override || {}, fx = new Map();
-    st.forEach((s, i) => { if (ov[s.zh]) fx.set(i, [ov[s.zh][0] * GRID, ov[s.zh][1] * GRID]); });
+    st.forEach((s, i) => { if (hasXY(ov[s.zh])) fx.set(i, [ov[s.zh][0] * GRID, ov[s.zh][1] * GRID]); });
     const N = Array.from({ length: 2 * n }, () => new Float64Array(2 * n)), b = new Float64Array(2 * n);
     const add = (cols, coef, rhs, w) => {
       for (let a = 0; a < cols.length; a++) { b[cols[a]] += w * w * coef[a] * rhs; for (let c = 0; c < cols.length; c++) N[cols[a]][cols[c]] += w * w * coef[a] * coef[c]; }
     };
+    const pinE = k => (ovd[st[E[k].i].zh] && ovd[st[E[k].i].zh].length > 2) || (ovd[st[E[k].j].zh] && ovd[st[E[k].j].zh].length > 2) ? 10 : 1;   // 2.21.0：有指定方向的線，方向約束加重
     E.forEach((e, k) => {
       const c = chord[k], nx = -c.cy, ny = c.cx;
-      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [nx, ny, -nx, -ny], 0, P.wn);
-      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [c.cx, c.cy, -c.cx, -c.cy], Lt[k], P.wl);
+      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [nx, ny, -nx, -ny], 0, P.wn * pinE(k));
+      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [c.cx, c.cy, -c.cx, -c.cy], Lt[k], P.wl * pinE(k));
     });
     for (let i = 0; i < n; i++) {
       const f = fx.get(i), w = f ? 30 : P.lam, tg = f || hp[i];

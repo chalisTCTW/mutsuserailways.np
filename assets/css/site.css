@@ -865,7 +865,9 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap.dim .ln-name { opacity: .35; }
 .rmap.dim .hs-line { opacity: .3; }
 .rmap.dim .hs-line.on { opacity: 1; stroke-width: 4; }
-.mapmode { display: inline-flex; margin: 8px 8px 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; position: relative; z-index: 2; }
+.mapmode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 8px 0; position: relative; z-index: 2; }
+.mapmode .mmgrp { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.mapmode .mmhint { font-size: 12px; color: var(--mut, #6b7280); }
 .mapmode button { border: 0; background: transparent; padding: 6px 14px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
 .mapmode button[aria-pressed="true"] { background: var(--g1); color: #fff; }
 .maplegend .rc.light { box-shadow: inset 0 0 0 1px #7d8790; }
@@ -873,3 +875,15 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .jr-map summary { cursor: pointer; font-size: 14px; color: var(--g1); }
 .jr-mapbox { margin-top: 8px; border-radius: 10px; overflow: hidden; }
 .jr-mapbox .rmap { max-height: 420px; min-width: 0 !important; }
+
+/* 2.21.0：路線圖縮放、大站站名、近郊圖的方向箭頭 */
+.mapzwrap { position: relative; }
+.mapzwrap.zoomed .rmap { cursor: grab; }
+.mapzwrap.dragging .rmap { cursor: grabbing; }
+.mapzoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+.mapzoom button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.94); font-size: 17px; line-height: 1; color: var(--ink); cursor: pointer; }
+.mapzoom button:hover { background: #fff; color: var(--g1); }
+.rmap .st-name.major { font-size: 16px; font-weight: 700; }
+.rmap .stub-arrow { fill: #7d8790; }
+.rmap .stub-name { font: 600 12px var(--font); fill: #55606b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 720px) { .mapmode .mmhint { display: none; } }

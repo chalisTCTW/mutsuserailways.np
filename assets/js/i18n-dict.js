@@ -5064,4 +5064,9 @@ window.HK_I18N_DICT = {
 "音織市": ["音織市", "Otori City"],
 "千瀨端間街": ["千瀬端間街", "Sense-Hatama Gai"],
 "千瀨地方": ["千瀬地方", "Sense Region"],
+"全域": ["全域", "Whole network"],
+"近郊": ["近郊", "Suburban area"],
+"縮放：Ctrl＋滾輪、雙擊或兩指；放大後可拖曳": ["拡大縮小：Ctrl＋ホイール、ダブルクリックまたは2本指。拡大後はドラッグで移動できます", "Zoom: Ctrl + wheel, double-click or pinch; drag to move when zoomed in"],
+"顯示方式": ["表示方法", "Display"],
+"範圍": ["範囲", "Area"],
 };

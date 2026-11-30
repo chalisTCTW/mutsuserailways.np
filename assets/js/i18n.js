@@ -90,6 +90,8 @@
     if ((r = /^(.+?) → (.+)$/.exec(t))) { const a = lookup(r[1]), b = lookup(r[2]); if (a != null || b != null) return (a != null ? a : r[1]) + ' → ' + (b != null ? b : r[2]); }
     // 1.1.2：起訖站選單裡「站名　*高速鉄道」這個標記——站名部分跟其他地方一樣用站名對照表翻，標記本身固定後綴。
     // 注意：這裡的 t 是已經 norm() 過的字串，原本的全形空格已經被 norm() 收成半形空格，所以這裡要比對半形空格。
+    // 2.21.0：近郊路線圖的「往○○方向」
+    if ((r = /^往(.+)方向$/.exec(t))) { const a = tr(r[1]); return lang === 'en' ? `To ${a}` : `${a}方面`; }
     if ((r = /^(.+?) \*高速鉄道$/.exec(t))) { const a = lookup(r[1]); const tag = lang === 'en' ? '*High-Speed Rail' : '*高速鉄道'; return (a != null ? a : r[1]) + '　' + tag; }
     return null;
   }

@@ -55,7 +55,7 @@
   /** 版面：每次載入都依目前路網重算。順序：(1) 版面檔 data/layout.json 的 recipe 與目前路網指紋相同 → 直接重現（毫秒）；
    *  (2) 瀏覽器快取（localStorage）有同一指紋的 recipe → 重現；(3) 即時搜尋（約 1～2 秒）並存入快取。路網一更新，指紋就變，一定重算。 */
   function computeLayout(H) {
-    const key = netKey(H), c = H.layoutCache, ov = (c && c.override) || {};
+    const key = netKey(H), c = H.layoutCache, CFP = (root.HK && root.HK.CFG) || root.HK_CONFIG || {}, ov = Object.assign({}, CFP.mapPins || {}, (c && c.override) || {});
     const LS = 'hk-layout4-' + key;       // 第四版快取：舊版（即時搜尋、受裝置速度影響）存的粗糙結果不再沿用
     const tryRecipe = r => { try { const L = root.HK.map.layout(H, { override: ov, recipe: r }); return L; } catch (e) { return null; } };
     if (c && c.version === 3 && c.key === key && c.recipe) { const L = tryRecipe(c.recipe); if (L) return L; }
@@ -266,11 +266,14 @@
     const overlapPad = (a, b) => !(a.x + a.w + LM <= b.x || b.x + b.w + LM <= a.x || a.y + a.h + LM <= b.y || b.y + b.h + LM <= a.y);
     const order = [...H.stations].sort((a, b) => (H.adj.get(b.id).length - H.adj.get(a.id).length));
     const labelPos = new Map();
+    const MAJ = new Set(CFGX.mapMajorStations || []);
     for (const st of order) {
+      if (!L.pos.get(st.id)) continue;
+      const FSi = MAJ.has(st.zh) ? FS + 3 : FS;
       const q = L.pos.get(st.id), cstr = H.codeText ? H.codeText(st.id) : '',
         /* 2.4.0：站名寬度要抓寬一點。車站編號那一段是等寬字體（比 textW 的 0.56em 估計值寬），
          * 估太窄會讓避讓誤以為放得下，實測就是「M01/L08/KU10戸宮」這種長編號的站名疊到別人。 */
-        w = (textW(st.zh, FS) + (cstr ? textW(cstr, FS - 3) * 1.18 + 6 : 0)) + 5, hgt = FS + 3, r = caps.has(st.id) ? Math.max(8, caps.get(st.id).half) : linesAt.get(st.id).size > 1 ? 11 : 8, gap = r + 3;
+        w = (textW(st.zh, FSi) * (FSi > FS ? 1.06 : 1) + (cstr ? textW(cstr, FS - 3) * 1.18 + 6 : 0)) + 5, hgt = FSi + 3, r = caps.has(st.id) ? Math.max(8, caps.get(st.id).half) : linesAt.get(st.id).size > 1 ? 11 : 8, gap = r + 3;
       /* 2.4.0：候選位置從 8 個擴成「兩圈 × 8 方向」＝16 個（外圈再退 11px）。
        * 站名互相疊是前輩明確要求要解決的，所以重疊的罰分拉到絕對壓倒性（1200），
        * 寧可把站名放到比較遠、比較醜的位置，也不要兩個站名疊在一起。 */
@@ -350,6 +353,20 @@
       boxes.push(...nb);
     }
 
+    /* 2.21.0：近郊圖——線路在範圍外還有延續的地方，畫箭頭並寫「往○○方向」 */
+    L.paths.forEach(p => {
+      if (!p.stub) return;
+      const P = p.pts, e = P[P.length - 1], b = P[P.length - 2] || P[0];
+      const dx = e[0] - b[0], dy = e[1] - b[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+      const t = [e[0] + ux * 11, e[1] + uy * 11];
+      gLn.append(s('path', { d: `M${(t[0]).toFixed(1)} ${(t[1]).toFixed(1)}L${(e[0] + nx * 7).toFixed(1)} ${(e[1] + ny * 7).toFixed(1)}L${(e[0] - nx * 7).toFixed(1)} ${(e[1] - ny * 7).toFixed(1)}Z`, class: 'stub-arrow' }));
+      const txt = '往' + p.stub + '方向', fs = 12, tw = textW(txt, fs) + 4, th = fs + 3;
+      const a = Math.abs(ux) > 0.38 ? (ux > 0 ? 'start' : 'end') : 'middle';
+      const cx = t[0] + ux * 6, cy = t[1] + uy * 6 + (a === 'middle' ? (uy < 0 ? -4 : th - 2) : 4);
+      gLn.append(s('text', { x: cx.toFixed(1), y: cy.toFixed(1), 'text-anchor': a, class: 'stub-name' }, txt));
+      boxes.push({ x: a === 'start' ? cx : a === 'end' ? cx - tw : cx - tw / 2, y: cy - th + 3, w: tw, h: th });
+    });
+
     { // 依內容裁切 viewBox（含站名），避免四周留白過大
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       L.pos.forEach(v => { x0 = Math.min(x0, v.x - 14); y0 = Math.min(y0, v.y - 14); x1 = Math.max(x1, v.x + 14); y1 = Math.max(y1, v.y + 14); });
@@ -358,6 +375,7 @@
     }
     const stEls = new Map(), cbs = { station: [] };
     H.stations.forEach(st => {
+      if (!L.pos.get(st.id)) return;
       const q = L.pos.get(st.id), multi = linesAt.get(st.id).size > 1, lp = labelPos.get(st.id);
       const g = s('g', { class: 'st' + (multi ? ' xfer' : ''), 'data-id': st.id, tabindex: opts.interactive ? '0' : null, role: opts.interactive ? 'button' : null, 'aria-label': opts.interactive ? st.zh : null });
       const cp = caps.get(st.id);
@@ -366,7 +384,7 @@
         if (multi) g.append(s('circle', { cx: q.x, cy: q.y, r: 11, class: 'st-ring' }));
         g.append(s('circle', { cx: q.x, cy: q.y, r: multi ? 6.5 : 8, class: 'st-dot' }));
       }
-      const label = s('text', { x: q.x + lp.dx, y: q.y + lp.dy, 'text-anchor': lp.a, class: 'st-name' }, (H.codes(st.id).length ? [s('tspan', { class: 'st-code' }, H.codeText(st.id)), s('tspan', { dx: 4 }, st.zh)] : st.zh));
+      const label = s('text', { x: q.x + lp.dx, y: q.y + lp.dy, 'text-anchor': lp.a, class: 'st-name' + (MAJ.has(st.zh) ? ' major' : '') }, (H.codes(st.id).length ? [s('tspan', { class: 'st-code' }, H.codeText(st.id)), s('tspan', { dx: 4 }, st.zh)] : st.zh));
       g.append(label);
       if (opts.interactive) {
         g.append(s('circle', { cx: q.x, cy: q.y, r: 16, class: 'st-hit' }));
@@ -427,6 +445,7 @@
         };
         const cache = ctl._pc || (ctl._pc = new Map());
         list.forEach(tr => {
+          if (!L.pos.get(tr.from) || !L.pos.get(tr.to)) return;
           const key = tr.from + '>' + tr.to; let pts = cache.get(key);
           if (pts === undefined) { pts = pathOf(tr.from, tr.to); cache.set(key, pts); }
           if (!pts) return;
@@ -441,12 +460,84 @@
     return ctl;
   }
 
+  /** 2.21.0：近郊路線圖。從 CFG.mapSuburb.center 往外走，走到 bounds 的車站就停；範圍外的線改成短短一截加箭頭（p.stub＝方向站名）。
+   *  版面直接沿用全域圖的位置，所以兩種圖的形狀一致。 */
+  function suburbLayout(H, L) {
+    if (L._sub !== undefined) return L._sub;
+    const CF = (HK.CFG) || root.HK_CONFIG || {}, cfg = CF.mapSuburb || {}, byZh = new Map(H.stations.map(st => [st.zh, st.id]));
+    const center = byZh.get(cfg.center), B = new Set((cfg.bounds || []).map(n => byZh.get(n)).filter(Boolean));
+    if (!center || !B.size) return (L._sub = null);
+    const keep = new Set([center]), q = [center];
+    while (q.length) { const v = q.shift(); if (B.has(v) && v !== center) continue; (H.adj.get(v) || []).forEach(x => { if (!keep.has(x.to)) { keep.add(x.to); q.push(x.to); } }); }
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    keep.forEach(id => { const v = L.pos.get(id); if (!v) return; x0 = Math.min(x0, v.x); y0 = Math.min(y0, v.y); x1 = Math.max(x1, v.x); y1 = Math.max(y1, v.y); });
+    H.stations.forEach(st => { if (keep.has(st.id) || (H.adj.get(st.id) || []).length) return; const v = L.pos.get(st.id); if (v && v.x >= x0 && v.x <= x1 && v.y >= y0 && v.y <= y1) keep.add(st.id); });
+    const farName = (from, out) => {
+      const dist = new Map([[out, 0]]), qq = [out]; let best = out;
+      while (qq.length) { const v = qq.shift(); (H.adj.get(v) || []).forEach(x => { if (keep.has(x.to) || dist.has(x.to)) return; dist.set(x.to, dist.get(v) + (x.len || 1)); qq.push(x.to); if (dist.get(x.to) > dist.get(best)) best = x.to; }); }
+      return H.stById[best] ? H.stById[best].zh : '';
+    };
+    const cut = (pts, len) => {
+      const out = [pts[0]]; let left = len;
+      for (let k = 1; k < pts.length; k++) { const a = pts[k - 1], b = pts[k], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l >= left) { out.push([a[0] + (b[0] - a[0]) * left / l, a[1] + (b[1] - a[1]) * left / l]); return out; } out.push(b); left -= l; }
+      return out;
+    };
+    const paths = [];
+    L.paths.forEach(p => {
+      const ia = keep.has(p.a), ib = keep.has(p.b);
+      if (ia && ib) { paths.push(p); return; }
+      if (!ia && !ib) return;
+      const inn = ia ? p.a : p.b, out = ia ? p.b : p.a, pts = ia ? p.pts : p.pts.slice().reverse();
+      let tot = 0; for (let k = 1; k < pts.length; k++) tot += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+      paths.push(Object.assign({}, p, { a: inn, b: out, pts: cut(pts, Math.min(64, tot * 0.45)), stub: farName(inn, out) }));
+    });
+    const pos = new Map(); L.pos.forEach((v, id) => { if (keep.has(id)) pos.set(id, v); });
+    const hsPaths = (L.hsPaths || []).filter(e => keep.has(e.a) && keep.has(e.b));
+    return (L._sub = Object.assign({}, L, { pos, paths, hsPaths, _lm: undefined, _sub: undefined, suburb: true }));
+  }
+
+  /** 2.21.0：路線圖縮放與拖曳。滑鼠：Ctrl＋滾輪縮放、放大後可拖曳；觸控：兩指縮放、放大後單指拖曳；也有 ＋／－／重設 按鈕。 */
+  function attachZoom(wrap, svg) {
+    const vb0 = svg.getAttribute('viewBox').split(/\s+/).map(Number);
+    let vb = vb0.slice(), moved = false;
+    const MAXZ = 10;
+    const set = v => { const w = Math.max(vb0[2] / MAXZ, Math.min(vb0[2], v[2])), hh = w * vb0[3] / vb0[2];
+      let x = v[0] + (v[2] - w) / 2, y = v[1] + (v[3] - hh) / 2;
+      x = Math.max(vb0[0] - w * 0.25, Math.min(vb0[0] + vb0[2] - w * 0.75, x)); y = Math.max(vb0[1] - hh * 0.25, Math.min(vb0[1] + vb0[3] - hh * 0.75, y));
+      vb = [x, y, w, hh]; svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' ')); wrap.classList.toggle('zoomed', w < vb0[2] - 0.5); };
+    const zoomed = () => { vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); return vb[2] < vb0[2] - 0.5; };
+    const toSvg = (cx, cy) => { const r = svg.getBoundingClientRect(), sc = Math.min(r.width / vb[2], r.height / vb[3]), ox = (r.width - vb[2] * sc) / 2, oy = (r.height - vb[3] * sc) / 2; return [vb[0] + (cx - r.left - ox) / sc, vb[1] + (cy - r.top - oy) / sc, sc]; };
+    const placeAt = (p, cx, cy, w, hh) => { const r = svg.getBoundingClientRect(), sc = Math.min(r.width / w, r.height / hh), ox = (r.width - w * sc) / 2, oy = (r.height - hh * sc) / 2; return [p[0] - (cx - r.left - ox) / sc, p[1] - (cy - r.top - oy) / sc, w, hh]; };
+    const zoomAt = (f, cx, cy) => { vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); const w = vb[2] / f, hh = vb[3] / f; if (cx == null) { const px = vb[0] + vb[2] / 2, py = vb[1] + vb[3] / 2; set([px - w / 2, py - hh / 2, w, hh]); return; } set(placeAt(toSvg(cx, cy), cx, cy, w, hh)); };
+    const btn = (t, lab, fn) => h('button', { type: 'button', 'aria-label': lab, title: lab, onclick: fn }, t);
+    wrap.append(h('div', { class: 'mapzoom' }, btn('＋', '放大', () => zoomAt(1.6)), btn('－', '縮小', () => zoomAt(1 / 1.6)), btn('⟲', '重設', () => set(vb0.slice()))));
+    svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY); }, { passive: false });
+    svg.addEventListener('dblclick', e => { e.preventDefault(); zoomAt(1.8, e.clientX, e.clientY); });
+    let drag = null;
+    svg.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || !zoomed()) return; drag = { x: e.clientX, y: e.clientY, vb: vb.slice() }; moved = false; });
+    window.addEventListener('pointermove', e => { if (!drag) return; const r = svg.getBoundingClientRect(), sc = Math.min(r.width / drag.vb[2], r.height / drag.vb[3]); const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; if (moved) { wrap.classList.add('dragging'); set([drag.vb[0] - dx / sc, drag.vb[1] - dy / sc, drag.vb[2], drag.vb[3]]); } });
+    window.addEventListener('pointerup', () => { drag = null; wrap.classList.remove('dragging'); });
+    let tch = null;
+    const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+    svg.addEventListener('touchstart', e => { if (e.touches.length === 2) { const m = mid(e.touches); vb = svg.getAttribute('viewBox').split(/\s+/).map(Number); tch = { d: dist(e.touches), p: toSvg(m[0], m[1]), vb: vb.slice() }; moved = true; } else if (e.touches.length === 1) { moved = false; tch = zoomed() ? { one: [e.touches[0].clientX, e.touches[0].clientY], vb: vb.slice() } : null; } }, { passive: true });
+    svg.addEventListener('touchmove', e => {
+      if (!tch) return;
+      const r = svg.getBoundingClientRect(), sc = Math.min(r.width / tch.vb[2], r.height / tch.vb[3]);
+      if (e.touches.length === 2 && tch.d) { e.preventDefault(); const f = dist(e.touches) / tch.d, m = mid(e.touches); set(placeAt(tch.p, m[0], m[1], tch.vb[2] / f, tch.vb[3] / f)); }
+      else if (e.touches.length === 1 && tch.one) { e.preventDefault(); const dx = e.touches[0].clientX - tch.one[0], dy = e.touches[0].clientY - tch.one[1]; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; set([tch.vb[0] - dx / sc, tch.vb[1] - dy / sc, tch.vb[2], tch.vb[3]]); }
+    }, { passive: false });
+    svg.addEventListener('touchend', e => { if (!e.touches.length) tch = null; });
+    svg.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    return { reset: () => set(vb0.slice()) };
+  }
+
   /** 2.16.0：可切換「路線別（A）／種別停車（B）」的路線圖。which＝'map'／'home'／'live'，預設值看 CFG.mapDefaultMode，
    *  使用者選過就記在 localStorage。回傳的控制器跟 renderMap 一樣，切換時會重畫並重新套用車站點選、列車位置。 */
   function renderMapSwitch(container, H, L, opts, which) {
     const CF = (HK.CFG) || root.HK_CONFIG || {}, LSK = 'hk-mapmode-' + which;
-    let mode = ((CF.mapDefaultMode || {})[which]) || 'A';
-    try { const v = localStorage.getItem(LSK); if (v === 'A' || v === 'B') mode = v; } catch (e) { /* 沒有 localStorage */ }
+    let mode = ((CF.mapDefaultMode || {})[which]) || 'A', scope = 'all';
+    try { const v = localStorage.getItem(LSK); if (v === 'A' || v === 'B') mode = v; const sv = localStorage.getItem(LSK + '-' + mode + '-scope'); if (sv === 'sub' || sv === 'all') scope = sv; } catch (e) { /* 沒有 localStorage */ }
+    const scopeOf = m => { try { const v = localStorage.getItem(LSK + '-' + m + '-scope'); if (v === 'sub' || v === 'all') return v; } catch (e) { } return 'all'; };
     const bar = h('div', { class: 'mapmode', role: 'group', 'aria-label': '路線圖顯示方式' }), inner = h('div', { class: 'mapinner' }), leg = h('div', { class: 'legend maplegend' });
     container.replaceChildren(bar, inner, leg);
     const st = { cbs: [], trains: null, mark: null };
@@ -457,11 +548,15 @@
       else leg.replaceChildren(...LM.groups.map(g => h('span', null, h('i', { class: 'rc' + (g.light ? ' light' : ''), style: `background:${g.color}` }), g.name)), h('span', null, '膠囊橫跨的線＝在這站停車，沒有被蓋到的線＝通過'));
     }
     function draw() {
-      ctl = renderMap(inner, H, L, Object.assign({}, opts, { mode }));
+      const SL = scope === 'sub' ? suburbLayout(H, L) : null;
+      ctl = renderMap(inner, H, SL || L, Object.assign({}, opts, { mode }));
+      inner.classList.add('mapzwrap'); attachZoom(inner, ctl.svg);
       st.cbs.forEach(f => ctl.onStation(f));
       if (st.trains) ctl.setTrains(...st.trains);
       if (st.mark) ctl.mark(...st.mark);
-      bar.replaceChildren(...[['B', '種別停車'], ['A', '路線別']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(mode === k), onclick: () => { if (mode === k) return; mode = k; try { localStorage.setItem(LSK, k); } catch (e) { } draw(); } }, t)));
+      const g1 = h('div', { class: 'mmgrp', role: 'group', 'aria-label': '顯示方式' }, ...[['B', '種別停車'], ['A', '路線別']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(mode === k), onclick: () => { if (mode === k) return; mode = k; scope = scopeOf(k); try { localStorage.setItem(LSK, k); } catch (e) { } draw(); } }, t)));
+      const g2 = h('div', { class: 'mmgrp', role: 'group', 'aria-label': '範圍' }, ...[['all', '全域'], ['sub', '近郊']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(scope === k), onclick: () => { if (scope === k) return; scope = k; try { localStorage.setItem(LSK + '-' + mode + '-scope', k); } catch (e) { } draw(); } }, t)));
+      bar.replaceChildren(g1, g2, h('span', { class: 'mmhint' }, '縮放：Ctrl＋滾輪、雙擊或兩指；放大後可拖曳'));
       legend();
     }
     draw();
