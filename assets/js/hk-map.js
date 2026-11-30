@@ -638,6 +638,7 @@
     const Lt = E.map((e, k) => Math.max(P.target * 0.55, Math.hypot(hp[e.j][0] - hp[e.i][0], hp[e.j][1] - hp[e.i][1])));
     const ov = opts.override || {}, fx = new Map();
     st.forEach((s, i) => { if (hasXY(ov[s.zh])) fx.set(i, [ov[s.zh][0] * GRID, ov[s.zh][1] * GRID]); });
+    const solveW = sw => {
     const N = Array.from({ length: 2 * n }, () => new Float64Array(2 * n)), b = new Float64Array(2 * n);
     const add = (cols, coef, rhs, w) => {
       for (let a = 0; a < cols.length; a++) { b[cols[a]] += w * w * coef[a] * rhs; for (let c = 0; c < cols.length; c++) N[cols[a]][cols[c]] += w * w * coef[a] * coef[c]; }
@@ -645,14 +646,27 @@
     const pinE = k => (ovd[st[E[k].i].zh] && ovd[st[E[k].i].zh].length > 2) || (ovd[st[E[k].j].zh] && ovd[st[E[k].j].zh].length > 2) ? 10 : 1;   // 2.21.0：有指定方向的線，方向約束加重
     E.forEach((e, k) => {
       const c = chord[k], nx = -c.cy, ny = c.cx;
-      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [nx, ny, -nx, -ny], 0, P.wn * pinE(k));
+      add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [nx, ny, -nx, -ny], 0, P.wn * pinE(k) * (sw ? sw[k] : 1));
       add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [c.cx, c.cy, -c.cx, -c.cy], Lt[k], P.wl * pinE(k));
     });
     for (let i = 0; i < n; i++) {
       const f = fx.get(i), w = f ? 30 : P.lam, tg = f || hp[i];
       add([2 * i], [1], tg[0], w); add([2 * i + 1], [1], tg[1], w);
     }
-    const sol = solve(N, b);
+    return solve(N, b);
+    };
+    let sol = solveW(null);
+    // 2.21.2：直線段偏了幾 px（看起來歪歪的）就加重那幾條的方向約束再解一次，直到拉直
+    for (let it = 0, sw = E.map(() => 1); it < 4; it++) {
+      let bad = false;
+      E.forEach((e, k) => {
+        const c = chord[k]; if (!c.straight) return;
+        const vx = sol[2 * e.j] - sol[2 * e.i], vy = sol[2 * e.j + 1] - sol[2 * e.i + 1];
+        if (Math.abs(-c.cy * vx + c.cx * vy) > 0.6) { sw[k] *= 6; bad = true; }
+      });
+      if (!bad) break;
+      sol = solveW(sw);
+    }
     const pos0 = st.map((s, i) => [sol[2 * i], sol[2 * i + 1]]);
     const polys = E.map((e, k) => {
       const A = pos0[e.i], B = pos0[e.j], c = chord[k];
