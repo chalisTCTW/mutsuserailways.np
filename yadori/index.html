@@ -540,7 +540,7 @@ footer{background:var(--navy);color:#cfd8e6;font-size:13px;padding:24px 0;margin
     else if (seg[0] === 'mine') viewMine();
     else viewHome();
   }
-  fetch('data/hotels.json').then(r => r.json()).then(d => { DB = d; indexPlaces(); route(); }).catch(() => { app.innerHTML = '<div class="wrap"><p class="empty">住宿資料載入失敗。</p></div>'; });
+  fetch('data/hotels.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DB = d; indexPlaces(); route(); }).catch(() => { app.innerHTML = '<div class="wrap"><p class="empty">住宿資料載入失敗。</p></div>'; });
 })();
 </script>
 </body>
