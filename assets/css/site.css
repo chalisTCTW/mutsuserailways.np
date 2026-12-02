@@ -887,3 +887,4 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap .stub-arrow { fill: #7d8790; }
 .rmap .stub-name { font: 600 12px var(--font); fill: #55606b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 @media (max-width: 720px) { .mapmode .mmhint { display: none; } }
+.sight[hidden], .lchips .lchipbtn[hidden] { display: none; }

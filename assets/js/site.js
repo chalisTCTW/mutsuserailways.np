@@ -191,9 +191,10 @@
         h('span', { class: 'note', style: 'margin:0' }, whole ? '顯示全日的發車時刻。' : '顯示現在前後的時段（黃底為目前的時段）。')));
       show.forEach(g => out.append(timetableTable(H, g, whole)));
       // 圖例
-      const types = new Map(); show.forEach(g => g.evs.forEach(e => { const k = e.sv.type || '各停'; if (!types.has(k)) types.set(k, e.sv); }));
+      const types = new Map(); show.forEach(g => g.evs.forEach(e => { const k = (e.sv.type || '各停') + '|' + (e.sv.color || ''); if (!types.has(k)) types.set(k, e.sv); }));
+      const tN = new Map(); types.forEach(sv => { const t = sv.type || '各停'; tN.set(t, (tN.get(t) || 0) + 1); });
       const order = sv => (sv.type ? 1 : 0) + (sv.tcls === 'exp' ? 1 : 0) + (sv.tcls === 'ltd' ? 2 : 0);
-      const leg = h('div', { class: 'tlegend' }, [...types.values()].sort((a, b) => order(a) - order(b)).map(sv => h('span', null, typeMark(sv) ? h('b', { class: 'mk ' + sv.tcls }, typeMark(sv)) : null, typeTag(sv))));
+      const leg = h('div', { class: 'tlegend' }, [...types.values()].sort((a, b) => order(a) - order(b)).map(sv => h('span', null, typeMark(sv) ? h('b', { class: 'mk ' + sv.tcls, style: mkStyle(sv) }, typeMark(sv)) : null, typeTag(sv), tN.get(sv.type || '各停') > 1 ? h('small', null, ' ' + sv.routeName) : null)));
       out.append(leg);
       out.append(h('p', { class: 'note' }, '時刻為各班次在本站的發車時刻。方格內有字的是各停以外的種別（字為種別略稱，例：特＝特急・特別快速、快＝快速、環＝環狀快速），沒有標示的是各站停車；右上角小字為行先。'));
     }
@@ -203,6 +204,11 @@
   HK.ttPanel = ttPanel;
   HK.hsFareDetailBox = hsFareDetailBox; // 1.1.0：獨立票價查詢欄位（hsFareBox）用
 
+  function mkStyle(sv) {
+    if (!sv.color) return null;
+    if (sv.tcls === 'exp' && sv.ink === '#ffffff') return `background:#fff;color:${sv.color};border-color:${sv.color}`;
+    return `background:${sv.color};border-color:${sv.color};color:${sv.ink}`;
+  }
   function timetableTable(H, g, whole) {
     const nowH = Math.floor(H.nowSec() / 3600);
     const dests = [...g.dests.keys()];
@@ -213,11 +219,12 @@
     const hrs = [...rows.keys()].sort((a, b) => a - b);
     let lo = hrs[0], hi = hrs[hrs.length - 1];
     if (!whole) { const a = Math.max(lo, nowH - 1), b = Math.min(hi, nowH + 3); if (a <= b) { lo = a; hi = b; } else { lo = Math.max(lo, hi - 4); } }
+    const multi = new Set(g.evs.filter(e => !typeMark(e.sv)).map(e => e.sv.color)).size > 1;
     const body = h('tbody');
     for (let hr = lo; hr <= hi; hr++) {
       const es = (rows.get(hr) || []).sort((a, b) => a.t - b.t);
       body.append(h('tr', { class: hr === nowH ? 'now' : null }, h('th', { class: 'h', scope: 'row' }, String(hr)),
-        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('span', { class: 'dep', title: `${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行` }, m ? h('b', { class: 'mk ' + e.sv.tcls }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null); }))));
+        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('span', { class: 'dep', style: !m && multi && e.sv.color ? `box-shadow:inset 0 -3px 0 ${e.sv.color}` : null, title: `${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行` }, m ? h('b', { class: 'mk ' + e.sv.tcls, style: mkStyle(e.sv) }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null); }))));
     }
     const dl = g.dests.size > 1 ? h('div', { class: 'tlegend' }, dests.map(dn => h('span', null, `${mark.get(dn)}＝${dn}行`))) : null;
     return h('div', { style: 'margin-bottom:18px' }, h('table', { class: 'ttable' }, h('thead', null, h('tr', null, h('th', { colspan: 2 }, g.label))), body), dl);
@@ -492,5 +499,5 @@
   /* 2.5.0：頁尾顯示入口網站版本，方便確認瀏覽器載入的是不是新檔案（診斷頁：check.html） */
   window.HK_PORTAL_VERSION = '2.6.1';
   try { const n = document.querySelector('footer .nav'); if (n && !n.querySelector('.sewa')) { const a = document.createElement('a'); a.className = 'sewa'; a.href = 'sewa/'; a.textContent = 'SEWA 論壇'; n.appendChild(a); } } catch (e) { /* 不影響頁面 */ }
-  try { const c = document.querySelector('footer .copy'); if (c) { const v = document.createElement('span'); v.className = 'ver'; v.textContent = '　Portal v2.21.8'; c.appendChild(v); } } catch (e) { /* 不影響頁面 */ }
+  try { const c = document.querySelector('footer .copy'); if (c) { const v = document.createElement('span'); v.className = 'ver'; v.textContent = '　Portal v2.21.10'; c.appendChild(v); } } catch (e) { /* 不影響頁面 */ }
 })();
