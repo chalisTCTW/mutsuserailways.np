@@ -79,7 +79,7 @@
         if (!t) types.push(t = { k, name: String(sv.member.number || sv.routeName), color: sv.color, stops: new Set() });
         sv.stops.forEach(s => { if (s.pax !== false) t.stops.add(s.station); });
       });
-      const anc = cols.find(c => c.zh === ((CFG.hsExt && CFG.hsExt.afterZh) || '花宮天照'));
+      const anc = cols.find(c => c.zh === ((CFG.hsExt && CFG.hsExt.afterZh) || '新御笠'));
       // 到得了花宮天照的種別，延伸段照開（skip 指定的種別通過豐守）
       types.forEach(t => { if (anc && t.stops.has(anc.id)) ext.forEach(e => { if (!(e.skip || []).some(x => t.k.indexOf(x) >= 0)) t.stops.add(e.id); }); });
       const N = cols.length, X = i => (N > 1 ? i / (N - 1) * 100 : 50) + '%';
@@ -120,7 +120,7 @@
       const msDown = downs.find(sv => /みさこ/.test(nick(sv)));
       if (ms && msDown && durEl) {
         const st = msDown.stops, a0 = st[0], z = st[st.length - 1];
-        const m = Math.round(((z.arr != null ? z.arr : z.dep) - a0.dep + (H.hsExtDuration ? H.hsExtDuration(H.stName(z.station), '新岩沢') : 0)) / 60), hh = Math.floor(m / 60), mm = m % 60;
+        const m = Math.round(((z.arr != null ? z.arr : z.dep) - a0.dep + (H.hsExtDuration ? H.hsExtDuration(H.stName(z.station), '新岩沢', String(msDown.member.number || 'みさこ')) : 0)) / 60), hh = Math.floor(m / 60), mm = m % 60;
         const f = L(hh ? `${hh} 小時 ${mm} 分` : `${m} 分`, hh ? `${hh}時間${mm}分` : `${m}分`, hh ? `${hh} h ${mm} min` : `${m} min`);
         durEl.textContent = L(`${tr(H.stName(a0.station))}→新岩沢 約 ${f}`, `${tr(H.stName(a0.station))}→新岩沢 約${f}`, `${tr(H.stName(a0.station))} → Shin-Iwasawa about ${f}`);
         mark(durEl);
@@ -218,7 +218,7 @@
           const { runs } = mergedRuns(list), rows = stationRows(list).map(id => ({ station: id }));
           // 2.8.1：地圖外延伸段（花宮天照—豐守—新岩沢）也列進時刻表：下行接在花宮天照之後、上行排在花宮天照之前。
           // 時刻＝該班在花宮天照的時刻 ± 延伸段的站間時間（site-config 的 hsExt.stops）；みさこ通過豐守顯示「レ」。
-          const anchorZh = (CFG.hsExt && CFG.hsExt.afterZh) || '花宮天照', anchorSt = stN(anchorZh);
+          const anchorZh = (CFG.hsExt && CFG.hsExt.afterZh) || '新御笠', anchorSt = stN(anchorZh);
           const down = list === buckets[0];
           if (anchorSt && H.hsExtStops && H.hsExtStops.length && rows.some(x => x.station === anchorSt.id)) {
             const vrows = H.hsExtStops.map(e => ({ station: e.id, virt: e }));
@@ -238,10 +238,10 @@
               if (s.virt) {   // 延伸段：用這班在花宮天照的時刻推算
                 const jA = r.sv.stops.findIndex(x => x.station === anchorSt.id && x.pax !== false);
                 if (jA < 0) { td.textContent = '－'; tr.appendChild(td); return; }
-                const tA = r.t + ownOffset(r.sv, jA), sec = H.hsExtDuration(anchorZh, s.virt.zh);
-                const skip = (s.virt.skip || []).some(x => String(r.gou || '').indexOf(x) >= 0 || String(r.sv.member.number || '').indexOf(x) >= 0);
+                const tA = r.t + ownOffset(r.sv, jA), gn = String(r.gou || '') + String(r.sv.member.number || '');
+                const o = H.hsExtProfile(gn, tA, down).stops.find(x => x.zh === s.virt.zh);
                 const isEnd = s.virt === H.hsExtStops[H.hsExtStops.length - 1];
-                td.textContent = skip && !isEnd ? 'レ' : hmOf(down ? tA + sec : tA - sec);
+                td.textContent = o.pass ? 'レ' : hmOf(isEnd ? (down ? o.arr : o.dep) : (down ? o.dep : o.dep));
                 tr.appendChild(td); return;
               }
               const j = r.sv.stops.findIndex(x => x.station === s.station && x.pax !== false);

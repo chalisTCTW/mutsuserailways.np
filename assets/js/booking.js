@@ -179,7 +179,7 @@
           let extLeg;
           if (tVirtual) {
             const lastReal = c.legs[c.legs.length - 1];
-            extLeg = H.hsExtLeg(anchorZh, vZh, c.j.arr + (lastReal.leg.sv.isHS && !lastReal.leg.walk ? 0 : H.minTransfer), lastReal.leg.sv.isHS ? lastReal.leg.gou : '');
+            extLeg = H.hsExtLeg(anchorZh, vZh, c.j.arr + (lastReal.leg.sv.isHS && !lastReal.leg.walk ? 0 : H.minTransfer), lastReal.leg.sv.isHS && !lastReal.leg.walk ? (lastReal.leg.gou || String(lastReal.leg.sv.member.number || '')) : '');
             if (!extLeg) return false;
             const at = H.attachExtLeg(c.legs.map(l => l.leg), extLeg, true);
             if (at.merged) c.legs[at.idx] = mergeLegInfo(c.legs[at.idx], at.legs[at.idx], extLeg, true); else c.legs.push(extLegInfo(extLeg, dIn.value));
@@ -187,7 +187,7 @@
             addFare(extLeg.stops.slice(1).map(x => x.station));
           } else {
             const firstReal = c.legs[0];
-            extLeg = H.hsExtLeg(vZh, anchorZh, c.j.dep - H.hsExtDuration(vZh, anchorZh) - (firstReal.leg.sv.isHS && !firstReal.leg.walk ? 0 : H.minTransfer), firstReal.leg.sv.isHS ? firstReal.leg.gou : '');
+            { const fl = firstReal.leg, g = fl.sv.isHS && !fl.walk ? (fl.gou || String(fl.sv.member.number || '')) : '', aS = g ? c.j.dep : undefined; extLeg = H.hsExtLeg(vZh, anchorZh, c.j.dep - H.hsExtDuration(vZh, anchorZh, g, aS) - (g ? 0 : H.minTransfer), g, aS); }
             if (!extLeg) return false;
             const at = H.attachExtLeg(c.legs.map(l => l.leg), extLeg, false);
             if (at.merged) c.legs[at.idx] = mergeLegInfo(c.legs[at.idx], at.legs[at.idx], extLeg, false); else c.legs.unshift(extLegInfo(extLeg, dIn.value));

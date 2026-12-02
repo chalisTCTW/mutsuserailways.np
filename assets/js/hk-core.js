@@ -811,45 +811,104 @@
     };
     /** 延伸段（銜接站～假想延伸站，或兩個延伸站之間）的所要時間（秒）：沿著 H.hsQueryStations 把中間每一段
      *  設定好的 min（CFG.hsExt 裡的分鐘數）加總。兩端都是地圖內真實站時這裡不會被用到（真正班次自己的時刻表決定）。 */
-    H.hsExtDuration = function (aZh, bZh) {
+    /** 2.22.0：延伸段單一班次的時刻。geo 順序＝[銜接站, ...hsExtStops]；down＝往地圖外。
+     *  anchorSec：下行＝銜接站發車、上行＝銜接站到達；給了才判斷待避（上下行的とりさわ若會被速達種別追上，在 taihi 的一站多停）。 */
+    const extFast = (st, gou) => !!gou && (st.skip || []).some(k => String(gou).indexOf(k) >= 0);
+    function extBuild(gou, down, hold) {
+      const ext = CFG.hsExt || {}, list = H.hsExtStops, n = list.length, D = (ext.dwell || 0) * 60, P = (ext.passSave || 0) * 60;
+      const geo = [{ zh: ext.afterZh, id: (H.hsExtAnchorSt() || {}).id }].concat(list);
+      const passed = i => i > 0 && i < n && extFast(geo[i], gou);
+      const seg = i => (list[i - 1].min || 0) * 60 - (passed(i - 1) ? P / 2 : 0) - (passed(i) ? P / 2 : 0);
+      const out = geo.map(g => ({ zh: g.zh, id: g.id, arr: 0, dep: 0, pass: false }));
+      const order = down ? geo.map((_, i) => i) : geo.map((_, i) => n - i);
+      let t = 0;
+      order.forEach((i, k) => {
+        if (k) t += down ? seg(i) : seg(i + 1);
+        const o = out[i]; o.arr = t; o.pass = passed(i);
+        if (k && k < n && !o.pass) t += D + (hold && hold.i === i ? hold.w : 0);
+        o.dep = t;
+      });
+      return { out, order, end: t };
+    }
+    function extPlace(b, down, anchorSec) {
+      const sh = down ? anchorSec - b.out[0].dep : anchorSec - b.out[0].arr;
+      return b.out.map(o => Object.assign({}, o, { arr: o.arr + sh, dep: o.dep + sh }));
+    }
+    let extFastCache = null;
+    function extFastAnchors() {
+      if (extFastCache) return extFastCache;
+      const anc = H.hsExtAnchorSt(), keys = [...new Set((H.hsExtStops || []).flatMap(e => e.skip || []))];
+      extFastCache = { down: [], up: [] };
+      if (!anc || !keys.length) return extFastCache;
+      (H.trips || []).forEach(tr => {
+        const sv = tr.sv; if (!sv.isHS) return;
+        const nm = String(sv.member.number || '') + H.gouOf(sv, tr.base); if (!keys.some(k => nm.indexOf(k) >= 0)) return;
+        const st = sv.stops, j = st.findIndex(x => x.station === anc.id && x.pax !== false); if (j < 0) return;
+        if (j === st.length - 1) extFastCache.down.push({ gou: nm, t: tr.base + st[j].arr });
+        else if (j === 0) extFastCache.up.push({ gou: nm, t: tr.base + st[j].dep });
+      });
+      return extFastCache;
+    }
+    function extConflict(A, B, order, gap) {
+      for (let k = 0; k + 1 < order.length; k++) {
+        const i = order[k], j = order[k + 1], d0 = A[i].dep - B[i].dep, d1 = A[j].arr - B[j].arr;
+        if (d0 * d1 < 0 || Math.abs(d0) < gap || Math.abs(d1) < gap * 0.8) return true;
+      }
+      return false;
+    }
+    const extProfCache = new Map();
+    H.hsExtProfile = function (gou, anchorSec, down) {
+      const ext = CFG.hsExt || {}; if (!H.hsExtStops.length) return null;
+      const key = (gou || '') + '|' + anchorSec + '|' + (down ? 1 : 0);
+      if (extProfCache.has(key)) return extProfCache.get(key);
+      const fast = H.hsExtStops.some(st => extFast(st, gou));
+      let b = extBuild(gou, down, null), prof = anchorSec != null ? extPlace(b, down, anchorSec) : null, hold = null;
+      if (prof && !fast && (ext.taihi || []).length) {
+        const gap = (ext.taihiGap || 3) * 60, fa = extFastAnchors()[down ? 'down' : 'up'];
+        const rivals = fa.filter(f => Math.abs(f.t - anchorSec) < 4 * 3600).map(f => extPlace(extBuild(f.gou, down, null), down, f.t));
+        const bad = P => rivals.some(R => extConflict(P, R, b.order, gap));
+        if (bad(prof)) {
+          const ti = ext.taihi.map(zh => H.hsExtStops.findIndex(e => e.zh === zh) + 1).filter(i => i > 0);
+          search: for (let w = 60; w <= 30 * 60; w += 60) for (const i of ti) {
+            const b2 = extBuild(gou, down, { i, w }), P2 = extPlace(b2, down, anchorSec);
+            if (!bad(P2)) { b = b2; prof = P2; hold = { zh: b2.out[i].zh, sec: w }; break search; }
+          }
+        }
+      }
+      const r = { stops: prof || extPlace(b, down, 0), hold, down: !!down, fast };
+      extProfCache.set(key, r); return r;
+    };
+    /** 延伸段的所要時間（秒）。gou 決定停站（通過省時）；anchorSec 給了才會算進待避。 */
+    H.hsExtDuration = function (aZh, bZh, gou, anchorSec) {
       const list = H.hsQueryStations; if (!list.length) return 0;
       const ia = list.findIndex(s => s.zh === aZh), ib = list.findIndex(s => s.zh === bZh);
       if (ia < 0 || ib < 0 || ia === ib) return 0;
-      const lo = Math.min(ia, ib), hi = Math.max(ia, ib);
-      let sec = 0; for (let i = lo + 1; i <= hi; i++) sec += (list[i].min || 0) * 60;
-      return sec;
+      const down = ia < ib, P = H.hsExtProfile(gou || '', anchorSec, down); if (!P) return 0;
+      const at = zh => P.stops.find(o => o.zh === zh);
+      const anc = (CFG.hsExt || {}).afterZh, A = at(aZh) || at(anc), B = at(bZh) || at(anc);
+      return Math.max(0, B.arr - A.dep);
     };
-    /** 1.1.2：延伸段已經視為「通車」——合成一段跟真正班次同樣形狀的 leg（sv／stops／board／gou），
-     *  讓查詢結果、訂票流程把這段當成普通一段車程處理：一樣能顯示站名／方向／種別徽章，訂票頁一樣能選位、開票。
-     *  aZh／bZh 是 H.hsQueryStations 裡的站名（真實的銜接站或假想延伸站都可以）；depSec 是這段的出發時刻
-     *  （接在真實路段抵達銜接站之後，或起訖都在地圖外時就是玩家查詢輸入的時刻）；gou 可選，延續真正班次的「○号」。
-     *  票價另外用 H.hsFareExt(aZh,bZh) 算、合併進整段票價，不經過一般的 H.journeyFare／H.hsFare 分區加總
-     *  （延伸站不在 H.stById 裡，沒有收費區資料）。 */
-    H.hsExtLeg = function (aZh, bZh, depSec, gou) {
+    H.hsExtLeg = function (aZh, bZh, depSec, gou, anchorSec) {
       const f = H.hsFareExt(aZh, bZh); if (!f) return null;
       const list = H.hsQueryStations;
       const ia = list.findIndex(s => s.zh === aZh), ib = list.findIndex(s => s.zh === bZh);
       if (ia < 0 || ib < 0 || ia === ib) return null;
-      // 1.1.3：延伸段的中間站也要在停靠順序內（例如新岩沢—新勝守之間還有別的延伸站），不能只放頭尾兩站。
-      // 走法跟 H.hsFareExt／H.hsExtDuration 一樣沿 lo→hi 累加每一段的時間；aZh 在 bZh 後面（index 較大）
-      // 時整段反過來（rev），但每段的秒數本來就是跟方向無關的物理站間時間，反過來排列即可。
-      const rev = ia > ib, lo = Math.min(ia, ib), hi = Math.max(ia, ib);
-      let seq = list.slice(lo, hi + 1);
-      let segSec = []; for (let i = lo + 1; i <= hi; i++) segSec.push((list[i].min || 0) * 60);
-      if (rev) { seq = seq.slice().reverse(); segSec = segSec.slice().reverse(); }
-      let t = depSec;
-      const stops = [{ station: seq[0].id, dep: t }];
-      // 2.8.0：通過站（例如みさこ不停豐守）——時間照算，但不列入停靠站
-      const passes = st => !!gou && (st.skip || []).some(k => String(gou).indexOf(k) >= 0);
-      for (let i = 1; i < seq.length; i++) {
-        t += segSec[i - 1];
-        if (i < seq.length - 1 && passes(seq[i])) continue;
-        stops.push(i === seq.length - 1 ? { station: seq[i].id, arr: t } : { station: seq[i].id, arr: t, dep: t });
-      }
-      // sv.stops 跟 leg.stops 用同一份陣列——H.destOf／H.reserveInfo 等既有函式都是照「sv 本身也有完整停靠站序列」
-      // 的假設寫的，現在停靠站序列是完整的 lo→hi 範圍，一樣直接共用不會有問題。
+      const down = ia < ib, anc = (CFG.hsExt || {}).afterZh;
+      if (anchorSec == null && down && aZh === anc && gou) anchorSec = depSec;
+      const P = H.hsExtProfile(gou || '', anchorSec, down);
+      const at = zh => P.stops.find(o => o.zh === zh);
+      const A = at(aZh) || at(anc), sh = depSec - A.dep;
+      const lo = Math.min(ia, ib), hi = Math.max(ia, ib);
+      let seq = list.slice(lo, hi + 1); if (!down) seq = seq.slice().reverse();
+      const stops = [];
+      seq.forEach((s, k) => {
+        const o = at(s.zh) || A, last = k === seq.length - 1;
+        if (k === 0) { stops.push({ station: s.id, dep: depSec }); return; }
+        if (!last && o.pass) return;
+        stops.push(last ? { station: s.id, arr: o.arr + sh } : { station: s.id, arr: o.arr + sh, dep: o.dep + sh });
+      });
       const sv = { isHS: true, routeName: (CFG.hsExt && CFG.hsExt.routeName) || '万瀨高速鉄道線', idx: -2, member: {}, stops };
-      return { sv, stops, board: 0, trip: null, walk: false, gou: gou || '', ext: true, fare: f };
+      return { sv, stops, board: 0, trip: null, walk: false, gou: /号/.test(gou || '') ? gou : '', ext: true, fare: f };
     };
     /** 1.1.3：把 H.hsExtLeg 產生的延伸段，合併進相鄰「真正那一班車」的 leg 裡，顯示成同一班車直接開到地圖外，
      *  不會在銜接站（東平倉）出現「轉乘」。只回傳給畫面顯示用的複本：不改動 H.svcs 共用的 sv 物件、不影響

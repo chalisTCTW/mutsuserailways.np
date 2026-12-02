@@ -3752,6 +3752,18 @@ window.HK_I18N_DICT = {
 "直接乗換可",
 "Direct transfer"
 ],
+"新御笠": [
+"新御笠",
+"Shin-Okasa"
+],
+"北鷹田": [
+"北鷹田",
+"Kita-Takada"
+],
+"旭日台": [
+"旭日台",
+"Asahidai"
+],
 "花宮天照": [
 "花宮天照",
 "Hanamiya-Tensho"
@@ -4633,11 +4645,11 @@ window.HK_I18N_DICT = {
 "下行列車終點": ["下り列車の終点", "Terminus of down trains"],
 "上羽本線區間・高速鉄道直通（汐崎～新勝守）": ["上羽本線区間・高速鉄道直通（汐崎～新勝守）", "Kamihane Line section, high-speed through service (Shiozaki–Shin-Katsumori)"],
 "特急みさこ，直達清音溫泉": ["特急みさこ、清音温泉へ直通", "Ltd. Exp. Misako — straight to Seion Onsen"],
-"新種別「特急みさこ」開始運行。みさこ是速達種別，不停新勝守、咲海、豐守，從新岩沢・花宮天照一路直通上羽本線，並停靠清音溫泉——高速鉄道第一次直接把溫泉街連起來。": ["新種別「特急みさこ」が運行を開始しました。みさこは速達種別で、新勝守・咲海・豐守には停車せず、新岩沢・花宮天照から上羽本線へ直通し、清音温泉に停車します。高速鉄道が初めて温泉街と直接つながりました。", "The new Ltd. Exp. Misako is now running. As the fast service it skips Shin-Katsumori, Seiumi and Toyomori, runs from Shin-Iwasawa and Hanamiya-Tensho straight onto the Kamihane Line, and stops at Seion Onsen — the first time high-speed rail links directly to the onsen town."],
+"新種別「特急みさこ」開始運行。みさこ是速達種別，不停新勝守、咲海、花宮天照、北鷹田、豐守、旭日台，從新岩沢・新御笠一路直通上羽本線，並停靠清音溫泉——高速鉄道第一次直接把溫泉街連起來。": ["新種別「特急みさこ」が運行を開始しました。みさこは速達種別で、新勝守・咲海・花宮天照・北鷹田・豐守・旭日台には停車せず、新岩沢・新御笠から上羽本線へ直通し、清音温泉に停車します。高速鉄道が初めて温泉街と直接つながりました。", "The new Ltd. Exp. Misako is now running. As the fast service it skips Shin-Katsumori, Seiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai, runs from Shin-Iwasawa and Shin-Okasa straight onto the Kamihane Line, and stops at Seion Onsen — the first time high-speed rail links directly to the onsen town."],
 "不停車": ["通過駅", "Passes"],
-"新岩沢・花宮天照・東平倉・新光瀨・上羽神別・清音溫泉・汐崎": ["新岩沢・花宮天照・東平倉・新光瀨・上羽神別・清音温泉・汐崎", "Shin-Iwasawa, Hanamiya-Tensho, Tohekura, Shin-Hikarise, Kamibetsu, Seion Onsen, Shiozaki"],
-"豐守・咲海・新勝守": ["豐守・咲海・新勝守", "Toyomori, Seiumi, Shin-Katsumori"],
-"特急とりさわ為各站停車，停靠咲海與豐守；清音溫泉另有上羽本線各停可以到達。搭配「上羽・天鳥三日券」入住清音溫泉更划算。": ["特急とりさわは各駅に停車し、咲海・豐守にも止まります。清音温泉へは上羽本線の各停でも行けます。「上羽・天鳥3日券」と組み合わせて清音温泉に泊まるとさらにお得です。", "Ltd. Exp. Torisawa stops at every station, including Seiumi and Toyomori; Seion Onsen is also served by Kamihane Line locals. Pair it with the Kamihane & Amatori 3-Day Pass for an onsen stay."],
+"新岩沢・新御笠・東平倉・新光瀨・上羽神別・清音溫泉・汐崎": ["新岩沢・新御笠・東平倉・新光瀨・上羽神別・清音温泉・汐崎", "Shin-Iwasawa, Shin-Okasa, Tohekura, Shin-Hikarise, Kamibetsu, Seion Onsen, Shiozaki"],
+"旭日台・豐守・北鷹田・花宮天照・咲海・新勝守": ["旭日台・豐守・北鷹田・花宮天照・咲海・新勝守", "Asahidai, Toyomori, Kita-Takada, Hanamiya-Tensho, Seiumi, Shin-Katsumori"],
+"特急とりさわ為各站停車，停靠咲海、花宮天照、北鷹田、豐守與旭日台，部分上行班次在花宮天照待避みさこ；清音溫泉另有上羽本線各停可以到達。搭配「上羽・天鳥三日券」入住清音溫泉更划算。": ["特急とりさわは各駅に停車し、咲海・花宮天照・北鷹田・豐守・旭日台にも止まります（上りの一部は花宮天照でみさこの通過待ち）。清音温泉へは上羽本線の各停でも行けます。「上羽・天鳥3日券」と組み合わせて清音温泉に泊まるとさらにお得です。", "Ltd. Exp. Torisawa stops at every station, including Seiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai (some up trains wait at Hanamiya-Tensho for the Misako to pass); Seion Onsen is also served by Kamihane Line locals. Pair it with the Kamihane & Amatori 3-Day Pass for an onsen stay."],
 "預訂特急みさこ的指定席特急券。": ["特急みさこの指定席特急券を予約できます。", "Book reserved-seat express tickets for the Misako."],
 "清音溫泉周邊": ["清音温泉周辺", "Around Seion Onsen"],
 "溫泉街、清音大社與港町的景點介紹。": ["温泉街・清音大社・港町の見どころ紹介。", "The onsen town, Seion Taisha and harbour-town sights."],
@@ -4646,7 +4658,7 @@ window.HK_I18N_DICT = {
 "停車": ["停車", "Stops"],
 "特急とりさわ": ["特急とりさわ", "Ltd. Exp. Torisawa"],
 "特急みさこ": ["特急みさこ", "Ltd. Exp. Misako"],
-"高速鉄道的各種別（特急とりさわ・特急みさこ）都走同一條路線，下圖用平行的線條分別標出各種別的停車站。新勝守至東平倉由光瀨都市鉄道管轄，東平倉至新岩沢由白令鉄道管轄；汐崎至新勝守為上羽本線區間，高速鉄道直通運轉。開到花宮天照的列車會繼續開往新岩沢，其餘列車以東平倉為終點。": ["高速鉄道の各種別（特急とりさわ・特急みさこ）はすべて同じ路線を走ります。下の図では種別ごとに平行な線で停車駅を示しています。新勝守～東平倉は光瀨都市鉄道、東平倉～新岩沢は白令鉄道の管轄です。汐崎～新勝守は上羽本線の区間で、高速鉄道が直通運転しています。花宮天照まで運転する列車は新岩沢まで直通し、その他の列車は東平倉止まりです。", "All high-speed services (Ltd. Exp. Torisawa and Ltd. Exp. Misako) share the same line; the diagram below shows each service's stops as a separate parallel line. Shin-Katsumori–Tohekura is operated by Hikarise Urban Railway and Tohekura–Shin-Iwasawa by Hakurei Railway; Shiozaki–Shin-Katsumori is the Kamihane Line section, with through high-speed service. Trains that run to Hanamiya-Tensho continue to Shin-Iwasawa; the others terminate at Tohekura."],
+"高速鉄道的各種別（特急とりさわ・特急みさこ）都走同一條路線，下圖用平行的線條分別標出各種別的停車站。新勝守至東平倉由光瀨都市鉄道管轄，東平倉至新岩沢由白令鉄道管轄；汐崎至新勝守為上羽本線區間，高速鉄道直通運轉。開到新御笠的列車會繼續開往新岩沢，其餘列車以東平倉為終點。": ["高速鉄道の各種別（特急とりさわ・特急みさこ）はすべて同じ路線を走ります。下の図では種別ごとに平行な線で停車駅を示しています。新勝守～東平倉は光瀨都市鉄道、東平倉～新岩沢は白令鉄道の管轄です。汐崎～新勝守は上羽本線の区間で、高速鉄道が直通運転しています。新御笠まで運転する列車は新岩沢まで直通し、その他の列車は東平倉止まりです。", "All high-speed services (Ltd. Exp. Torisawa and Ltd. Exp. Misako) share the same line; the diagram below shows each service's stops as a separate parallel line. Shin-Katsumori–Tohekura is operated by Hikarise Urban Railway and Tohekura–Shin-Iwasawa by Hakurei Railway; Shiozaki–Shin-Katsumori is the Kamihane Line section, with through high-speed service. Trains that run to Shin-Okasa continue to Shin-Iwasawa; the others terminate at Tohekura."],
 "光瀨市交通局發行的 IC 乘車卡。光瀨都市單軌與光瀨都市鉄道都能使用，進出站感應一下就好，不用每次買票。": ["光瀨市交通局が発行する IC 乗車カードです。光瀨都市モノレールと光瀨都市鉄道の両方で使え、改札でタッチするだけで乗車券を買う必要はありません。", "The IC fare card issued by the Hikarise City Transportation Bureau. Use it on both the Hikarise Monorail and Mitsuse Hikarise Railways — just tap in and out, no ticket needed."],
 "發售價格": ["発売額", "Price"],
 "內含儲值": ["うちチャージ額", "Includes stored value"],

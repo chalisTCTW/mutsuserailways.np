@@ -888,3 +888,8 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap .stub-name { font: 600 12px var(--font); fill: #55606b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 @media (max-width: 720px) { .mapmode .mmhint { display: none; } }
 .sight[hidden], .lchips .lchipbtn[hidden] { display: none; }
+
+.rmap .hs-line.hs-virt { opacity: .6; stroke-dasharray: 6 5; }
+.rmap .st-virt .st-dot { fill: #fff; stroke: var(--hs-color, #136880); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.rmap .st-virt .st-name { fill: #5b6b66; }
+.rmap .st-virt-more { font-size: 11px; fill: #5b6b66; }

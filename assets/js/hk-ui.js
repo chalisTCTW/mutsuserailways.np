@@ -395,6 +395,27 @@
       }
       gSt.append(g); stEls.set(st.id, g);
     });
+    /* 2.22.0：地圖外延伸（設定上已通車、遊戲裡還沒蓋的站）畫成淡色虛線＋空心站 */
+    const VZ = CFGX.mapHsVirt, vSt = VZ && !L.suburb ? H.stations.find(x => x.zh === VZ.from) : null, vA = vSt && L.pos.get(vSt.id);
+    if (vA) {
+      const G = L.grid || 12, pt = q => [vA.x + q[0] * G, vA.y + q[1] * G], vs = VZ.stations.map(v => ({ zh: v.zh, p: pt(v.at) }));
+      const P = [[vA.x, vA.y]].concat(VZ.path.map(pt), vs.map(v => v.p));
+      gHs.append(s('path', { d: roundPath(P, CR), class: 'hs-line hs-virt' }));
+      let mx = W;
+      vs.forEach(v => {
+        const g = s('g', { class: 'st st-virt' });
+        g.append(s('circle', { cx: v.p[0], cy: v.p[1], r: 7, class: 'st-dot' }));
+        g.append(s('text', { x: v.p[0] + 12, y: v.p[1] + 4.5, 'text-anchor': 'start', class: 'st-name' }, v.zh));
+        gSt.append(g); mx = Math.max(mx, v.p[0] + 12 + textW(v.zh, FS) + 12);
+      });
+      if (VZ.more && vs.length) {
+        const e = vs[vs.length - 1].p;
+        gHs.append(s('path', { d: `M${e[0]} ${e[1] - 10} L${e[0]} ${e[1] - 34}`, class: 'hs-line hs-virt' }));
+        gLab.append(s('text', { x: e[0] + 8, y: e[1] - 26, class: 'st-virt-more' }, '→ ' + VZ.more));
+        mx = Math.max(mx, e[0] + 8 + textW('→ ' + VZ.more, 11) + 12);
+      }
+      if (mx > W) { const vb = svg.getAttribute('viewBox').split(' ').map(Number); vb[2] = mx - vb[0]; svg.setAttribute('viewBox', vb.join(' ')); }
+    }
 
     container.replaceChildren(svg);
     const ctl = {

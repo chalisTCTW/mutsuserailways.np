@@ -124,6 +124,10 @@
     if (sv.isHS && hx && hx.towardLabel && (hx.towardFrom || [hx.afterZh]).includes(H.stName(dest))) return { key: 'hsext|' + hx.towardLabel, label: hx.towardLabel + '　方面' };   // 2.8.2：只有開到花宮天照的下行才標「新岩沢 方面」
     // 0.21.0：方向由「這班車實際的下一個停靠站」決定（過去用到終點的最短路徑，環快這類繞行的班次會被分到相反方向）
     let nextSt = dest; for (let k = (e.i || 0) + 1; k < sv.stops.length; k++) if (sv.stops[k].pax !== false) { nextSt = sv.stops[k].station; break; }
+    if (sv.isHS && hx && hx.real) {
+      const a = hx.real.indexOf(H.stName(sid)), b = hx.real.indexOf(H.stName(nextSt));
+      if (a >= 0 && b >= 0) return { key: 'hs|' + (b < a ? 'up' : 'down'), label: null, nb: nextSt, dest };
+    }
     const p = H.shortestPath(sid, nextSt);
     const nb = p && p.length > 1 ? p[1] : nextSt;
     return { key: 'nb|' + nb, label: null, nb, dest };
@@ -291,8 +295,8 @@
           // 1.1.2：延伸段已經通車——合成一段跟真正班次同樣形狀的 leg，接在真實路段之後（或之前）一起顯示在
           // 行程卡片的時刻表裡，不是另外用一行文字說明；票價一樣是「真實路段＋延伸段的分區運費」合併計算。
           let extLeg;
-          if (tVirtual) { const last = j.legs[j.legs.length - 1]; extLeg = H.hsExtLeg(anchorZh, vZh, j.arr + (last.sv.isHS && !last.walk ? 0 : H.minTransfer), last.sv.isHS ? last.gou : ''); }
-          else { const first = j.legs[0]; extLeg = H.hsExtLeg(vZh, anchorZh, j.dep - H.hsExtDuration(vZh, anchorZh) - (first.sv.isHS && !first.walk ? 0 : H.minTransfer), first.sv.isHS ? first.gou : ''); }
+          if (tVirtual) { const last = j.legs[j.legs.length - 1]; extLeg = H.hsExtLeg(anchorZh, vZh, j.arr + (last.sv.isHS && !last.walk ? 0 : H.minTransfer), last.sv.isHS && !last.walk ? (last.gou || String(last.sv.member.number || '')) : ''); }
+          else { const first = j.legs[0]; const g = first.sv.isHS && !first.walk ? (first.gou || String(first.sv.member.number || '')) : '', aS = g ? j.dep : undefined; extLeg = H.hsExtLeg(vZh, anchorZh, j.dep - H.hsExtDuration(vZh, anchorZh, g, aS) - (g ? 0 : H.minTransfer), g, aS); }
           if (extLeg) {
             fare = { yen: (real ? real.yen : 0) + extLeg.fare.zoneFee };
             // 1.2.4：延伸段與相鄰的高速鉄道班次併成同一班車（H.attachExtLeg）；相鄰那段不是高速鉄道時才保留成獨立一段。
@@ -499,5 +503,5 @@
   /* 2.5.0：頁尾顯示入口網站版本，方便確認瀏覽器載入的是不是新檔案（診斷頁：check.html） */
   window.HK_PORTAL_VERSION = '2.6.1';
   try { const n = document.querySelector('footer .nav'); if (n && !n.querySelector('.sewa')) { const a = document.createElement('a'); a.className = 'sewa'; a.href = 'sewa/'; a.textContent = 'SEWA 論壇'; n.appendChild(a); } } catch (e) { /* 不影響頁面 */ }
-  try { const c = document.querySelector('footer .copy'); if (c) { const v = document.createElement('span'); v.className = 'ver'; v.textContent = '　Portal v2.21.10'; c.appendChild(v); } } catch (e) { /* 不影響頁面 */ }
+  try { const c = document.querySelector('footer .copy'); if (c) { const v = document.createElement('span'); v.className = 'ver'; v.textContent = '　Portal v2.22.0'; c.appendChild(v); } } catch (e) { /* 不影響頁面 */ }
 })();
