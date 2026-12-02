@@ -102,7 +102,20 @@
       return tot;
     };
     return hs.map(h => {
-      if (h.walk || h.pts.length !== 2) return h;
+      if (h.walk) return h;
+      if (h.pts.length > 2) {
+        const pts = h.pts.slice(), n = pts.length;
+        for (const [i, j] of [[0, 1], [n - 2, n - 1]]) {
+          const A = pts[i], B = pts[j]; if (overlap(A, B) < 16) continue;
+          const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, o = 14;
+          let best = null;
+          [1, -1].forEach(sg => { const nx = -uy * o * sg, ny = ux * o * sg, A2 = [A[0] + ux * o + nx, A[1] + uy * o + ny], B2 = [B[0] - ux * o + nx, B[1] - uy * o + ny]; const c = overlap(A2, B2) + 100 * near(A2, B2); if (!best || c < best.c) best = { c, A2, B2 }; });
+          pts.splice(j, 0, best.A2, best.B2);
+          if (i === 0) break;
+        }
+        return Object.assign({}, h, { pts });
+      }
+      if (h.pts.length !== 2) return h;
       const [A, B] = h.pts; if (overlap(A, B) < 16) return h;
       const L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, o = 14;
       let best = null;
@@ -112,6 +125,19 @@
         if (!best || c < best.c) best = { c, pts: [A, A2, B2, B] };
       });
       return Object.assign({}, h, { pts: best.pts });
+    });
+  }
+  /** 2.21.7：高速鉄道某一段照指定的轉折點畫（CFG.mapHsVia { '甲>乙': [[x, y], …] }，座標單位同 layout.json override） */
+  function applyHsVia(hs, H, opts, ox, oy) {
+    const CFGX = (root.HK && root.HK.CFG) || root.HK_CONFIG || {}, via = opts.hsVia || CFGX.mapHsVia || {};
+    const zh = id => (H.stById && H.stById[id] ? H.stById[id].zh : id);
+    return hs.map(h => {
+      if (h.walk) return h;
+      const A = zh(h.a), B = zh(h.b), f = via[A + '>' + B], r = via[B + '>' + A];
+      const v = f || (r ? r.slice().reverse() : null);
+      if (!v) return h;
+      const P = v.map(q => [q[0] * GRID + ox, q[1] * GRID + oy]);
+      return Object.assign({}, h, { pts: [h.pts[0], ...P, h.pts[h.pts.length - 1]] });
     });
   }
   function layoutHsPaths(H, pos) {
@@ -706,7 +732,7 @@
         v.x += c.dx || 0; v.y += c.dy || 0;
       });
     }
-    const hsPaths = avoidRailOverlap(layoutHsPaths(H, posMap), paths, posMap);
+    const hsPaths = avoidRailOverlap(applyHsVia(layoutHsPaths(H, posMap), H, opts, ox, oy), paths, posMap);
     hsPaths.forEach(hp2 => hp2.pts.forEach(q => { maxX = Math.max(maxX, q[0]); maxY = Math.max(maxY, q[1]); }));
     const R = { pos: posMap, paths, hsPaths, width: maxX + PAD, height: maxY + PAD, grid: GRID, v3: true };
     return Object.assign(R, v3Diag(H, R));
