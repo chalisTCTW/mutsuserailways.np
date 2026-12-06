@@ -354,3 +354,54 @@ header.sh .gnav .subnav { list-style: none; margin: 0; padding: 8px 0; }
 .po-ok { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--g1); color: #fff; font-size: 20px; }
 .po-res th { width: 9em; }
 @media print { .pass-panel > .h3, .pass-detail, .pass-order, .pass-grid { display: none; } }
+
+/* 2.21.12 車票字級：站名・英文・發著時刻為主角，提高最小字級；修正 mint.css .st 撞名的 36px 空白 */
+.tk.tkA, .tk.tkP { grid-template-rows: minmax(0, 1fr); }
+.tkA-side b { font-size: 4.8cqw; }
+.tkA-side em { font-size: 2.1cqw; letter-spacing: .1em; }
+.tkA-side small { font-size: 2.2cqw; line-height: 1.25; white-space: nowrap; }
+.tkP .tkA-side small { font-size: 1.95cqw; }
+.tkA-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; gap: .9cqw; padding: 2cqw 2.8cqw 1.6cqw; }
+.tkA-top { font-size: 2.4cqw; line-height: 1.3; }
+.tkA-top i { font-size: 2cqw; opacity: .85; }
+.tkA-route { margin-top: .2cqw; gap: 1cqw; }
+.tkA-route .st b { font-size: 6.4cqw; line-height: 1.1; letter-spacing: .04em; }
+.tkA-route .st.long i { font-size: 2.4cqw; line-height: 1.45; }
+.tkA-route .st i { font-size: 2.9cqw; line-height: 1.2; opacity: 1; color: #46534d; }
+.tkA-route .st em { font-size: 3.4cqw; line-height: 1.3; font-weight: 700; }
+.tkA-route .ar { font-size: 4.4cqw; }
+.tkA-via { align-self: center; font-size: 2.3cqw; line-height: 1.4; }
+.tkA-via span + span { font-size: 2cqw; }
+.tkA-seat { align-self: center; padding-top: .8cqw; }
+.tkA-seat .ja { font-size: 3.6cqw; line-height: 1.1; }
+.tkA-seat .en { font-size: 2.4cqw; }
+.tkA-foot { font-size: 2.4cqw; line-height: 1.25; }
+.tkA-foot b { font-size: 4.8cqw; }
+.tkA-no { font-size: 1.95cqw; gap: 2cqw; padding-top: .9cqw; }
+.tkA-no .tk-bar { height: 4.2cqw; }
+.tkA-no .n { line-height: 1.35; }
+.tkHS .tkA-top { margin-bottom: 0; }
+.tkHS .tkA-route { margin-top: 9.8cqw; }
+.tkHS .tkA-seat { padding-top: .5cqw; }
+.tkHS .tkA-route .st b { line-height: 1.02; }
+.tkHS .tkA-body { gap: .7cqw; padding-bottom: 1.4cqw; }
+.tkHS .tkA-seat .en { font-size: 2.1cqw; line-height: 1.1; }
+.tkHS .tkA-foot { line-height: 1.12; }
+.tkHS .tkA-foot b { font-size: 4.4cqw; }
+.tkHS .tkA-no { padding-top: .7cqw; }
+.tkHS .tkA-no .tk-bar { height: 3.6cqw; }
+.tkHS .tkA-no .n { line-height: 1.25; }
+.tkHS-mem { top: 9.6cqw; font-size: 2.3cqw; padding: .5cqw 1.4cqw; }
+.tkHS-mem small { font-size: 1.6cqw; }
+.tkHS .tkA-seat .ja { font-size: 3cqw; }
+.tkHS .tkA-top { font-size: 2.3cqw; line-height: 1.2; }
+.tkP .tkA-body { display: flex; }
+.tkP .tkA-top { font-size: 2.4cqw; }
+.tkP-mid { margin-top: 11cqw; }
+.tkP-pr { font-size: 8.6cqw; }
+.tkP-mid ul { font-size: 2.6cqw; line-height: 1.35; }
+.tkP-mid li i { font-size: 2cqw; line-height: 1.25; margin-bottom: .5cqw; }
+.tkP-ft { font-size: 2.4cqw; padding-top: 1.2cqw; }
+.tkP-ft .no { font-size: 2.1cqw; }
+.tkP-mem small { font-size: 1.5cqw; }
+.tkA-route .st { margin-bottom: 0; }

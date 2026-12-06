@@ -373,6 +373,7 @@
       // 1.4.0：高速鉄道指定席特急券的「開業記念」章（site-config.js 的 hsMemorial＝開業日；設成空字串就不印）
       const HK_CFG_MEM = () => (window.HK_CONFIG && window.HK_CONFIG.hsMemorial) || '';
       // ── 方案 A：硬券・指定券風（1.2.5：定案。日文＋英文同時印在票面上，與網站語言無關；票面固定 10.5 : 5.7） ──
+      const stBox = (name, ...kids) => { const L = [...String(name || '')].length, sz = Math.min(6.4, 32 / Math.max(L, 1)); return h('div', { class: 'st' + (L >= 6 ? ' long' : '') }, h('b', { lang: 'ja', style: L >= 6 ? `font-size:${sz.toFixed(2)}cqw;line-height:${(7.04 / sz).toFixed(2)};letter-spacing:0` : null }, name), ...kids); };
       const T2 = (ja, en, cls) => h('span', { class: 'bi' + (cls ? ' ' + cls : '') }, h('span', { class: 'ja', lang: 'ja' }, ja), h('span', { class: 'en', lang: 'en' }, en));
       const cardA = (t, isEx) => h('article', { class: 'tk tkA' + (isEx && t.hs ? ' tkHS' : ''), 'data-i18n-off': '', style: `--tk:${t.col}` },
         h('div', { class: 'tkA-side' }, h('b', { lang: 'ja' }, t.kind), h('em', { lang: 'en' }, isEx ? 'EXPRESS TICKET' : 'FARE TICKET'), isEx ? h('small', null, '指定席', h('br'), 'Reserved') : null),
@@ -380,9 +381,9 @@
           h('div', { class: 'tkA-top' }, h('span', null, isEx ? (t.sub + (t.gou ? ' ' + t.gou : '')) : '光瀨都市鉄道', h('br'), h('i', { lang: 'en' }, isEx ? (t.subEn || 'Hikarise Urban Railway') : 'Hikarise Urban Railway')), h('span', { class: 'r' }, t.date + ' 発行', h('br'), h('i', { lang: 'en' }, 'Issued ' + t.date))),
           isEx && t.hs && HK_CFG_MEM() ? h('div', { class: 'tkHS-mem' }, h('b', { lang: 'ja' }, '開業記念'), h('small', { lang: 'en' }, HK_CFG_MEM().replace(/-/g, '.'), h('br'), 'OPENING')) : null,
           h('div', { class: 'tkA-route' },
-            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.from), h('i', { lang: 'en' }, t.fromEn), h('em', null, t.dep + ' 発 dep.')),
+            stBox(t.from, h('i', { lang: 'en' }, t.fromEn), h('em', null, t.dep + ' 発 dep.')),
             h('div', { class: 'ar' }, '→'),
-            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.to), h('i', { lang: 'en' }, t.toEn), h('em', null, t.arr + ' 着 arr.'))),
+            stBox(t.to, h('i', { lang: 'en' }, t.toEn), h('em', null, t.arr + ' 着 arr.'))),
           isEx ? h('div', { class: 'tkA-seat' }, t.seatBi) : h('div', { class: 'tkA-via' }, h('span', { lang: 'ja' }, '経由：' + t.via), h('span', { lang: 'en' }, 'Via: ' + t.viaEn)),
           h('div', { class: 'tkA-foot' }, h('span', null, isEx ? T2(`${t.mode}　${t.n} 位`, `${t.modeEn}　${t.n} pax`) : T2(t.pax, t.paxEn)), h('b', null, isEx ? t.fee : t.total)),
           h('div', { class: 'tkA-no' }, barOf(t.no), h('span', { class: 'n' }, '券番 No.', h('br'), noText(t.no)), h('span', { class: 'n' }, '本券は模擬発行・保存されません', h('br'), 'Simulated ticket, not saved.'))));
