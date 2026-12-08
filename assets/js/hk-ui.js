@@ -129,7 +129,7 @@
       const sl = [...new Set([...onEdge[i]].flatMap(g => nameLines(g.name)))];
       let r = I && I.length ? I.filter(x => sl.includes(x)) : [];
       if (!r.length && I && I.length === 1) r = I;
-      if (!r.length) r = sl.slice(0, 1);
+      if (!r.length) { const strong = sl.filter(x => !(byId[x] && byId[x].weak)); r = (strong.length ? strong : sl).slice(0, 1); }
       if (!r.length && H.isLrtEdge && H.isLrtEdge(p) && byId.MONO) r = ['MONO'];
       return r.filter(x => byId[x]);
     });

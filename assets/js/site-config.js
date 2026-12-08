@@ -143,6 +143,7 @@ window.HK_CONFIG = {
     { id: 'S', zh: '白藏山線', prefixes: ['S'], color: '#e74f84', key: '白藏山' },
     { id: 'KU', zh: '倉浦市區線', prefixes: ['KU', 'KS'], color: '#00a6e0', key: '倉浦' },
     { id: 'H', zh: '花川本線', prefixes: ['H', 'HM'], color: '#429769', key: '花川' },
+    { id: 'KAG', zh: '神楽線', prefixes: [], color: '#ff00b0', key: '神楽', operator: '天照神楽鉄道', weak: true },
     { id: 'T', zh: '新中央線', prefixes: ['T'], color: '#c0198e', key: '新中央' },
     { id: 'KB', zh: '上羽本線', prefixes: ['KB'], color: '#8cc63f', key: '上羽' },
     { id: 'M', zh: '松歲線', prefixes: ['M', 'M04A'], color: '#6b7280', key: '松歲' },
@@ -159,6 +160,8 @@ window.HK_CONFIG = {
     '千瀨初海': [null, null, 4],
     '北初海': [null, null, 5], '千瀨鹿部': [null, null, 5], '香崎': [null, null, 5], '千瀨端間': [null, null, 5], '小仁浦': [null, null, 5],
     '音織': [null, null, 6],
+    // 2.22.3：神楽線（天照神楽鉄道）從千瀨初海往西南分出，位置固定
+    '上初海': [100, -88.5, { '千瀨初海': 7, '北天照': 2 }], '北天照': [100, -84.5, { '上初海': 6, '天照': 3 }], '天照': [97, -81.5, { '北天照': 7, '川形': 4 }], '川形': [93, -81.5, 4], '川形鷗別': [89, -81.5, 4],
     '鷹田団地前': [null, null, 2], '佐日原': [null, null, 2], '綾野': [null, null, 2], '照宮': [null, null, 2], '雲中瀬': [null, null, 2], '南雲中瀬': [null, null, 2],
   },
   // 2.21.2：高速鉄道。只停高速鉄道的車站可以對齊別站的 x／y（dx、dy 是再偏移的 px）；2.21.7：mapHsVia 指定某段經過的轉折點（單位同 layout.json）。

@@ -316,6 +316,18 @@
    }
   },
   {
+   "id": "obetsu",
+   "region": "tensho",
+   "zh": "鷗別町",
+   "ja": "鷗別町",
+   "en": "Obetsu Town",
+   "full": {
+    "zh": "十万浦郡鷗別町",
+    "ja": "十万浦郡鷗別町",
+    "en": "Obetsu Town, Jumanmura District"
+   }
+  },
+  {
    "id": "takada",
    "region": "tensho",
    "zh": "鷹田市",
@@ -474,7 +486,12 @@
   "千瀨端間": "hatama",
   "香崎": "hatsumi",
   "千瀨鹿部": "hatsumi",
-  "北初海": "hatsumi"
+  "北初海": "hatsumi",
+  "天照": "tensho",
+  "北天照": "tensho",
+  "上初海": "hatsumi",
+  "川形": "obetsu",
+  "川形鷗別": "obetsu"
  },
  "transfer": [
   "みつせ",
