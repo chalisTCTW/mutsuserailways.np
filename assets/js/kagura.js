@@ -7,13 +7,14 @@
   const pad = n => String(n).padStart(2, '0');
   const hm = t => { const s = ((t % DAY) + DAY) % DAY; return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)); };
   const el = (tag, cls, ...kids) => h(tag, cls ? { class: cls } : null, ...kids);
-  const isKg = sv => /神楽/.test((sv.routeName || '') + (sv.line || ''));
-  const isRapid = sv => /快速/.test(sv.type || sv.routeName || '');
+  let KS = new Set(), KL = new Set();
+  const isKg = sv => /神楽/.test((sv.routeName || '') + (sv.line || '')) || sv.stops.some(x => KS.has(x.station));
+  const isRapid = sv => /快速/.test((sv.type || '') + (sv.routeName || '')) || (sv.stops.some(x => KS.has(x.station)) && !sv.stops.some(x => KL.has(x.station)));
 
   const PH = {
     'shrine-gate': '御天照大神宮的朱紅樓門',
     'obetsu': '川形鷗別站的巴洛克式站房',
-    'train': '田園中奔馳的列車',
+    'train': '與光瀨都市鉄道新5080形連結運轉的神楽線快速',
     'rapid': '停靠川形鷗別站的神楽線快速',
     'kamihatsumi': '上初海站的月台',
     'ikea': '上初海站附近的大型家具賣場',
@@ -21,7 +22,8 @@
     'shrine-night': '夜晚點燈的鳥居參道',
     'obetsu-platform': '川形鷗別站的月台與站房',
     'tensho': '天照站的站房與站前道路',
-    'tensho-platform': '天照站的月台與雨棚'
+    'tensho-platform': '天照站的月台與雨棚',
+    'kawagata': '夜晚的川形站與山坡上的老町並'
   };
   const img = (k, eager) => h('img', {
     src: 'assets/img/kagura/' + k + '.jpg',
@@ -35,11 +37,13 @@
     '上初海': { town: '初海市', note: '站前就是大型家具賣場與新興住宅區，假日有不少搭電車來買家具的家庭。', photo: 'kamihatsumi', link: '上初海' },
     '北天照': { town: '天照市', note: '天照市北邊的住宅區車站，普通列車在這裡交會。', link: '北天照' },
     '天照': { town: '天照市', note: '天照市的傳統市中心。步行約 480 公尺就是御天照大神宮，快速全部停車。', photo: 'tensho', link: '天照', sight: 'otensho' },
-    '川形': { town: '鷗別町', note: '鷗別町東側的小站，田園風景從這裡開始展開。', link: '川形' },
+    '川形': { town: '鷗別町', note: '鷗別町東側的小站。站旁的山坡上是保留著木造老屋的町並，夜晚亮起燈的窗戶一路延伸到月台邊。', photo: 'kawagata', link: '川形' },
     '川形鷗別': { town: '鷗別町', note: '鷗別町的中央車站，保存著少見的巴洛克式站房，是神楽線的終點。', photo: 'obetsu', link: '川形鷗別' }
   };
 
   function model(H) {
+    KS = new Set(); KL = new Set();
+    (H.stations || []).forEach(st => { const n = H.stName(st.id); if (['上初海', '北天照', '天照', '川形', '川形鷗別'].indexOf(n) >= 0) KS.add(st.id); if (['上初海', '北天照', '川形'].indexOf(n) >= 0) KL.add(st.id); });
     const svcs = (H.svcs || []).filter(isKg);
     const longest = svcs.filter(sv => !isRapid(sv)).concat(svcs).sort((a, b) => b.stops.length - a.stops.length)[0];
     const order = [];
@@ -154,7 +158,7 @@
       ev.forEach(e => { const k = Math.floor((e.t % DAY) / 3600); if (!by.has(k)) by.set(k, []); by.get(k).push(e); });
       const tb = el('div', 'kg-tt');
       [...by.keys()].sort((a, b) => a - b).forEach(k => tb.append(h('div', { class: 'row' }, el('b', null, pad(k)),
-        h('div', null, ...by.get(k).map(e => h('span', { class: 'm' + (isRapid(e.sv) ? ' r' : '') + (e.t === last ? ' last' : ''), title: '開往 ' + H.destOf(e.sv, e.i) }, pad(Math.floor(e.t % 3600 / 60))))))));
+        h('div', null, ...by.get(k).map(e => h('span', { class: 'm' + (isRapid(e.sv) ? ' r' : '') + (e.t === last ? ' last' : ''), title: '開往 ' + H.destOf(e.sv, e.i) }, pad(Math.floor(e.t % 3600 / 60)), isRapid(e.sv) ? el('sup', null, '快') : null))))));
       out.append(tb);
       const fl = H.firstLast(ev.map(e => e.t % DAY));
       if (fl) out.append(el('p', 'kg-note', '首班 ' + hm(fl[0]) + '／末班 ' + hm(fl[1])));
@@ -180,7 +184,9 @@
     t.append(h('div', { class: 'kg-tks' },
       tk('神楽一日乘車券', '成人 ¥1,200／兒童 ¥600', '當天可在神楽線全線（千瀨初海～川形鷗別）自由上下車。在千瀨初海、天照、川形鷗別的窗口，或直接向列車司機購買。', '人氣'),
       tk('營運移管紀念入場券', '¥800（5 枚一組）', '紀念府鉄天照線移交天照神楽鉄道營運，收錄上初海、北天照、天照、川形、川形鷗別五站的硬券入場券。數量有限，售完為止。', '限定'),
-      tk('御天照大神宮 參拜車票', '成人 ¥900', '千瀨初海～天照來回車票，附大神宮授與所的御守兌換券。年末年始期間也可以使用。', '')));
+      tk('御天照大神宮 參拜車票', '成人 ¥900', '千瀨初海～天照來回車票，附大神宮授與所的御守兌換券。年末年始期間也可以使用。', ''),
+      tk('天照・千瀨地方二日券', '¥27,500（光瀨都市鉄道發售）', '連續兩天搭乘神楽線各停與快速，加上特急しらたか 3 往復、花川本線 滝井川～音織、新御笠～三浦，以及御笠市煤礦產業博物館的免費參觀券。', '周遊')));
+    t.append(h('div', { class: 'kg-warn' }, el('b', null, '與光瀨都市鉄道連結運轉的快速'), h('p', null, '部分快速會和光瀨都市鉄道的列車連結運轉，1～3 號車為指定席。指定席的費用與規則，以光瀨都市鉄道的規定為準。'), h('p', null, h('a', { href: 'booking.html' }, '光瀨都市鉄道 線上訂票'))));
     t.append(el('p', 'kg-note', '從鷹田、井上、四万、井上追分搭乘直通列車時，該區間的車資依光瀨都市鉄道的規定另計。'));
     p.append(t);
   }
@@ -217,7 +223,9 @@
       h('h3', null, '5010形'),
       h('p', null, '天照神楽鉄道的主力車輛，以光瀨都市鉄道新5080形為基礎打造的單節柴油客車，車頭兩端都有駕駛室，一節就能來回行駛。'),
       h('p', null, '車內是通勤型的長條座椅，原本中門的位置也延長成座位，讓一節車廂坐得下更多人。車身側面是三層的粉紫色飾帶，以及「KAGURA RAILWAYS」的標誌。'),
-      h('p', null, '尖峰時段會兩節連結運轉，快速與普通共用同一款車輛。'))));
+      h('p', null, '尖峰時段會兩節連結運轉，快速與普通共用同一款車輛。'),
+      h('p', null, '部分快速會和光瀨都市鉄道新5080形連結運轉，1～3 號車（新5080形）為指定席，指定席規則以光瀨都市鉄道為準。'))),
+      h('figure', { class: 'kg-fig' }, img('train'), h('figcaption', null, PH.train)));
     p.append(c);
   }
 

@@ -373,7 +373,6 @@
       // 1.4.0：高速鉄道指定席特急券的「開業記念」章（site-config.js 的 hsMemorial＝開業日；設成空字串就不印）
       const HK_CFG_MEM = () => (window.HK_CONFIG && window.HK_CONFIG.hsMemorial) || '';
       // ── 方案 A：硬券・指定券風（1.2.5：定案。日文＋英文同時印在票面上，與網站語言無關；票面固定 10.5 : 5.7） ──
-      const stBox = (name, ...kids) => { const L = [...String(name || '')].length, sz = Math.min(6.4, 32 / Math.max(L, 1)); return h('div', { class: 'st' + (L >= 6 ? ' long' : '') }, h('b', { lang: 'ja', style: L >= 6 ? `font-size:${sz.toFixed(2)}cqw;line-height:${(7.04 / sz).toFixed(2)};letter-spacing:0` : null }, name), ...kids); };
       const T2 = (ja, en, cls) => h('span', { class: 'bi' + (cls ? ' ' + cls : '') }, h('span', { class: 'ja', lang: 'ja' }, ja), h('span', { class: 'en', lang: 'en' }, en));
       const cardA = (t, isEx) => h('article', { class: 'tk tkA' + (isEx && t.hs ? ' tkHS' : ''), 'data-i18n-off': '', style: `--tk:${t.col}` },
         h('div', { class: 'tkA-side' }, h('b', { lang: 'ja' }, t.kind), h('em', { lang: 'en' }, isEx ? 'EXPRESS TICKET' : 'FARE TICKET'), isEx ? h('small', null, '指定席', h('br'), 'Reserved') : null),
@@ -381,9 +380,9 @@
           h('div', { class: 'tkA-top' }, h('span', null, isEx ? (t.sub + (t.gou ? ' ' + t.gou : '')) : '光瀨都市鉄道', h('br'), h('i', { lang: 'en' }, isEx ? (t.subEn || 'Hikarise Urban Railway') : 'Hikarise Urban Railway')), h('span', { class: 'r' }, t.date + ' 発行', h('br'), h('i', { lang: 'en' }, 'Issued ' + t.date))),
           isEx && t.hs && HK_CFG_MEM() ? h('div', { class: 'tkHS-mem' }, h('b', { lang: 'ja' }, '開業記念'), h('small', { lang: 'en' }, HK_CFG_MEM().replace(/-/g, '.'), h('br'), 'OPENING')) : null,
           h('div', { class: 'tkA-route' },
-            stBox(t.from, h('i', { lang: 'en' }, t.fromEn), h('em', null, t.dep + ' 発 dep.')),
+            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.from), h('i', { lang: 'en' }, t.fromEn), h('em', null, t.dep + ' 発 dep.')),
             h('div', { class: 'ar' }, '→'),
-            stBox(t.to, h('i', { lang: 'en' }, t.toEn), h('em', null, t.arr + ' 着 arr.'))),
+            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.to), h('i', { lang: 'en' }, t.toEn), h('em', null, t.arr + ' 着 arr.'))),
           isEx ? h('div', { class: 'tkA-seat' }, t.seatBi) : h('div', { class: 'tkA-via' }, h('span', { lang: 'ja' }, '経由：' + t.via), h('span', { lang: 'en' }, 'Via: ' + t.viaEn)),
           h('div', { class: 'tkA-foot' }, h('span', null, isEx ? T2(`${t.mode}　${t.n} 位`, `${t.modeEn}　${t.n} pax`) : T2(t.pax, t.paxEn)), h('b', null, isEx ? t.fee : t.total)),
           h('div', { class: 'tkA-no' }, barOf(t.no), h('span', { class: 'n' }, '券番 No.', h('br'), noText(t.no)), h('span', { class: 'n' }, '本券は模擬発行・保存されません', h('br'), 'Simulated ticket, not saved.'))));
@@ -457,6 +456,19 @@
         { k: '⇄', ...T3('新光瀨 出發、前往任一車站的高速鉄道直通班次，可搭乘 1 往復', '新光瀬から任意の駅へ向かう高速鉄道直通列車に、1往復乗車できます', 'One round trip on a through high-speed service from Shin-Hikarise to any station') },
         { k: '⇄', ...T3('前往松沢国際空港的特急列車班次，可搭乘 1 往復', '松沢国際空港行きの特急列車に、1往復乗車できます', 'One round trip on a limited express to Matsuzawa International Airport') },
         { k: '★', ...T3('懷永美術館、舊港務局海關所參觀費用折抵；NAJIMA王子住宿 1 晚', '懐永美術館・旧港務局税関所の入館料割引、NAJIMAプリンス 1泊付き', 'Discounts on admission to the Kaiei Museum and the Former Port Authority Customs House, plus 1 night at the NAJIMA Prince') }
+      ] },
+    { id: 'ts2', reg: true, n: 2, price: 27500, col: '#7a2f5c', img: 'assets/photo/pass-tensho.webp', pos: '50% 55%', alt: '櫻花沿著水路盛開的天照地方',
+      regions: ['tensho', 'sense'], credit: ['mikasa-coal'],
+      name: T3('天照・千瀨地方二日券', '天照・千瀬地方2日券', 'Tensho–Sense Area 2-Day Pass'),
+      who: T3('特急しらたか往返，加上花川本線北段與神楽線的兩天旅行', '特急しらたかの往復と、花川本線北部・神楽線をめぐる2日間の旅', 'A two-day trip with Shirataka round trips plus the northern Hanakawa Main Line and the Kagura Line'),
+      side: ['天照・千瀬', '周遊券'], sideEn: 'TENSHO · SENSE',
+      tk: [['しらたか・スーパーしらたか　3往復', 'Shirataka / Super Shirataka: 3 round trips', 1], ['滝井川〜音織・新御笠〜三浦　乗り放題', 'Unlimited: Takiigawa–Otori, Shin-Mikasa–Miura'], ['天照神楽鉄道　各停・快速乗り放題', 'Kagura Railway unlimited'], ['御笠市炭鉱産業博物館　入館無料', 'Free museum admission', 1]],
+      perks: [
+        { k: '⇄', ...T3('特急しらたか／スーパーしらたか：從みつせ或天照・千瀨地方任一車站出發，可免費搭乘 3 往復', '特急しらたか・スーパーしらたか：みつせ、または天照・千瀬地方の任意の駅から、3往復まで無料で乗車できます', 'Limited Express Shirataka / Super Shirataka: up to 3 free round trips from Mitsuse or any station in the Tensho and Sense areas') },
+        { k: '∞', ...T3('無限次搭乘 滝井川－音織 全區間的各停與快速列車', '滝井川〜音織の全区間で、各駅停車と快速に乗り放題', 'Unlimited rides on local and rapid trains across the full Takiigawa–Otori section') },
+        { k: '∞', ...T3('無限次搭乘 新御笠－三浦 的各停列車', '新御笠〜三浦間の各駅停車に乗り放題', 'Unlimited rides on local trains between Shin-Mikasa and Miura') },
+        { k: '∞', ...T3('無限次搭乘 天照神楽鉄道 神楽線的各停與快速列車', '天照神楽鉄道 神楽線の各駅停車と快速に乗り放題', 'Unlimited rides on local and rapid trains of the Tensho Kagura Railway Kagura Line') },
+        { k: '★', ...T3('御笠市煤礦產業博物館 免費參觀券', '御笠市炭鉱産業博物館 無料入館券', 'Free admission ticket to the Mikasa Coal Mining Industry Museum') }
       ] }
   );
   const passPerDay = p => Math.round(p.price / p.n);

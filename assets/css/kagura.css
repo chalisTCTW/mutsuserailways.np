@@ -177,3 +177,10 @@ html[data-size="l"] .kg-body { font-size: 18.5px; }
   .kg-line .ph { grid-column: 2; }
   .kg-logo b { font-size: 21px; }
 }
+.kg-tt .m sup { font-size: .6em; margin-left: 1px; }
+.kg-fig { grid-column: 1 / -1; margin: 4px 0 0; }
+.kg-fig img { width: 100%; border-radius: 8px; display: block; }
+.kg-fig figcaption { font-size: .85em; color: var(--kg-mut); margin-top: 4px; }
+.kg-warn b { display: block; color: #8a4b00; }
+.kg-warn p { margin: 4px 0 0; }
+.kg-tks + .kg-warn { margin-top: 14px; }
