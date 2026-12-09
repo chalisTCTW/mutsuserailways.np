@@ -125,7 +125,7 @@ boardsEl.addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)retu
 main.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;sort=t.dataset.s;drawList()});
 q.addEventListener('input',()=>{kw=q.value.trim();if(location.hash)history.replaceState(null,'',location.pathname);drawList()});
 window.addEventListener('hashchange',route);
-fetch('forum.json?v=6').then(r=>r.json()).then(d=>{B=d.B;P=d.P;drawBoards();route();setInterval(()=>document.querySelectorAll('.ago[data-d]').forEach(e=>{if(e.dataset.d)e.textContent=rel(e.dataset.d)}),60000)}).catch(()=>{main.innerHTML='<p style="padding:18px">文章載入失敗，請重新整理。</p>'});
+fetch('forum.json?v=7').then(r=>r.json()).then(d=>{B=d.B;P=d.P;drawBoards();route();setInterval(()=>document.querySelectorAll('.ago[data-d]').forEach(e=>{if(e.dataset.d)e.textContent=rel(e.dataset.d)}),60000)}).catch(()=>{main.innerHTML='<p style="padding:18px">文章載入失敗，請重新整理。</p>'});
 }
 </script>
 </body>
