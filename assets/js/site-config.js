@@ -150,7 +150,7 @@ window.HK_CONFIG = {
     { id: 'MONO', zh: '光瀨都市單軌', prefixes: [], color: '#1f6fd0', key: '單軌', lrt: true },
   ],
   mapWildCodes: ['MTS', 'HIK'],
-  stationAlias: { '五原千歳': '五原千歲' },
+  stationAlias: { '五原千歳': '五原千歲', '見沼/府厅前': '見沼/府庁前' },
   mapDefaultMode: { map: 'B', home: 'B', live: 'A' },
   // 2.21.0：路線圖的線形固定（只給方向，不固定位置）：[null, null, 方向] 或 [null, null, { 鄰站: 方向 }]。方向 0＝右、2＝下、4＝左、5＝左上、6＝上。
   // data/layout.json 的 override 有寫同一站時以 layout.json 為準。
