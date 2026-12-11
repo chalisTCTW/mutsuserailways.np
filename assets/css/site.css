@@ -893,3 +893,8 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap .st-virt .st-dot { fill: #fff; stroke: var(--hs-color, #136880); stroke-width: 2; stroke-dasharray: 3 2.5; }
 .rmap .st-virt .st-name { fill: #5b6b66; }
 .rmap .st-virt-more { font-size: 11px; fill: #5b6b66; }
+.rmap .vl-out { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.rmap .vl-in { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.rmap .st-vl .st-dot { stroke: #fff; stroke-width: 1.6; }
+.rmap .vl-name { font-size: 12px; font-weight: 700; }
+.rmap.dim .vl-out, .rmap.dim .vl-in, .rmap.dim .st-vl, .rmap.dim .vl-name { opacity: .3; }

@@ -417,6 +417,31 @@
       if (mx > W) { const vb = svg.getAttribute('viewBox').split(' ').map(Number); vb[2] = mx - vb[0]; svg.setAttribute('viewBox', vb.join(' ')); }
     }
 
+    /* 2.24.1：他社路線的延伸（預定）：空心線＋實心站點，座標相對於 from 站（單位同 layout.json） */
+    (CFGX.mapVirtLines || []).forEach(VL => {
+      const a0 = L.suburb ? null : H.stations.find(x => x.zh === VL.from), A = a0 && L.pos.get(a0.id);
+      if (!A) return;
+      const G = L.grid || 12, pt = q => [A.x + q[0] * G, A.y + q[1] * G], vs = VL.stations.map(v => ({ zh: v.zh, p: pt(v.at), lab: v.lab || 'below' }));
+      const P = [[A.x, A.y]].concat((VL.path || []).map(pt), vs.map(v => v.p)), d = roundPath(P, CR);
+      gHs.append(s('path', { d, class: 'vl-out', style: `stroke:${VL.color}` }), s('path', { d, class: 'vl-in' }));
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const grow = (ax, ay, bx, by) => { x0 = Math.min(x0, ax); y0 = Math.min(y0, ay); x1 = Math.max(x1, bx); y1 = Math.max(y1, by); };
+      vs.forEach(v => {
+        const g = s('g', { class: 'st st-vl' }), w = textW(v.zh, FS), ty = v.lab === 'above' ? v.p[1] - 11 : v.p[1] + 19;
+        g.append(s('circle', { cx: v.p[0], cy: v.p[1], r: 5.5, class: 'st-dot', style: `fill:${VL.color}` }));
+        g.append(s('text', { x: v.p[0], y: ty, 'text-anchor': 'middle', class: 'st-name' }, v.zh));
+        gSt.append(g); grow(v.p[0] - w / 2 - 4, ty - FS, v.p[0] + w / 2 + 4, ty + 4);
+      });
+      if (VL.label && vs.length) {
+        const q = VL.labelAt ? pt(VL.labelAt) : [vs[0].p[0], vs[0].p[1] - 26], t = VL.label + (VL.operator ? '（' + VL.operator + '）' : '');
+        gLab.append(s('text', { x: q[0], y: q[1], class: 'vl-name', style: `fill:${VL.color}` }, t));
+        grow(q[0] - 4, q[1] - 13, q[0] + textW(t, 12) + 4, q[1] + 4);
+      }
+      const vb = svg.getAttribute('viewBox').split(' ').map(Number), m = 12;
+      const nx0 = Math.min(vb[0], x0 - m), ny0 = Math.min(vb[1], y0 - m), nx1 = Math.max(vb[0] + vb[2], x1 + m), ny1 = Math.max(vb[1] + vb[3], y1 + m);
+      svg.setAttribute('viewBox', [nx0, ny0, nx1 - nx0, ny1 - ny0].map(v => v.toFixed(0)).join(' '));
+    });
+
     container.replaceChildren(svg);
     const ctl = {
       svg, stEls,
