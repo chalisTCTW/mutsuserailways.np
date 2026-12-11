@@ -215,6 +215,7 @@
           const d = roundPath(offPts(pts, (k - (n - 1) / 2) * GAP), CR), w = g.lrt ? 2.4 : SW;
           if (g.light) gSCase.append(s('path', { d, class: 'strip-case', style: `stroke-width:${w + 1.8}px` }));
           const el = s('path', { d, class: 'e-line strip', style: `--lc:${g.color};--lw:${w}px` }); gEdge.append(el); lines.push(el);
+          if (g.home && LMD.byId[g.home] && LMD.byId[g.home].hollow) { const inn = s('path', { d, class: 'e-hollow', style: `stroke-width:${(w * 0.45).toFixed(1)}px` }); gEdge.append(inn); lines.push(inn); }
         });
       } else {
         const ls = LMD.edgeLines[i].length ? LMD.edgeLines[i] : [null], n = ls.length, w = n > 1 ? 5 : LWA;
@@ -223,6 +224,7 @@
         ls.forEach((lid, k) => {
           const ln = lid ? LMD.byId[lid] : null, d = roundPath(offPts(pts, (k - (n - 1) / 2) * 5.6), CR);
           const el = s('path', { d, class: 'e-line' + (lrt ? ' lrt' : ''), style: ln && !lrt ? `--lc:${ln.color};--lw:${w}px` : null }); gEdge.append(el); lines.push(el);
+          if (ln && ln.hollow && !lrt) { const inn = s('path', { d, class: 'e-hollow', style: `stroke-width:${(w * 0.45).toFixed(1)}px` }); gEdge.append(inn); lines.push(inn); }
         });
       }
       edgeEls.push({ p, line: lines, casing, i, pts });
@@ -384,7 +386,8 @@
       if (cp && cp.runs.length) cp.runs.forEach(r => g.append(s('rect', { x: (-r.len / 2).toFixed(1), y: -3.9, width: r.len.toFixed(1), height: 7.8, rx: 3.9, class: 'st-cap', transform: `translate(${r.cx.toFixed(1)} ${r.cy.toFixed(1)}) rotate(${r.ang.toFixed(1)})` })));
       else {
         if (multi) g.append(s('circle', { cx: q.x, cy: q.y, r: 11, class: 'st-ring' }));
-        g.append(s('circle', { cx: q.x, cy: q.y, r: multi ? 6.5 : 8, class: 'st-dot' }));
+        const hl = !multi && (LMD.LINES || []).find(l => l.hollow && H.codes(st.id).length && H.codes(st.id).every(c => (l.prefixes || []).includes(String(c).replace(/\d+[A-Z]?$/, ''))));
+        g.append(s('circle', { cx: q.x, cy: q.y, r: multi ? 6.5 : (hl ? 6 : 8), class: 'st-dot' + (hl ? ' st-hollowline' : ''), style: hl ? `fill:${hl.color}` : null }));
       }
       const label = s('text', { x: q.x + lp.dx, y: q.y + lp.dy, 'text-anchor': lp.a, class: 'st-name' + (MAJ.has(st.zh) ? ' major' : '') }, (H.codes(st.id).length ? [s('tspan', { class: 'st-code' }, H.codeText(st.id)), s('tspan', { dx: 4 }, st.zh)] : st.zh));
       g.append(label);
