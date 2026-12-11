@@ -538,6 +538,7 @@
     const fact = (k, v) => { if (v == null || v === '') return; facts.append(h('dt', null, k), h('dd', null, v)); };
     await areaData(); const myDist = distOf(name);
     if (myDist) fact('所在地', areaText(myDist));
+    if (e.operator) fact('經營', e.operator);
     if (st) {
       fact('停靠路線', lines.length ? h('span', { class: 'sl' }, lines) : null);
       if (H.zonesConfigured) fact('票價分區', st.zones && st.zones.length ? `第 ${st.zones.join('・')} 區` : null);
@@ -553,7 +554,7 @@
     root.append(h('div', { class: 'crumb' }, h('a', { href: 'index.html' }, '首頁'), ' ＞ ', h('a', { href: 'sights.html#stations' }, '沿線景點與車站介紹'), ' ＞ ', st ? st.zh : name));
     root.append(h('section', { class: 'sp-hero' + (hero ? '' : ' nophoto') },
       h('div', null,
-        h('div', { class: 'sp-name' }, h('h1', null, st ? st.zh : name), sid ? H.codeBadges(sid) : null),
+        h('div', { class: 'sp-name' }, h('h1', null, st ? st.zh : name), sid ? H.codeBadges(sid) : null, ...(e.tags || []).map(t => h('span', { class: 'sp-tag ' + (t.k || '') }, t.t))),
         st && st.en ? h('p', { class: 'sp-sub' }, st.en) : null,
         ...(e.intro || []).map(t => h('p', { class: 'sp-intro' }, t)), facts.children.length ? facts : null, btns),
       hero));

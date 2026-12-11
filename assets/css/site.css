@@ -901,3 +901,8 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap .st-vl .st-dot { stroke: #fff; stroke-width: 1.6; }
 .rmap .vl-name { font-size: 12px; font-weight: 700; }
 .rmap.dim .vl-out, .rmap.dim .vl-in, .rmap.dim .st-vl, .rmap.dim .vl-name { opacity: .3; }
+
+/* 2.25.0：車站頁的公司標示 */
+.sp-tag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; vertical-align: middle; background: #eef1f4; color: #4a5866; border: 1px solid #d5dce3; }
+.sp-tag.other { background: #eaf1fb; color: #1d5fbf; border-color: #c4d6f0; }
+.sp-tag.border { background: #fff4e0; color: #9a6400; border-color: #f0d6a0; }

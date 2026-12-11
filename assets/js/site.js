@@ -492,6 +492,7 @@
       else if (page === 'sights') await HK.viewSights(H, app);
       else if (page === 'station') await HK.viewStationPage(H, app);
       else if (page === 'guide') HK.viewGuide(H, app);
+      else if (page === 'hikacard') HK.viewHikacard(H, app);
       else if (page === 'airport') HK.viewAirport(H, app);
       else if (page === 'kobana') HK.viewServices(H, app);
     } catch (e) {

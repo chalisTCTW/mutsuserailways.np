@@ -121,5 +121,17 @@
     return box;
   }
 
-  Object.assign(HK, { hikacardSection, hikacardNgEdges: ngEdgeKeys });
+  /** 2.25.0：HIKACARD 獨立分頁（hikacard.html）：本體介紹＋網站限定紀念卡。 */
+  function viewHikacard(H, app) {
+    const C = ((HK.CFG) || root.HK_CONFIG || {}).hikacard || {};
+    app.append(hikacardSection(H, { side: 'rail' }));
+    (C.memorial || []).forEach(m => {
+      app.append(el('section', { class: 'hc hc-memo', id: 'memorial-' + m.id },
+        el('div', { class: 'hc-head' }, el('p', { class: 'hc-en' }, 'MEMORIAL CARD'), el('h2', null, m.name), el('p', { class: 'hc-lead' }, el('span', { class: 'hc-webonly' }, '網站限定'))),
+        el('div', { class: 'hc-memo-body' }, el('div', { class: 'hc-cards' }, cardFigure(m)), el('div', { class: 'hc-memo-text' }, ...(m.text || []).map(t => el('p', null, t))))));
+    });
+    app.append(el('p', { class: 'note' }, '搭乘指南與常見問題請見 ', el('a', { href: 'guide.html' }, '乘車指南・FAQ'), '。'));
+  }
+
+  Object.assign(HK, { hikacardSection, hikacardNgEdges: ngEdgeKeys, viewHikacard });
 })(typeof window !== 'undefined' ? window : globalThis);

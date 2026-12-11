@@ -49,3 +49,11 @@
 .mapbox .legend i.hc-lg { display: inline-block; width: 30px; height: 6px; border: 0; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
 .mapbox .legend i.hc-lg.ok { background: var(--g1, #1f6b54); }
 .mapbox .legend i.hc-lg.ng { background: repeating-linear-gradient(90deg, #a3abb4 0 6px, transparent 6px 10px); }
+
+/* 2.25.0：紀念卡 */
+.hc-memo { margin-top: 28px; }
+.hc-memo-body { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 20px; align-items: start; }
+.hc-memo-text p { margin: 0 0 10px; line-height: 1.8; }
+.hc-webonly { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #104e37; color: #fff; font-size: 12px; font-weight: 700; }
+@media (max-width: 760px) { .hc-memo-body { grid-template-columns: 1fr; } }
+.hc-memo .hc-cards { grid-template-columns: 1fr; }
