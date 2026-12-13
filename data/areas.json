@@ -364,6 +364,18 @@
    }
   },
   {
+   "id": "uo",
+   "region": "sense",
+   "zh": "宇尾市",
+   "ja": "宇尾市",
+   "en": "Uo City",
+   "full": {
+    "zh": "宇尾市",
+    "ja": "宇尾市",
+    "en": "Uo City"
+   }
+  },
+  {
    "id": "hatama",
    "region": "sense",
    "zh": "千瀨端間街",
@@ -491,7 +503,14 @@
   "北天照": "tensho",
   "上初海": "hatsumi",
   "川形": "obetsu",
-  "川形鷗別": "obetsu"
+  "川形鷗別": "obetsu",
+  "自治医大": "otori",
+  "千瀨松田": "otori",
+  "恋浦": "otori",
+  "相守": "uo",
+  "広岡": "uo",
+  "南宇尾": "uo",
+  "千瀨宇尾": "uo"
  },
  "transfer": [
   "みつせ",

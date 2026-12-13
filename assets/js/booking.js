@@ -550,6 +550,7 @@
         kids.push(h('h3', { class: 'h3' }, `${p.n} 日券`, h('small', { class: 'pass-yen' }, yen(p.price), '　', h('span', null, '大人'))), h('p', { class: 'lead' }, p.who),
           p.seatFree ? h('p', { class: 'note' }, '七日券已含指定席座席費，以及高速鉄道 2 往復（乘車費）。') : h('p', { class: 'note' }, '搭乘指定席列車時，須另付指定席座席費。'));
       }
+      kids.push(h('p', { class: 'note' }, '高之川鉄道（高之川本線 音織～千瀨宇尾）不適用光瀨都市鉄道的多日券與各項周遊券，搭乘時請另外購買乘車券。'));
       detail.replaceChildren(...kids);
     }
     function drawCards() {
