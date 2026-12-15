@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北太平洋重工業｜光瀨都市鉄道 資源配布</title>
+<meta name="claude:search" content="北太平洋重工業為光瀨都市鉄道伺服器發布 MTR 模組與車輛包的配布頁。列出伺服器目前版本、各車輛包的照片、介紹與利用規約，可選擇資料夾檢查版本，ATOS 需輸入密碼才能取得連結。深海藍搭配薄荷綠的鐵道車輛製作所風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f8,#0b1419);--card:light-dark(#fff,#13212a);--ink:light-dark(#122630,#e2eef2);--mute:light-dark(#566b74,#8fa6ae);--sea:#0f3550;--mint:light-dark(#22997e,#4cc6a8);--mint2:light-dark(#dcf3ec,#163a33);--pink:light-dark(#d64b74,#f27c9d);--line:light-dark(#d9e4e8,#22343d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:var(--mint)}button,input,textarea{font:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;background:var(--sea)}
+.hero img{width:100%;height:min(62vh,560px);object-fit:cover;opacity:.9}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,30,46,.92) 0%,rgba(11,30,46,.55) 55%,rgba(11,30,46,.1) 100%);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;padding-block:28px}
+.brand{font-size:15px;opacity:.85;letter-spacing:.02em}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:6px 0 10px}
+.hero p{max-width:46ch;margin:0;opacity:.9}
+.srv{margin-top:18px;background:rgba(255,255,255,.96);color:#122630;border-radius:16px;padding:14px 16px;max-width:720px}
+.srv b{font-weight:400;font-family:Huninn,sans-serif;color:#22997e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#e7f5f1;border-radius:999px;padding:2px 10px;font-size:14px}
+.chip i{font-style:normal;color:#d64b74}
+.cap{position:absolute;right:12px;top:10px;font-size:13px;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:999px}
+</style>
+<header class="hero">
+<img src="img/n8000-hero.webp" alt="沿著河岸彎道行駛的新 8000 形">
+<span class="cap">新 8000 形</span>
+<div class="ov"><div class="wrap">
+<div class="brand">北太平洋重工業 · North Pacific Heavy Industries</div>
+<h1>光瀨都市鉄道 資源配布</h1>
+<p>光瀨都市鉄道伺服器使用的模組與車輛包。進伺服器前，請先把版本對齊下面這一組。</p>
+<div class="srv"><b>伺服器目前版本</b>　<span id="upd"></span> 更新<div class="chips" id="chips"></div></div>
+</div></div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:9px}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:7px 14px;border-radius:999px;background:var(--mint2);font-size:15px}
+</style>
+<nav><div class="wrap"><a href="#news">最近更新</a><a href="#atos">ATOS</a><a href="#packs">車輛包</a><a href="#mods2">模組</a><a href="#deps">前置模組</a><a href="#check">版本檢查</a><a href="#terms">利用規約</a></div></nav>
+
+<style>
+section{padding:34px 0 8px}
+section h2{font-size:30px;margin-bottom:4px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.tl time{color:var(--mint);font-family:Huninn,sans-serif}
+.sample{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<section id="news"><div class="wrap">
+<h2>最近更新</h2>
+<ul class="tl" id="tl"></ul>
+</div></section>
+
+<style>
+.atos{background:var(--sea);color:#e8f2f6;border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.atos{grid-template-columns:minmax(0,1fr)}}
+.atos h3{font-size:26px;color:#fff}
+.atos .v{color:#7fe0c6}
+.atos ul{margin:10px 0 0;padding-left:20px}
+.atos li{margin-bottom:6px}
+.gate{background:rgba(255,255,255,.08);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
+.gate input{width:100%;min-height:44px;border-radius:10px;border:1px solid #4d6b7c;background:#0b2233;color:#fff;padding:0 12px;font-size:16px}
+.gate input:focus-visible{outline:3px solid #7fe0c6}
+.msg{font-size:14px;min-height:1.4em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--mint);color:#fff;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--mint);border:1px solid var(--mint)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.atos .btn{background:#2fb595}
+</style>
+<section id="atos"><div class="wrap">
+<h2>ATOS 運行管理系統</h2>
+<p class="lead">ATOS 只提供給光瀨都市鉄道地圖使用，需要輸入密碼才能取得下載連結。</p>
+<div class="atos">
+<div>
+<h3>光瀨都市鉄道 ATOS <span class="v" id="atosv"></span></h3>
+<p style="margin:6px 0 0">調度、車內廣播、PIDS、月台門、平交道、軌道旁鐵絲網等功能。需要 MTR 4.0.5 與 MAGIC 1.2.0。</p>
+<ul>
+<li>ATOS 現在與將來都只限光瀨都市鉄道地圖使用。</li>
+<li>ATOS 中所有原創模型，未經授權申請不得二次配布。</li>
+<li>ATOS 中使用的非原創第三方模型，無論是否申請，都不得在光瀨都市鉄道地圖以外的場所公開發布或使用。</li>
+<li>受規約限制的第三方模型，請見下方「利用規約」。</li>
+</ul>
+</div>
+<form class="gate" id="gate">
+<label for="pw">下載密碼</label>
+<input id="pw" type="password" autocomplete="off" inputmode="numeric" placeholder="請輸入伺服器公告的密碼">
+<button class="btn" type="submit">取得下載連結</button>
+<div class="msg" id="msg">輸入密碼，代表您同意本頁的利用規約。</div>
+</form>
+</div>
+</div></section>
+
+<style>
+.packs{display:grid;gap:22px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:820px){.pk{grid-template-columns:minmax(0,1fr)}}
+.gal{position:relative;background:#0b1e2c}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.strip img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.strip figure{height:100%}.gal{min-height:260px}
+@media(max-width:820px){.strip img{height:260px}}
+.strip figcaption{position:absolute;left:10px;bottom:10px;font-size:13px;color:#fff;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:999px}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#122630;cursor:pointer;font-size:20px}
+.arr.l{left:8px}.arr.r{right:8px}
+.body{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pk h3{font-size:24px}
+.op{font-size:13px;border-radius:999px;padding:1px 10px;color:#fff;display:inline-block;margin-bottom:6px}
+.ver{flex:none;background:var(--mint2);color:var(--mint);border-radius:10px;padding:2px 10px;font-family:Huninn,sans-serif}
+.meta{font-size:14px;color:var(--mute)}
+.body p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.lic{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.lic b{font-weight:700}
+.lic ul{margin:4px 0 0;padding-left:18px}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rule{font-size:13px;border-radius:999px;padding:1px 10px}
+.y{background:var(--mint2);color:var(--mint)}.n{background:light-dark(#fde6ed,#3a1d27);color:var(--pink)}.a{background:light-dark(#fff1d6,#3a2e14);color:light-dark(#9a6400,#f0c060)}
+.warn{font-size:14px;color:var(--pink)}
+.dl{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<section id="packs"><div class="wrap">
+<h2>車輛包</h2>
+<p class="lead">放進 <code>resourcepacks</code> 資料夾並在遊戲內啟用。同一個車輛包只保留一個版本，舊檔請刪除。</p>
+<div class="packs" id="pk"></div>
+<h3 style="font-size:22px;margin:26px 0 10px">其他資源包</h3><div class="deps" id="ot"></div>
+<p class="sample">預覽用：雲端連結已接上，但檔案的分享權限還沒開，目前只有擁有者能下載。介紹與照片待補的項目會再更新。</p>
+</div></section>
+
+<style>
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.dep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px}
+.dep h3{font-size:19px}
+</style>
+<section id="mods2"><div class="wrap">
+<h2>北太平洋重工業模組</h2>
+<p class="lead">放進 <code>mods</code> 資料夾，舊版本請刪除。適用本頁的利用規約。</p>
+<div class="deps" id="m2"></div>
+</div></section>
+
+<section id="deps"><div class="wrap">
+<h2>前置模組</h2>
+<p class="lead">其他作者的模組請到原作者頁面下載，本頁不轉載。版本請與伺服器一致。</p>
+<div class="deps" id="dp"></div>
+</div></section>
+
+<style>
+.chk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.res{display:grid;gap:6px}
+.r{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.s{flex:none;border-radius:999px;padding:1px 10px;font-size:13px;color:#fff}
+.ok{background:#22997e}.old{background:#d64b74}.miss{background:#7b8c93}.dup{background:#c98415}
+</style>
+<section id="check"><div class="wrap">
+<h2>版本檢查</h2>
+<p class="lead">選擇遊戲的 mods 與 resourcepacks 資料夾，網頁只讀取檔名，不會上傳任何檔案。也可以直接貼上檔名。</p>
+<div class="chk">
+<div class="pick">
+<label class="btn" for="fm">選擇 mods 資料夾</label><input id="fm" type="file" webkitdirectory multiple>
+<label class="btn" for="fr">選擇 resourcepacks 資料夾</label><input id="fr" type="file" webkitdirectory multiple>
+<button class="btn alt" id="demo" type="button">用範例試試看</button>
+</div>
+<textarea id="ta" placeholder="或貼上檔名，一行一個"></textarea>
+<div><button class="btn" id="go" type="button">檢查</button></div>
+<div class="res" id="res"></div>
+</div>
+</div></section>
+
+<style>
+.terms{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px 16px}
+.terms h3{font-size:20px;margin:18px 0 6px}
+.terms ol{margin:0;padding-left:22px}
+.terms li{margin-bottom:6px}
+.credit{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.credit li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+@media(max-width:600px){.credit li{grid-template-columns:minmax(0,1fr)}}
+footer{padding:32px 0 44px;color:var(--mute);font-size:14px}
+</style>
+<section id="terms"><div class="wrap">
+<h2>利用規約</h2>
+<p class="lead">下載或使用本頁任何資源，即視為同意以下規約。各車輛包另有個別規約，寫在該車輛包的說明中，個別規約優先適用。</p>
+<div class="terms">
+<h3>第一條　適用範圍</h3>
+<ol><li>本規約適用於北太平洋重工業在本頁發布的所有模組、車輛包與附帶素材（以下稱「本資源」）。</li>
+<li>本資源以在光瀨都市鉄道伺服器（以下稱「本地圖」）中使用為前提製作與發布。</li></ol>
+<h3>第二條　可以做的事</h3>
+<ol><li>在本地圖中遊玩、駕駛、建設時使用本資源。</li>
+<li>拍攝使用本資源的截圖與影片並公開發表，建議註明「北太平洋重工業／光瀨都市鉄道」。</li>
+<li>個別規約明確允許改造的模型，可依該規約自行改造。</li></ol>
+<h3>第三條　禁止事項</h3>
+<ol><li>未經授權，將本資源或其中任何模型、貼圖、音效重新上傳、轉載或二次配布。</li>
+<li>將改造後的本資源公開配布。</li>
+<li>在本地圖以外的地圖、伺服器或作品中使用本資源中的第三方模型，無論是否取得北太平洋重工業同意。</li>
+<li>將本資源用於商業或營利目的。</li>
+<li>將本資源或其中的模型冒稱為自己的作品。</li>
+<li>將本資源的下載密碼或下載連結公開，或提供給本地圖以外的人。</li></ol>
+<h3>第四條　第三方素材</h3>
+<ol><li>本資源中的第三方素材，著作權屬於各原作者，並依各原作者的利用規約使用。</li>
+<li>北太平洋重工業對第三方素材不具任何再授權的權利。需要在其他地方使用時，請直接聯絡原作者。</li>
+<li>ATOS 中受管理與利用規約限制的第三方模型如下：</li></ol>
+<ul class="credit" id="cr"></ul>
+<h3>第五條　授權申請</h3>
+<ol><li>北太平洋重工業全權所有的模型（個別規約中註明者），可向北太平洋重工業申請使用或改造許可。</li>
+<li>申請前請先確認該模型是否包含第三方素材；包含第三方素材的部分須另外取得原作者同意。</li></ol>
+<h3>第六條　免責</h3>
+<ol><li>使用本資源造成的遊戲資料損壞、存檔問題或其他損失，北太平洋重工業不負責任。請在更新前備份世界資料。</li></ol>
+<h3>第七條　規約的變更</h3>
+<ol><li>本規約可能在未事先通知的情況下修改，修改後的規約公布於本頁即生效。</li></ol>
+</div>
+</div></section>
+
+<footer><div class="wrap">北太平洋重工業 · 光瀨都市鉄道　|　本頁不轉載其他作者的作品，前置模組請至原作者頁面下載。</div></footer>
+
+<script>
+{
+const D={updated:"2026-12-15",
+news:[["12/15","資源配布頁上線（預覽）"],["12/14","光瀨都市鉄道標準車輛包 v14"],["12/13","ATOS 1.15.3：鐵絲網離軌道中心改為 2.5 格，舊的請拆除後重新放置"],["12/13","ATOS 1.15.2：修正停車時間縮短後被誤判為誤點的問題"],["12/12","G211 系／8210 形 v16"],["12/11","高之川鉄道 4000 形 v1 首次發布"]],
+atos:{v:"1.15.3",re:/hikarise-atos-([\d.]+)\.jar/i,lock:{s:"0ipfmLlGpBnWhuGkxhccXw==",i:"pMDMqWaoJp2auPWg",c:"idaMX+mgaCIT2uplMuGw1dcWYsPyZVPBmEBnDCijVK69qn+E5/2C/3Da/UGCVVPe3M6kjPLoSkLqEAGKIE8hn3fDJPiCrSOqbaxJB5+Dy6UMUDXhezjJaA=="}},
+packs:[
+{n:"光瀨都市鉄道標準車輛包",op:["光瀨都市鉄道","#22997e"],v:"v14",d:"2026-12-14",sz:"36.7 MB",u:"1pYXwBOS7O2JyhFDEqWNNX2soEoj8F-57",re:/Hikarise_NewStandard.*_v(\d+)\.zip/i,
+img:[["s8000-2000-1","新 8000 形 2000 番台"],["n2100-1","新 2100 形"],["n1150-1","新 1150 形"],["c1100-1","新 1100 形"],["c1000-1","新 1000 形"]],
+intro:"光瀨都市鉄道伺服器的主力車型包，包含新世代通勤電車新 1000 形、新 1100 形、新 1150 形，高速中距離通勤車新 2100 形，以及特急形車輛新 8000 形。",
+tags:["新1000","新1100","新1150","新2100","新8000"],
+lic:[["新 1000 形","由水音車両 MCT-B 改造，可自由改造使用（仍須遵守水音車両的原規約）。","a"],["新 1100 形、新 1150 形","由帝立車輛以水音車両與河津重工的素材建模，北太平洋重工業改造。未經授權不得二次配布。","n"],["新 2100 形","由帝立車輛以水音車両與河津重工的素材建模，Claude 與北太平洋重工業改造。未經授權不得二次配布。","n"],["新 8000 形","由寶条帝都設計與配布，在合作前提下製作光瀨都市鉄道版本。北太平洋重工業不具任何私下授權權利，也不允許在光瀨都市鉄道以外的地圖使用。授權請洽寶条帝都。","n"]],
+links:[["寶条帝都","https://hojyoteito.blog.fc2.com/"]],warn:"v8、v12、v13 與「1123版」請刪除，只保留 v14。"},
+{n:"新 5080 形",op:["光瀨都市鉄道・天照神楽鉄道","#7a4f9e"],v:"v40",d:"2026-12-08",sz:"4.4 MB",u:"1aBqUyHPc8WxBDablKH7GuDdR58QyOsaR",re:/Hikarise_New5080_v(\d+)\.zip/i,
+img:[["n5080-main","新 5080 形（左）"],["n5080-1","新 5080 形"],["n5080-2","新 5080 形"]],
+intro:"前府鉄開發的節能形地方鉄道柴油車，目前使用於光瀨都市鉄道與天照神楽鉄道線。包含天照神楽鉄道 5010 形。",
+tags:["新5080","天照神楽5010"],
+lic:[["新 5080 形、天照神楽鉄道 5010 形","北太平洋重工業全權所有，可向北太平洋重工業申請使用與改造許可。","y"]]},
+{n:"G211 系／新 8210 形",op:["光瀨都市鉄道","#22997e"],v:"v16",d:"2026-12-12",sz:"14.8 MB",u:"1ueFsPXd7T6rTkVGbXNS_CXS8u1WloBKO",re:/G211_MTR.*_v(\d+)\.zip/i,
+img:[["g211-main","新 8210 形"],["s8210-1","新 8210 形"],["s8210-2","新 8210 形"]],
+intro:"GR 於 1990 年代開發的高速特急形車輛，氣密性與高速性能優異。光瀨都市鉄道以新 8210 形投入スーパーしらたか。本包由朝霧重工與北太平洋重工業共同開發。",
+tags:["G211","新8210"],
+lic:[["G211 系、新 8210 形","朝霧重工與北太平洋重工業共同所有。北太平洋重工業不具任何私下授權權利，也不允許在光瀨都市鉄道以外的地圖使用。授權請洽朝霧重工。","n"]],
+links:[["朝霧重工","https://sites.google.com/view/asagiri-rtm/"]],warn:"舊名稱的 Kalina_G211 v15 請刪除。"},
+{n:"HR-S1 系",op:["万瀬高速鉄道","#2a5fa8"],v:"v23",d:"2026-11-29",sz:"35.7 MB",u:"1E9f5c5QRrICo5cFMm_wpALKsIScGF0d5",re:/Hikarise_HR-S1.*_v(\d+)\.zip/i,
+img:[["hs-viaduct","HR-S1 系"],["hs-sunset","HR-S1 系"],["hs-interior","車內"]],
+intro:"万瀬高速鉄道 2026 年開業時投入的主力高速車輛，8 輛編組。",
+tags:["HR-S1","8輛"],
+lic:[["HR-S1 系","北太平洋重工業全權所有，經授權使用寶条帝都設計的座椅與相關素材。不允許在光瀨都市鉄道以外的地圖使用。","n"]]},
+{n:"新 9000 形",op:["光瀨都市鉄道","#22997e"],v:"v38",d:"2026-12-04",sz:"27.8 MB",miss:1,re:/Hikarise_New9000.*_v(\d+)\.zip/i,img:[],
+intro:"深藍色特急形車輛，車頭有白鷺標誌。（介紹與規約待補）",tags:["新9000"],lic:[],warn:"舊的 8car v37 請刪除。"},
+{n:"高之川鉄道 4000 形",op:["高之川鉄道","#b5522f"],v:"v1",d:"2026-12-11",sz:"3.5 MB",u:"1kliP8mjBZa3D8Dq2xLirZUR8LPPucqha",re:/Takanogawa_4000.*_v(\d+)\.zip/i,img:[["t4000-main","高之川鉄道 4000 形"],["st-uo1","千瀨宇尾站"]],
+intro:"高之川鉄道的新世代主力車型之一，行駛於高之川本線 音織～千瀨宇尾。",tags:["4000"],lic:[["高之川鉄道 4000 形","北太平洋重工業全權所有。只能在光瀨都市鉄道地圖使用，禁止改造與二次配布。","n"]]}
+],
+mods2:[["Treemaker","2.9.1","286 KB","1jUP5LoiVdV9NNS-LonCBah8fKEPBVXDx","光瀨的樹木生成工具。"],["嘉禮納皇家空軍模組（gf7m-avionics）","0.15.0","293 KB","1ntB3XJNoWhj3TVsM9oxq-6ePHkLtrgbN","GF-7M BLOCK 50 戰鬥機的航電與飛行輔助模組。"]],
+others:[["貨物列車包","v2","6.6 MB","17MXAidk6Ap01Ojh2Q2sxUous181oItQL"],["光瀨都市單軌（HIKARISE Monorail）","v13","3.9 MB","1o1ok-hEZ21qO1kMJtlBBqwFuf_eX2ZHN"],["軌道檢測車","v11","5.3 MB","1fKFExR3xyyMK6JeuBPtUYYKRI18WuF6U"],["20000 系","—","2.6 MB","1n_CZPDbpWirIfVbqPQWsu7TL6iZHyj2s"],["10000 系","—","84.5 MB","1gAWNFrkBmQHJQ06BwUat3UIQ_L-Am7W_"],["15000 系","—","85.3 MB","1BRVshftZKqxebtD-T-7LFMim3sfuW6cL"],["LED 車側顯示（20 m 車）","—","5.9 MB","1osKLMzCO0lRqb0NEOE3MMcpN9WkYbT9D"],["LED 車側顯示","—","26 KB","1Gmo4IQtUeJkFkvqRYK9vITUK3rC_J7Bj"]],
+deps:[["MTR","4.0.5","Minecraft Transit Railway 本體（Fabric 1.20.4）","https://modrinth.com/mod/minecraft-transit-railway"],["Fabric API","0.97.3","Fabric 前置","https://modrinth.com/mod/fabric-api"],["MAGIC","1.2.0","MTR 附加模組，ATOS 需要","https://modrinth.com/"],["JCM","2.2.3","車輛包腳本支援","https://modrinth.com/"],["MSD","4.0.5-1.4.5","MTR 車站裝飾","https://modrinth.com/"]],
+credit:[["四門標準型月台門組合","伊与田車両製作所","https://iyodatrecdakusyon.wixsite.com/my-site/post/dtr%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%89%E3%82%A2%E3%83%91%E3%83%83%E3%82%AF"],["號誌燈與信號機","水音車両","https://minatocc.com/"],["昇降バー式月台柵（bars_v2）","友人提供（作者名稱待補）。授權條件：不得營利、不得發布改造版",""],["U-PG 剪票口","ろくある／柚穂車輌",""],["平交道遮斷器（已於先前版本停用並移除）","RTM 原版",""]]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$('upd').textContent=D.updated;$('atosv').textContent=D.atos.v;
+$('chips').innerHTML=[["ATOS",D.atos.v],...D.packs.map(p=>[p.n,p.v])].map(([n,v])=>`<span class="chip">${esc(n)} <i>${esc(v)}</i></span>`).join('');
+$('tl').innerHTML=D.news.map(([t,x])=>`<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`).join('');
+const RL={y:"可申請改造",n:"禁止二次配布",a:"可自由改造"};
+$('pk').innerHTML=D.packs.map((p,k)=>`<article class="pk">
+<div class="gal">${p.img.length?`<div class="strip" id="st${k}">${p.img.map(([f,c])=>`<figure><img loading="lazy" src="img/${esc(f)}.webp" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${p.img.length>1?`<button class="arr l" data-s="${k}" data-d="-1" aria-label="上一張">‹</button><button class="arr r" data-s="${k}" data-d="1" aria-label="下一張">›</button>`:''}`:`<div style="min-height:240px;display:grid;place-items:center;color:#8fa6ae">照片待補</div>`}</div>
+<div class="body"><div class="hd"><div><span class="op" style="background:${p.op[1]}">${esc(p.op[0])}</span><h3>${esc(p.n)}</h3></div><span class="ver">${esc(p.v)}</span></div>
+<div class="meta">${esc(p.d)} · ${esc(p.sz)}</div><p>${esc(p.intro)}</p>
+<div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+${p.lic.length?`<div class="lic"><b>利用規約</b><ul>${p.lic.map(([a,b])=>`<li><b>${esc(a)}</b>：${esc(b)}</li>`).join('')}</ul><div class="rules">${[...new Set(p.lic.map(l=>l[2]))].map(r=>`<span class="rule ${r}">${RL[r]}</span>`).join('')}<span class="rule n">限光瀨都市鉄道地圖</span></div>${(p.links||[]).map(([n,u])=>`<div style="margin-top:4px">原作者：<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></div>`).join('')}</div>`:''}
+${p.warn?`<div class="warn">${esc(p.warn)}</div>`:''}
+<div class="dl">${p.u?`<a class="btn" href="https://drive.google.com/file/d/${esc(p.u)}/view" target="_blank" rel="noopener">雲端下載</a>`:`<span class="warn">尚未上傳到雲端</span>`}</div></div></article>`).join('');
+document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>{const s=$('st'+b.dataset.s);s.scrollBy({left:s.clientWidth*b.dataset.d,behavior:'smooth'})}));
+$('dp').innerHTML=D.deps.map(([n,v,d,u])=>`<div class="dep"><h3>${esc(n)} <span class="ver">${esc(v)}</span></h3><div class="meta">${esc(d)}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">前往原作者頁面</a>`:'<span class="meta">隨 ATOS 一起提供</span>'}</div>`).join('');
+$('m2').innerHTML=D.mods2.map(([n,v,z,u,d])=>`<div class="dep"><h3>${esc(n)} <span class="ver">${esc(v)}</span></h3><div class="meta">${esc(z)}</div><div>${esc(d)}</div><a href="https://drive.google.com/file/d/${esc(u)}/view" target="_blank" rel="noopener">雲端下載</a></div>`).join('');
+$('ot').innerHTML=D.others.map(([n,v,z,u])=>`<div class="dep"><h3>${esc(n)} <span class="ver">${esc(v)}</span></h3><div class="meta">${esc(z)}</div><a href="https://drive.google.com/file/d/${esc(u)}/view" target="_blank" rel="noopener">雲端下載</a></div>`).join('');
+$('cr').innerHTML=D.credit.map(([a,b,u])=>`<li><span>${esc(a)}</span><span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(b)}</a>`:esc(b)}</span></li>`).join('');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('gate').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m.textContent='確認中…';
+try{const L=D.atos.lock,km=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value.trim()),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.s),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+const u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.i)},k,b64(L.c)));
+m.innerHTML=`密碼正確：<a href="${esc(u)}" target="_blank" rel="noopener" style="color:#7fe0c6">開啟 ATOS 下載資料夾</a>`}catch(_){m.textContent='密碼不正確，請確認伺服器公告。'}});
+const items=[{n:"ATOS",v:D.atos.v,re:D.atos.re},{n:"Treemaker",v:"2.9.1",re:/hikarise-treemaker-([\d.]+)\.jar/i},{n:"嘉禮納皇家空軍模組",v:"0.15.0",re:/gf7m-avionics-([\d.]+)\.jar/i},...D.packs];
+const norm=v=>String(v).replace(/^v/i,'');let names=[];
+function check(){const lines=[...names,...$('ta').value.split(/\r?\n/)].map(s=>s.trim()).filter(Boolean);
+const out=items.map(x=>{const h=lines.map(l=>l.match(x.re)).filter(Boolean).map(m=>m[1]);
+if(!h.length)return['miss',x.n,'沒有找到，請下載 '+x.v];
+if(h.length>1)return['dup',x.n,'同時有 '+h.join('、')+'，只保留 '+x.v];
+return norm(h[0])===norm(x.v)?['ok',x.n,'已是 '+x.v]:['old',x.n,'目前是 '+h[0]+'，請更新到 '+x.v]});
+const lab={ok:'最新',old:'要更新',miss:'缺少',dup:'重複'};
+$('res').innerHTML=out.map(([s,n,t])=>`<div class="r"><span class="s ${s}">${lab[s]}</span><span>${esc(n)}：${esc(t)}</span></div>`).join('')}
+const pick=e=>{names=[...new Set([...names,...[...e.target.files].map(f=>f.name)])];check()};
+$('fm').addEventListener('change',pick);$('fr').addEventListener('change',pick);$('go').addEventListener('click',check);
+$('demo').addEventListener('click',()=>{names=[];$('ta').value=["hikarise-atos-1.15.1.jar","Hikarise_HR-S1_8car_InteriorB_MTR_4.0.5_v23.zip","Hikarise_New5080_v40.zip","Hikarise_New9000_8car_MTR_4.0.5_v37.zip","Hikarise_New9000_v38.zip","Hikarise_NewStandard_v8.zip","Hikarise_NewStandard_v13.zip","G211_MTR_4.0.5_v16.zip"].join('\n');check()});
+}
+</script>
+</body>
+</html>
