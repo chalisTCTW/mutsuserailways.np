@@ -714,11 +714,11 @@ window.HK_I18N_DICT = {
 ],
 "勝守、天鳥崎、本磯島 一車直達": [
 "勝守・天鳥崎・本磯島　乗り換えなし",
-"Katsumori, Amatorizaki, Motoisojima — no transfer"
+"Katsumori, Tentorizaki, Hon-Izoshima — no transfer"
 ],
 "特急こばな直達勝守、天鳥崎、本磯島，沿線是漁港、神社與海岸風景。使用最新的 8000 形，最高時速 160 公里，全車指定席，備有 USB 充電口。": [
 "特急こばなは勝守・天鳥崎・本磯島へ直通し、沿線には漁港、神社、海岸の景色が広がります。最新の8000形（最高時速160km）を使用し、全車指定席、USB充電口を備えています。",
-"Limited Express Kobana runs directly to Katsumori, Amatorizaki and Motoisojima, with fishing ports, shrines and coastline along the way. It uses the latest 8000 series (top speed 160 km/h), all cars reserved, with USB charging ports."
+"Limited Express Kobana runs directly to Katsumori, Tentorizaki and Hon-Izoshima, with fishing ports, shrines and coastline along the way. It uses the latest 8000 series (top speed 160 km/h), all cars reserved, with USB charging ports."
 ],
 "新 8000 形": [
 "新8000形",
@@ -786,7 +786,7 @@ window.HK_I18N_DICT = {
 ],
 "天鳥崎神社": [
 "天鳥崎神社",
-"Amatorizaki Shrine"
+"Tentorizaki Shrine"
 ],
 "海岸、夕陽、神社與參拜街道。傍晚前往最美。": [
 "海岸、夕日、神社と参道。夕方に訪れるのが最も美しい。",
@@ -802,7 +802,7 @@ window.HK_I18N_DICT = {
 ],
 "主要停靠站：勝守、天鳥崎、本磯島。詳細的停靠站與時刻會在時刻表資料更新後顯示在這裡。": [
 "主な停車駅：勝守・天鳥崎・本磯島。詳しい停車駅と時刻は、時刻表データの更新後にここに表示されます。",
-"Main stops: Katsumori, Amatorizaki, Motoisojima. Detailed stops and times will appear here after timetable data is updated."
+"Main stops: Katsumori, Tentorizaki, Hon-Izoshima. Detailed stops and times will appear here after timetable data is updated."
 ],
 "前往時刻表": [
 "時刻表へ",
@@ -874,7 +874,7 @@ window.HK_I18N_DICT = {
 ],
 "往機場請搭乘空港LINER；往勝守、天鳥崎、本磯島請搭乘特急こばな。": [
 "空港へは空港LINER、勝守・天鳥崎・本磯島へは特急こばなをご利用ください。",
-"Take Airport LINER for the airport; Limited Express Kobana for Katsumori, Amatorizaki and Motoisojima."
+"Take Airport LINER for the airport; Limited Express Kobana for Katsumori, Tentorizaki and Hon-Izoshima."
 ],
 "乘車指南與常見問題": [
 "ご利用案内・FAQ",
@@ -1966,7 +1966,7 @@ window.HK_I18N_DICT = {
 ],
 "勝守、天鳥崎、本磯島 一車直達。新 8000 形，最高時速 160 公里，全車指定席，備有 USB 充電口。": [
 "勝守・天鳥崎・本磯島へ乗り換えなし。新8000形、最高時速160km、全車指定席、USB充電口あり。",
-"No transfer to Katsumori, Amatorizaki and Motoisojima. New 8000 series, top speed 160 km/h, all cars reserved, USB charging ports."
+"No transfer to Katsumori, Tentorizaki and Hon-Izoshima. New 8000 series, top speed 160 km/h, all cars reserved, USB charging ports."
 ],
 "新型列車": [
 "新型車両",
@@ -2078,7 +2078,7 @@ window.HK_I18N_DICT = {
 ],
 "平倉公園西・東平倉": [
 "平倉公園西・東平倉",
-"Hekura-koen-nishi / Higashi-Hekura"
+"Hekura-koen-nishi / Tohekura"
 ],
 "點選車站，可查看接下來的發車與時刻表；想看列車位置請到「即時列車動態」。": [
 "駅を選ぶと、次の発車と時刻表を確認できます。列車の位置は「列車走行位置」でご覧ください。",
@@ -2178,7 +2178,7 @@ window.HK_I18N_DICT = {
 ],
 "特急こばな 登場 勝守、天鳥崎、本磯島一車直達（新 8000 形）": [
 "特急こばな　登場　勝守・天鳥崎・本磯島へ乗り換えなし（新8000形）",
-"Limited Express Kobana debuts — no transfer to Katsumori, Amatorizaki, Motoisojima (new 8000 series)"
+"Limited Express Kobana debuts — no transfer to Katsumori, Tentorizaki, Hon-Izoshima (new 8000 series)"
 ],
 "新2100形 營運開始 最高時速 160 公里": [
 "新2100形　営業運転開始　最高時速160km",
@@ -2298,7 +2298,7 @@ window.HK_I18N_DICT = {
 ],
 "あまとりざきじんじゃ": [
 "あまとりざきじんじゃ",
-"Amatorizaki-jinja"
+"Tentorizaki-jinja"
 ],
 "神社・海岸": [
 "神社・海岸",
@@ -2310,7 +2310,7 @@ window.HK_I18N_DICT = {
 ],
 "天鳥崎神社位於海岸邊，參拜者沿著街道一路走向鳥居與社殿，鹹鹹的海風會陪著你走完整段路。": [
 "天鳥崎神社は海岸沿いにあり、参拝者は参道を歩いて鳥居と社殿へ向かいます。潮風が道のりのあいだずっと寄り添います。",
-"Amatorizaki Shrine stands on the coast; worshippers walk the approach road to the torii and shrine buildings, accompanied by salty sea breezes all the way."
+"Tentorizaki Shrine stands on the coast; worshippers walk the approach road to the torii and shrine buildings, accompanied by salty sea breezes all the way."
 ],
 "傍晚是這裡最迷人的時段：夕陽把海面與屋瓦染成橘紅色，社殿的剪影映在天色裡。參拜之後可以回到參拜街道，逛逛沿路的小店，再搭電車回程。從天鳥崎中央站步行即可抵達。": [
 "夕方は最も魅力的な時間帯です。夕日が海面と屋根瓦を橙赤色に染め、社殿のシルエットが空に浮かびます。参拝のあとは参道に戻って、沿道の小さな店をのぞき、電車で帰るのもよいでしょう。天鳥崎中央駅から歩いて行けます。",
@@ -2338,7 +2338,7 @@ window.HK_I18N_DICT = {
 ],
 "夕陽下的天鳥崎一帶": [
 "夕日の天鳥崎周辺",
-"Amatorizaki area at sunset"
+"Tentorizaki area at sunset"
 ],
 "ひかりせしりつはくぶつかん": [
 "ひかりせしりつはくぶつかん",
@@ -2490,7 +2490,7 @@ window.HK_I18N_DICT = {
 ],
 "東平倉": [
 "東平倉",
-"Higashi-Hekura"
+"Tohekura"
 ],
 "紀念・歷史": [
 "記念・歴史",
@@ -2506,7 +2506,7 @@ window.HK_I18N_DICT = {
 ],
 "公園腹地寬廣，草坪與樹木環繞著雕像，晴天的藍天與白色雕像形成鮮明的對比。鐵道從公園旁經過，雕像和列車常常同時入鏡，是拍照的熱門地點。從平倉公園西站或東平倉站都可以步行前往。": [
 "公園は広く、芝生と木々が像を囲み、晴れた日の青空と白い像が鮮やかな対比をなします。鉄道は公園のそばを通り、像と列車が同じ写真に収まることも多く、人気の撮影スポットです。平倉公園西駅または東平倉駅から歩いて行けます。",
-"The park is spacious, with lawns and trees around the statue; on sunny days the blue sky contrasts vividly with the white statue. The railway passes beside the park, so the statue and a train often fit in the same shot—a popular photo spot. A walk from Hekura-koen-nishi or Higashi-Hekura station."
+"The park is spacious, with lawns and trees around the statue; on sunny days the blue sky contrasts vividly with the white statue. The railway passes beside the park, so the statue and a train often fit in the same shot—a popular photo spot. A walk from Hekura-koen-nishi or Tohekura station."
 ],
 "1947 年立憲運動與和平民主化的紀念": [
 "1947年の立憲運動と平和的民主化の記念",
@@ -2522,7 +2522,7 @@ window.HK_I18N_DICT = {
 ],
 "最近車站：平倉公園西、東平倉": [
 "最寄り駅：平倉公園西、東平倉",
-"Nearest stations: Hekura-koen-nishi, Higashi-Hekura"
+"Nearest stations: Hekura-koen-nishi, Tohekura"
 ],
 "飛鳥雕像與行駛中的列車": [
 "飛鳥の像と走る列車",
@@ -3038,7 +3038,7 @@ window.HK_I18N_DICT = {
 ],
 "天鳥崎神社的最近車站，從這裡步行就能走到參拜街道。": [
 "天鳥崎神社の最寄駅。ここから参道へ歩いて行けます。",
-"The nearest station to Amatorizaki Shrine; the approach to the shrine is a short walk away."
+"The nearest station to Tentorizaki Shrine; the approach to the shrine is a short walk away."
 ],
 "光瀨市立博物館的最近車站。": [
 "光瀬市立博物館の最寄駅。",
@@ -3054,11 +3054,11 @@ window.HK_I18N_DICT = {
 ],
 "平倉市革命紀念公園的最近車站之一，公園就在鐵道旁。": [
 "平倉市革命記念公園の最寄駅のひとつ。公園は線路のすぐそばです。",
-"One of the nearest stations to Heikura Revolution Memorial Park, which lies right beside the tracks."
+"One of the nearest stations to Hekura Revolution Memorial Park, which lies right beside the tracks."
 ],
 "平倉市革命紀念公園的最近車站之一。": [
 "平倉市革命記念公園の最寄駅のひとつ。",
-"One of the nearest stations to Heikura Revolution Memorial Park."
+"One of the nearest stations to Hekura Revolution Memorial Park."
 ],
 "戸宮武道競技場的最近車站之一，也可以步行轉乘大學前站。": [
 "戸宮武道競技場の最寄駅のひとつ。大学前駅へ歩いて乗り換えることもできます。",
@@ -3138,15 +3138,15 @@ window.HK_I18N_DICT = {
 ],
 "花川本線": [
 "花川本線",
-"Hanakawa Main Line"
+"Hanagawa Main Line"
 ],
 "花川本線快速": [
 "花川本線快速",
-"Hanakawa Main Line Rapid"
+"Hanagawa Main Line Rapid"
 ],
 "花川本線特別快速": [
 "花川本線特別快速",
-"Hanakawa Main Line Special Rapid"
+"Hanagawa Main Line Special Rapid"
 ],
 "特急あおさぎ": [
 "特急あおさぎ",
@@ -3590,11 +3590,11 @@ window.HK_I18N_DICT = {
 ],
 "花川本線特別快速松歲線直通": [
 "花川本線特別快速松歲線直通",
-"Hanakawa Main Line Special Rapid — through service to the Matsutoshi Line"
+"Hanagawa Main Line Special Rapid — through service to the Matsutoshi Line"
 ],
 "花川本線松歲線直通": [
 "花川本線松歲線直通",
-"Hanakawa Main Line — through service to the Matsutoshi Line"
+"Hanagawa Main Line — through service to the Matsutoshi Line"
 ],
 "特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": [
 "特急は全車指定席（半額の立席特急券もあります）。特別快速は1・2号車が指定席、3号車以降は自由席です。高速鉄道は全車指定席（立席特急券はなく、運賃は別計算）です。行程の中に予約できる区間が1つでもあれば、乗り換えを含む全行程を表示します。",
@@ -3734,7 +3734,7 @@ window.HK_I18N_DICT = {
 ],
 "新勝守至東平倉由光瀨都市鉄道管轄，東平倉至新岩沢由白令鉄道管轄。新岩沢為目前開業的終點。": [
 "新勝守～東平倉は光瀬都市鉄道、東平倉～新岩沢は白令鉄道の管轄です。新岩沢が現在の開業区間の終点です。",
-"Shin-Katsumori to Higashi-Hekura is operated by Hikarise Urban Railway; Higashi-Hekura to Shin-Iwasawa by Bering Railway. Shin-Iwasawa is the current terminus."
+"Shin-Katsumori to Tohekura is operated by Hikarise Urban Railway; Tohekura to Shin-Iwasawa by Bering Railway. Shin-Iwasawa is the current terminus."
 ],
 "新勝守": [
 "新勝守",
@@ -3786,11 +3786,11 @@ window.HK_I18N_DICT = {
 ],
 "光瀨都市鉄道 管轄（新勝守～東平倉）": [
 "光瀬都市鉄道 管轄（新勝守～東平倉）",
-"Hikarise Urban Railway (Shin-Katsumori – Higashi-Hekura)"
+"Hikarise Urban Railway (Shin-Katsumori – Tohekura)"
 ],
 "白令鉄道 管轄（東平倉～新岩沢）": [
 "白令鉄道 管轄（東平倉～新岩沢）",
-"Bering Railway (Higashi-Hekura – Shin-Iwasawa)"
+"Bering Railway (Tohekura – Shin-Iwasawa)"
 ],
 "延伸方向（高之川市中心）": [
 "延伸方向（高之川市中心）",
@@ -3798,7 +3798,7 @@ window.HK_I18N_DICT = {
 ],
 "2026 年登場，擔任万瀨高速鉄道的所有列車。": [
 "2026年に登場し、万瀬高速鉄道の全列車を担当します。",
-"Debuting in 2026, the HR-Shin01 series runs every service on the line."
+"Debuting in 2026, the HR-S01 series runs every service on the line."
 ],
 "2+2 配置。1・8 號車（車頭・車尾）各 8 席（2 排），其餘車輛每節 40 席": [
 "2+2配置。1・8号車（先頭・最後尾）は各8席（2列）、その他は1両40席",
@@ -3818,11 +3818,11 @@ window.HK_I18N_DICT = {
 ],
 "高架橋上的 HR-新01系": [
 "高架橋を行くHR-新01系",
-"HR-Shin01 on the viaduct"
+"HR-S01 on the viaduct"
 ],
 "月台上的 HR-新01系": [
 "ホームのHR-新01系",
-"HR-Shin01 at the platform"
+"HR-S01 at the platform"
 ],
 "與月台並行": [
 "ホームと並走",
@@ -3930,7 +3930,7 @@ window.HK_I18N_DICT = {
 ],
 "雪中米色的東平倉高架站房": [
 "雪の中のベージュ色の東平倉高架駅舎",
-"The beige elevated station building of Higashi-Hekura in the snow"
+"The beige elevated station building of Tohekura in the snow"
 ],
 "米色的高架站房": [
 "ベージュ色の高架駅舎",
@@ -4252,12 +4252,12 @@ window.HK_I18N_DICT = {
 "新8000形0番台・全車指定席（另有立席）": ["新8000形0番台・全車指定席（立席特急券もあり）", "New 8000 Series 0s · All-reserved (standing tickets also available)"],
 "新2100形・含松歲線直通班次": ["新2100形・松歳線直通列車を含む", "New 2100 Series · includes Matsutoshi Line through-service trains"],
 "10000形・新1150形": ["10000形・新1150形", "10000 Series / New 1150 Series"],
-"HR-新01系・2026.11.16 開通": ["HR-新01系・2026年11月16日開業", "HR-Shin01 Series · opened 2026-11-16"],
+"HR-新01系・2026.11.16 開通": ["HR-新01系・2026年11月16日開業", "HR-S01 Series · opened 2026-11-16"],
 "新8000形1000番台・特急あおさぎ": ["新8000形1000番台・特急あおさぎ", "New 8000 Series 1000s, Ltd. Exp. AOSAGI"],
 "新8000形0番台・特急こばな": ["新8000形0番台・特急こばな", "New 8000 Series 0s, Ltd. Exp. KOBANA"],
-"新2100形・花川本線特別快速": ["新2100形・花川本線特別快速", "New 2100 Series, Hanakawa Main Line Special Rapid"],
-"10000形／新1150形・環狀快速白藏山線直通": ["10000形／新1150形・環状快速白藏山線直通", "10000/New 1150 Series, Loop Semi-Fast (Shirakura Line)"],
-"HR-新01系・万瀨高速鉄道": ["HR-新01系・万瀨高速鉄道", "HR-Shin01 Series, Manse High-Speed Rail"],
+"新2100形・花川本線特別快速": ["新2100形・花川本線特別快速", "New 2100 Series, Hanagawa Main Line Special Rapid"],
+"10000形／新1150形・環狀快速白藏山線直通": ["10000形／新1150形・環状快速白蔵山線直通", "10000/New 1150 Series, Loop Semi-Fast (Shirakura Line)"],
+"HR-新01系・万瀨高速鉄道": ["HR-新01系・万瀨高速鉄道", "HR-S01 Series, Manse High-Speed Rail"],
 "1・2 號車為商務車廂（1+2 配置）：1 號車 4 排 12 席、2 號車 12 排 36 席；3～8 號車為一般車廂（2+2 配置），8 號車（車尾）8 席（2 排），其餘每節 40 席": [
 "1・2号車はビジネスシート車両（1＋2配置）：1号車は4列12席、2号車は12列36席。3～8号車は一般車両（2＋2配置）で、8号車（最後尾）は8席（2列）、その他は各車40席",
 "Cars 1 and 2 are business class (1+2 layout): Car 1 has 4 rows of 12 seats, Car 2 has 12 rows of 36 seats. Cars 3–8 are standard class (2+2 layout); Car 8 (rear) has 8 seats (2 rows), the rest have 40 seats each"
@@ -4380,7 +4380,7 @@ window.HK_I18N_DICT = {
 "對外開放的一樓空間": ["一般公開されている1階スペース", "The ground-floor space open to the public"],
 "光瀨郡波別町的市中心車站，鄰近度假村與滑雪勝地，是上羽本線沿線的主要據點之一。": [
 "光瀨郡波別町の中心駅で、近くにリゾート地やスキー場があり、上羽本線沿線の主要な拠点のひとつです。",
-"The central station of Namibetsu Town, Hikarise District. Nearby resorts and ski areas make it one of the main hubs along the Kamiha Main Line."
+"The central station of Namibetsu Town, Hikarise District. Nearby resorts and ski areas make it one of the main hubs along the Kamihane Main Line."
 ],
 "從新勝守可搭乘高速鉄道一車直達，不需轉乘。": [
 "新勝守からは高速鉄道で乗り換えなしの直通運転です。",
@@ -4410,7 +4410,7 @@ window.HK_I18N_DICT = {
 "清音大社朱紅色鳥居與楓紅色調街景": ["清音大社の朱色の鳥居と紅葉色の街並み", "Seion Grand Shrine's vermilion torii gate amid an autumn-toned streetscape"],
 "光瀨郡波別町的溫泉鄉車站，鄰近清音大社與傳統參道商店街，是上羽本線沿線相當受歡迎的觀光據點。": [
 "光瀨郡波別町にある温泉街の駅で、清音大社や伝統的な参道商店街に近く、上羽本線沿線で人気の観光拠点です。",
-"A hot-spring-town station in Namibetsu Town, Hikarise District, near Seion Grand Shrine and its traditional approach shopping street — a popular sightseeing hub along the Kamiha Main Line."
+"A hot-spring-town station in Namibetsu Town, Hikarise District, near Seion Grand Shrine and its traditional approach shopping street — a popular sightseeing hub along the Kamihane Main Line."
 ],
 "車站周邊有多間溫泉旅館，適合安排一日來回的泡湯小旅行。": [
 "駅周辺には温泉旅館が多数あり、日帰りの湯治旅行にも向いています。",
@@ -4429,10 +4429,10 @@ window.HK_I18N_DICT = {
 "設備與設施介紹": ["設備・施設のご案内", "Facilities & Equipment"],
 "特急こばな・スーパーこばな": ["特急こばな・スーパーこばな", "Limited Express Kobana / Super Kobana"],
 "松澤國際空港方面": ["松沢国際空港方面", "Toward Matsuzawa Airport"],
-"勝守、天鳥崎、磯島方面": ["勝守・天鳥崎・磯島方面", "Toward Katsumori, Amatorizaki and Izoshima"],
+"勝守、天鳥崎、磯島方面": ["勝守・天鳥崎・磯島方面", "Toward Katsumori, Tentorizaki and Izoshima"],
 "名島港、十万浦、松澤國際空港方面": ["名島港・十万浦・松沢国際空港方面", "Toward Najima-Minato, Jumanmura and Matsuzawa Airport"],
 "白藏山、紫市、勝守方面": ["白蔵山・紫市・勝守方面", "Toward Shirakurayama, Murasaki-shi and Katsumori"],
-"新岩澤、勝守、上羽、汐崎方面": ["新岩沢・勝守・上羽・汐崎方面", "Toward Shin-Iwasawa, Katsumori, Kamiha and Shiozaki"],
+"新岩澤、勝守、上羽、汐崎方面": ["新岩沢・勝守・上羽・汐崎方面", "Toward Shin-Iwasawa, Katsumori, Kamihane and Shiozaki"],
 "USB 充電座・閱讀燈・大型行李架": ["USB充電ポート・読書灯・大型荷物棚", "USB charging ports · Reading lights · Large luggage racks"],
 "部分指定席服務・充電座": ["一部指定席サービス・充電コンセント", "Partial reserved-seat service · Charging outlets"],
 "光瀨吹上競馬場": ["光瀬吹上競馬場", "Hikarise Fukiage Racecourse"],
@@ -4458,7 +4458,7 @@ window.HK_I18N_DICT = {
 "運行情報與最新消息": ["運行情報と最新のお知らせ", "Service status and latest news"],
 "南口": ["南口", "South exit"],
 "万瀨高速鉄道線": ["万瀬高速鉄道線", "Manse High-Speed Rail Line"],
-"万瀨高速鉄道線上羽線直通": ["万瀬高速鉄道線上羽線直通", "Manse High-Speed Rail Line through service to the Kamiha Line"],
+"万瀨高速鉄道線上羽線直通": ["万瀬高速鉄道線上羽線直通", "Manse High-Speed Rail Line through service to the Kamihane Line"],
 "${HK.dirLabel(H, sv)}。各站的發車時刻（終點站為到達時刻），一欄是一班車；欄名為班次號（沒有編號的種別則顯示發車時刻）。": ["{0}。各駅の発車時刻（終点駅は到着時刻）。1列は1本の列車で、列の見出しは列車番号です（番号のない種別は発車時刻を表示）。", "{0}. Departure times at each station (arrival time at the terminus); each column is one train, headed by its train number (for types without numbers, the departure time)."],
 "舊港務局海關所": ["旧港務局税関所", "Old Harbor Customs House"],
 "波別觀光農場": ["波別観光農場", "Namibetsu Tourist Farm"],
@@ -4636,7 +4636,7 @@ window.HK_I18N_DICT = {
 "市區上空的單軌列車": ["市街地の上空を走る單軌列車", "A monorail train above the city centre"],
 "城跡旁的高架軌道梁": ["城跡のそばの高架軌道桁", "The elevated beam beside the castle ruins"],
 "商店街上方的單軌列車": ["商店街の上空を走る單軌列車", "A monorail train above the shopping street"],
-"新中央線白藏山線直通": ["新中央線白藏山線直通", "Shin-Chuo Line / Shirakurayama Line through service"],
+"新中央線白藏山線直通": ["新中央線白蔵山線直通", "Shin-Chuo Line / Shirakurayama Line through service"],
 "輸入站名搜尋…": ["駅名を入力して検索…", "Type a station name or code…"],
 "找不到符合的車站": ["該当する駅が見つかりません", "No matching stations"],
 "單軌（光瀨市交通局）": ["モノレール（光瀨市交通局）", "Monorail (Hikarise City Transportation Bureau)"],
@@ -4645,11 +4645,11 @@ window.HK_I18N_DICT = {
 "下行列車終點": ["下り列車の終点", "Terminus of down trains"],
 "上羽本線區間・高速鉄道直通（汐崎～新勝守）": ["上羽本線区間・高速鉄道直通（汐崎～新勝守）", "Kamihane Line section, high-speed through service (Shiozaki–Shin-Katsumori)"],
 "特急みさこ，直達清音溫泉": ["特急みさこ、清音温泉へ直通", "Ltd. Exp. Misako — straight to Seion Onsen"],
-"新種別「特急みさこ」開始運行。みさこ是速達種別，不停新勝守、咲海、花宮天照、北鷹田、豐守、旭日台，從新岩沢・新御笠一路直通上羽本線，並停靠清音溫泉——高速鉄道第一次直接把溫泉街連起來。": ["新種別「特急みさこ」が運行を開始しました。みさこは速達種別で、新勝守・咲海・花宮天照・北鷹田・豐守・旭日台には停車せず、新岩沢・新御笠から上羽本線へ直通し、清音温泉に停車します。高速鉄道が初めて温泉街と直接つながりました。", "The new Ltd. Exp. Misako is now running. As the fast service it skips Shin-Katsumori, Seiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai, runs from Shin-Iwasawa and Shin-Okasa straight onto the Kamihane Line, and stops at Seion Onsen — the first time high-speed rail links directly to the onsen town."],
+"新種別「特急みさこ」開始運行。みさこ是速達種別，不停新勝守、咲海、花宮天照、北鷹田、豐守、旭日台，從新岩沢・新御笠一路直通上羽本線，並停靠清音溫泉——高速鉄道第一次直接把溫泉街連起來。": ["新種別「特急みさこ」が運行を開始しました。みさこは速達種別で、新勝守・咲海・花宮天照・北鷹田・豐守・旭日台には停車せず、新岩沢・新御笠から上羽本線へ直通し、清音温泉に停車します。高速鉄道が初めて温泉街と直接つながりました。", "The new Ltd. Exp. Misako is now running. As the fast service it skips Shin-Katsumori, Sekiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai, runs from Shin-Iwasawa and Shin-Okasa straight onto the Kamihane Line, and stops at Seion Onsen — the first time high-speed rail links directly to the onsen town."],
 "不停車": ["通過駅", "Passes"],
 "新岩沢・新御笠・東平倉・新光瀨・上羽神別・清音溫泉・汐崎": ["新岩沢・新御笠・東平倉・新光瀨・上羽神別・清音温泉・汐崎", "Shin-Iwasawa, Shin-Okasa, Tohekura, Shin-Hikarise, Kamibetsu, Seion Onsen, Shiozaki"],
-"旭日台・豐守・北鷹田・花宮天照・咲海・新勝守": ["旭日台・豐守・北鷹田・花宮天照・咲海・新勝守", "Asahidai, Toyomori, Kita-Takada, Hanamiya-Tensho, Seiumi, Shin-Katsumori"],
-"特急とりさわ為各站停車，停靠咲海、花宮天照、北鷹田、豐守與旭日台，部分上行班次在花宮天照待避みさこ；清音溫泉另有上羽本線各停可以到達。搭配「上羽・天鳥三日券」入住清音溫泉更划算。": ["特急とりさわは各駅に停車し、咲海・花宮天照・北鷹田・豐守・旭日台にも止まります（上りの一部は花宮天照でみさこの通過待ち）。清音温泉へは上羽本線の各停でも行けます。「上羽・天鳥3日券」と組み合わせて清音温泉に泊まるとさらにお得です。", "Ltd. Exp. Torisawa stops at every station, including Seiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai (some up trains wait at Hanamiya-Tensho for the Misako to pass); Seion Onsen is also served by Kamihane Line locals. Pair it with the Kamihane & Amatori 3-Day Pass for an onsen stay."],
+"旭日台・豐守・北鷹田・花宮天照・咲海・新勝守": ["旭日台・豐守・北鷹田・花宮天照・咲海・新勝守", "Asahidai, Toyomori, Kita-Takada, Hanamiya-Tensho, Sekiumi, Shin-Katsumori"],
+"特急とりさわ為各站停車，停靠咲海、花宮天照、北鷹田、豐守與旭日台，部分上行班次在花宮天照待避みさこ；清音溫泉另有上羽本線各停可以到達。搭配「上羽・天鳥三日券」入住清音溫泉更划算。": ["特急とりさわは各駅に停車し、咲海・花宮天照・北鷹田・豐守・旭日台にも止まります（上りの一部は花宮天照でみさこの通過待ち）。清音温泉へは上羽本線の各停でも行けます。「上羽・天鳥3日券」と組み合わせて清音温泉に泊まるとさらにお得です。", "Ltd. Exp. Torisawa stops at every station, including Sekiumi, Hanamiya-Tensho, Kita-Takada, Toyomori and Asahidai (some up trains wait at Hanamiya-Tensho for the Misako to pass); Seion Onsen is also served by Kamihane Line locals. Pair it with the Kamihane & Amatori 3-Day Pass for an onsen stay."],
 "預訂特急みさこ的指定席特急券。": ["特急みさこの指定席特急券を予約できます。", "Book reserved-seat express tickets for the Misako."],
 "清音溫泉周邊": ["清音温泉周辺", "Around Seion Onsen"],
 "溫泉街、清音大社與港町的景點介紹。": ["温泉街・清音大社・港町の見どころ紹介。", "The onsen town, Seion Taisha and harbour-town sights."],
@@ -4675,7 +4675,7 @@ window.HK_I18N_DICT = {
 "車資折抵只適用於非指定席（自由席）列車。搭乘指定席時，請另外購買指定席券。": ["運賃割引は指定席のない（自由席の）列車のみが対象です。指定席をご利用の場合は、別に指定席券をお求めください。", "The fare discount applies only to non-reserved trains. To use a reserved seat, buy a reserved-seat ticket separately."],
 "不能使用 HIKACARD 的區間": ["HIKACARD をご利用いただけない区間", "Sections where HIKACARD cannot be used"],
 "全線": ["全線", "entire line"],
-"新勝守〜本磯島": ["新勝守〜本磯島", "Shin-Katsumori – Honisojima"],
+"新勝守〜本磯島": ["新勝守〜本磯島", "Shin-Katsumori – Hon-Izoshima"],
 "新勝守〜汐崎": ["新勝守〜汐崎", "Shin-Katsumori – Shiozaki"],
 "東松沢〜松沢国際空港": ["東松沢〜松沢国際空港", "Higashi-Matsuzawa – Matsuzawa International Airport"],
 "這些區間請購買一般乘車券。": ["これらの区間では通常の乗車券をお求めください。", "Please buy a regular ticket for these sections."],
@@ -4761,7 +4761,7 @@ window.HK_I18N_DICT = {
 "出發與抵達是同一個站牌。": ["出発と到着が同じ停留所です。", "Origin and destination are the same stop."],
 "找不到直達或轉乘一次可以到達的公車。請改用光瀨都市鉄道或單軌，或換一個站牌查詢。": ["直通または乗換1回で行けるバスが見つかりません。光瀨都市鉄道・モノレールをご利用いただくか、別の停留所でお調べください。", "No direct or one-transfer bus found. Try Hikarise Railway or the monorail, or another stop."],
 "◎＝可轉乘光瀨都市鉄道・單軌的站牌。位置為示意，並非實際道路。": ["◎＝光瀨都市鉄道・モノレールに乗り換えられる停留所。位置は模式的で、実際の道路ではありません。", "◎ = stops with transfer to Hikarise Railway / monorail. Positions are schematic, not actual roads."],
-"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別為中心運行。": ["光瀨市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Higashi-Hirakura, Murasaki City, Najima Port, Katsumori, Juman'ura City and Kamiba-Kanbetsu."],
+"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別為中心運行。": ["光瀨市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Juman'ura City and Kamiba-Kanbetsu."],
 "營運時間 04:00～24:30。06:00～09:00 與 15:00～19:00 每 15 分一班，09:00～15:00 每 30 分一班，其餘時段每 45 分一班。可以使用 HIKACARD。": ["運行時間 4:00〜24:30。6:00〜9:00と15:00〜19:00は15分間隔、9:00〜15:00は30分間隔、その他の時間帯は45分間隔です。HIKACARDがご利用いただけます。", "Service 04:00–24:30. Every 15 min 06:00–09:00 and 15:00–19:00, every 30 min 09:00–15:00, every 45 min at other times. HIKACARD accepted."],
 "${r.no}路": ["{0}系統", "Route {0}"],
 "${n} 站・${fare}": ["{0}停留所・{1}", "{0} stops · {1}"],
@@ -4809,7 +4809,7 @@ window.HK_I18N_DICT = {
 "${st} 站前": ["{0}駅前", "In front of {0} Sta."],
 "近 ${st} 站（約 ${d}）": ["{0}駅の近く（約{1}）", "Near {0} Sta. (approx. {1})"],
 "科學工業園區旁的車站，也是若宮地區的主要車站。上下班時間有很多往返園區的通勤旅客。": ["科学工業園区に隣接する駅で、若宮地区の主要駅です。朝夕は園区へ通う通勤客で混雑します。", "A station beside the science and industrial park and the main station of the Wakamiya area. Busy with park commuters at rush hours."],
-"倉浦市區線延伸段（谷山－清水若宮）的終點站，位在光瀨市谷山區與平倉市的交界附近。": ["倉浦市区線延伸区間（谷山〜清水若宮）の終点で、光瀬市谷山区と平倉市の境界付近にあります。", "Terminus of the Kurauracity Line extension (Taniyama–Shimizu-Wakamiya), near the border of Taniyama Ward and Heikura City."],
+"倉浦市區線延伸段（谷山－清水若宮）的終點站，位在光瀨市谷山區與平倉市的交界附近。": ["倉浦市区線延伸区間（谷山〜清水若宮）の終点で、光瀬市谷山区と平倉市の境界付近にあります。", "Terminus of the Kurauracity Line extension (Taniyama–Shimizu-Wakamiya), near the border of Taniyama Ward and Hekura City."],
 "站前有公車轉乘區，高架的玻璃大廳可以看到整個站前廣場。": ["駅前にはバス乗り場があり、高架のガラス張りコンコースから駅前広場を見渡せます。", "There is a bus interchange in front of the station; the elevated glass concourse overlooks the station plaza."],
 "晴天下清水若宮站的站房、高架玻璃大廳與公車轉乘區的雨棚": ["晴天の清水若宮駅の駅舎、高架のガラス張りコンコースとバス乗り場の屋根", "Shimizu-Wakamiya Station building, elevated glass concourse and bus-stop canopy on a clear day"],
 "站房與公車轉乘區": ["駅舎とバス乗り場", "Station building and bus interchange"],
@@ -4830,16 +4830,16 @@ window.HK_I18N_DICT = {
 "從高架線眺望黃昏的園區": ["高架線から望む夕暮れの園内", "The zoo at dusk from the elevated line"],
 "園內點著燈籠的石橋與白樺林步道": ["ランタンが灯る石橋と白樺の小道", "Lantern-lit stone bridge and birch path"],
 "點起燈籠的石橋與白樺步道": ["ランタンが灯る石橋と白樺の小道", "Lantern-lit stone bridge and birch path"],
-"由光瀨都市鉄道花川本線滝井川站經聯絡通道步行，即可到達高速鉄道咲海站。": ["光瀬都市鉄道花川本線の滝井川駅から連絡通路を歩いて、高速鉄道咲海駅へ乗り換えられます。", "Walk from Hikarise Railway Hanagawa Line Takiigawa Station through the connecting passage to the high-speed rail Seiumi Station."],
-"平倉市咲海地區的城鎮中心，也是花川本線東平倉以北延伸段（村下－滝井川）的終點站。": ["平倉市咲海地区の中心で、花川本線の東平倉以北の延伸区間（村下〜滝井川）の終点です。", "The town centre of the Seiumi area of Heikura City and terminus of the Hanagawa Line extension north of Tohekura (Murashita–Takiigawa)."],
-"與万瀨高速鉄道的咲海站以聯絡通道相連，是從光瀨都市鉄道轉乘高速鉄道的車站之一。": ["万瀬高速鉄道の咲海駅と連絡通路でつながっており、光瀬都市鉄道から高速鉄道への乗換駅のひとつです。", "Linked by a passage to Seiumi Station on the Manse High-Speed Rail, it is one of the transfer points to the high-speed line."],
-"站房旁就是高速鉄道咲海站的大型站房，地面月台上方有綠色屋頂的雨棚。": ["駅のすぐ隣には高速鉄道咲海駅の大きな駅舎があり、地上ホームには緑の屋根の上屋がかかっています。", "Right next to it stands the large high-speed rail Seiumi Station building; the ground-level platforms have green-roofed canopies."],
-"滝井川站的地面月台、綠色屋頂雨棚與後方高速鉄道咲海站的大型站房": ["滝井川駅の地上ホームと緑の屋根の上屋、奥に見える高速鉄道咲海駅の駅舎", "Takiigawa Station's ground platforms and green canopies, with the high-speed rail Seiumi Station behind"],
-"月台與後方的高速鉄道咲海站": ["ホームと奥の高速鉄道咲海駅", "Platforms and the high-speed Seiumi Station behind"],
-"高速鉄道咲海站、咲海市街": ["高速鉄道咲海駅・咲海市街", "High-speed Seiumi Sta., Seiumi town"],
+"由光瀨都市鉄道花川本線滝井川站經聯絡通道步行，即可到達高速鉄道咲海站。": ["光瀬都市鉄道花川本線の滝井川駅から連絡通路を歩いて、高速鉄道咲海駅へ乗り換えられます。", "Walk from Hikarise Railway Hanagawa Line Takiigawa Station through the connecting passage to the high-speed rail Sekiumi Station."],
+"平倉市咲海地區的城鎮中心，也是花川本線東平倉以北延伸段（村下－滝井川）的終點站。": ["平倉市咲海地区の中心で、花川本線の東平倉以北の延伸区間（村下〜滝井川）の終点です。", "The town centre of the Sekiumi area of Hekura City and terminus of the Hanagawa Line extension north of Tohekura (Murashita–Takiigawa)."],
+"與万瀨高速鉄道的咲海站以聯絡通道相連，是從光瀨都市鉄道轉乘高速鉄道的車站之一。": ["万瀬高速鉄道の咲海駅と連絡通路でつながっており、光瀬都市鉄道から高速鉄道への乗換駅のひとつです。", "Linked by a passage to Sekiumi Station on the Manse High-Speed Rail, it is one of the transfer points to the high-speed line."],
+"站房旁就是高速鉄道咲海站的大型站房，地面月台上方有綠色屋頂的雨棚。": ["駅のすぐ隣には高速鉄道咲海駅の大きな駅舎があり、地上ホームには緑の屋根の上屋がかかっています。", "Right next to it stands the large high-speed rail Sekiumi Station building; the ground-level platforms have green-roofed canopies."],
+"滝井川站的地面月台、綠色屋頂雨棚與後方高速鉄道咲海站的大型站房": ["滝井川駅の地上ホームと緑の屋根の上屋、奥に見える高速鉄道咲海駅の駅舎", "Takiigawa Station's ground platforms and green canopies, with the high-speed rail Sekiumi Station behind"],
+"月台與後方的高速鉄道咲海站": ["ホームと奥の高速鉄道咲海駅", "Platforms and the high-speed Sekiumi Station behind"],
+"高速鉄道咲海站、咲海市街": ["高速鉄道咲海駅・咲海市街", "High-speed Sekiumi Sta., Sekiumi town"],
 "住宅區、滝井川河畔": ["住宅街・滝井川河畔", "Residential area, Takii River bank"],
 "跨線橋": ["跨線橋", "Footbridge"],
-"往高速鉄道咲海站的聯絡通道": ["高速鉄道咲海駅への連絡通路", "Passage to high-speed Seiumi Sta."],
+"往高速鉄道咲海站的聯絡通道": ["高速鉄道咲海駅への連絡通路", "Passage to high-speed Sekiumi Sta."],
 "緊鄰滝井川河岸的特色車站，月台旁就是河面與對岸的山林。": ["滝井川の岸辺に面した個性的な駅で、ホームのすぐ横に川面と対岸の山並みが広がります。", "A distinctive station right on the Takii River, with the water and wooded far bank beside the platform."],
 "車站由抽象藝術家 BINDY 設計，月台地面大片的黑白方格圖案是最大的特色。": ["抽象芸術家 BINDY がデザインした駅で、ホーム一面の白黒の市松模様が最大の特徴です。", "Designed by abstract artist BINDY, it is known for the black-and-white checkered platform floor."],
 "傍晚時夕陽映在河面上，是沿線很受歡迎的拍照地點。": ["夕方には夕日が川面に映り、沿線で人気の撮影スポットです。", "At dusk the sunset reflects on the river, making it a popular photo spot on the line."],
@@ -4848,10 +4848,10 @@ window.HK_I18N_DICT = {
 "河岸口": ["河岸口", "Riverside exit"],
 "滝井川河岸步道": ["滝井川河岸の遊歩道", "Takii River promenade"],
 "住宅區": ["住宅街", "Residential area"],
-"万瀨高速鉄道的車站，位在平倉市咲海地區，與光瀨都市鉄道花川本線的滝井川站以聯絡通道相連。": ["万瀬高速鉄道の駅で、平倉市咲海地区にあります。光瀬都市鉄道花川本線の滝井川駅と連絡通路でつながっています。", "A Manse High-Speed Rail station in the Seiumi area of Heikura City, linked by passage to Takiigawa Station on the Hanagawa Line."],
+"万瀨高速鉄道的車站，位在平倉市咲海地區，與光瀨都市鉄道花川本線的滝井川站以聯絡通道相連。": ["万瀬高速鉄道の駅で、平倉市咲海地区にあります。光瀬都市鉄道花川本線の滝井川駅と連絡通路でつながっています。", "A Manse High-Speed Rail station in the Sekiumi area of Hekura City, linked by passage to Takiigawa Station on the Hanagawa Line."],
 "大型站房內的月台上方是挑高的屋頂，照明沿著月台一路延伸。": ["大きな駅舎のホームは天井が高く、照明がホームに沿ってまっすぐ続いています。", "Inside the large station building, a high roof spans the platforms with lighting running their full length."],
-"高速鉄道咲海站站房內的月台、架空線與挑高屋頂": ["高速鉄道咲海駅の駅舎内のホーム、架線と高い天井", "Platforms, overhead wires and high roof inside the high-speed Seiumi Station"],
-"高速鉄道咲海站的月台": ["高速鉄道咲海駅のホーム", "Platforms at high-speed Seiumi Station"],
+"高速鉄道咲海站站房內的月台、架空線與挑高屋頂": ["高速鉄道咲海駅の駅舎内のホーム、架線と高い天井", "Platforms, overhead wires and high roof inside the high-speed Sekiumi Station"],
+"高速鉄道咲海站的月台": ["高速鉄道咲海駅のホーム", "Platforms at high-speed Sekiumi Station"],
 "聯絡通道": ["連絡通路", "Connecting passage"],
 "光瀨都市鉄道 滝井川站": ["光瀬都市鉄道 滝井川駅", "Hikarise Railway Takiigawa Sta."],
 "往滝井川站的聯絡通道": ["滝井川駅への連絡通路", "Passage to Takiigawa Sta."],
@@ -4863,7 +4863,7 @@ window.HK_I18N_DICT = {
 "抽象藝術家 BINDY 設計": ["抽象芸術家 BINDY のデザイン", "Designed by abstract artist BINDY"],
 "黑白方格的月台地面": ["白黒の市松模様のホーム", "Black-and-white checkered platform"],
 "緊鄰滝井川河岸，傍晚的夕陽很美": ["滝井川のすぐそば、夕日がきれい", "Right on the Takii River, beautiful at sunset"],
-"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別、瑞別町為中心運行。": ["光瀬市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別・瑞別町を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Jumanmura City, Kamiha-Kanbetsu and Mizubetsu Town."],
+"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別、瑞別町為中心運行。": ["光瀬市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別・瑞別町を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Jumanmura City, Kamihane-Kanbetsu and Mizubetsu Town."],
 "瑞別町循環": ["瑞別町循環", "Mizubetsu Town Loop"],
 "瑞別町": ["瑞別町", "Mizubetsu Town"],
 "4・5 号車為指定席、其他車廂為自由席": ["4・5号車が指定席、その他の車両は自由席", "Cars 4–5 reserved; other cars non-reserved"],
@@ -4875,7 +4875,7 @@ window.HK_I18N_DICT = {
 "分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路為全車指定席、沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道は全車指定席で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Limited Express is all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; high-speed rail is all reserved, with no standing-ticket option, and its fare is calculated separately."],
 "${yen(C.seatFee)}（特急為全車指定席；特快為 1・2 号車指定席，3 号車以後為自由席不收費；快速與環狀快速為 4・5 号車指定席，其他車廂為自由席不收費）。特急的立席特急券為指定席的一半（${yen(Math.round(C.seatFee * C.standRatio))}），不保證有位置、不能選座位。": ["{0}（特急は全車指定席。特別快速は1・2号車、快速・環状快速は4・5号車が指定席で、その他の自由席は無料）。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。", "{0} (Limited Express is all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved, and the other non-reserved cars are free). A Limited Express standing express ticket is half that ({1}); no seat is guaranteed and you cannot choose one."],
 "搭乘特急（指定席）／特快 1・2 号車・快速 4・5 号車（指定席）另加": ["特急（指定席）／特別快速1・2号車・快速4・5号車（指定席）に乗る場合の追加", "Extra for Limited Express (reserved) / Special Rapid cars 1–2 / Rapid cars 4–5 (reserved)"],
-"特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Limited Express is all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanakawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
+"特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Limited Express is all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
 "${a}号車指定席／其他車廂自由席": ["{0}号車指定席／その他の車両は自由席", "Cars {0} reserved / other cars non-reserved"],
 "自由席 ${a}（${b}号車以外・座位なし）": ["自由席 {0}（{1}号車以外・座席なし）", "Non-reserved {0} (cars other than {1}, no seat)"],
 "自由席は座位が保証されません。座位の指定はできません。（${a}号車以外）": ["自由席は座席が保証されません。席の指定はできません。（{0}号車以外）", "Non-reserved cars do not guarantee a seat and you cannot choose one. (Cars other than {0})"],
@@ -4896,19 +4896,19 @@ window.HK_I18N_DICT = {
 "USB 充電口、大型行李架": ["USB充電口、大型荷物棚", "USB charging ports, large luggage racks"],
 "USB 充電口": ["USB充電口", "USB charging ports"],
 "可調式座位、行李架、USB 充電口": ["リクライニングシート、荷物棚、USB充電口", "Reclining seats, luggage racks, USB charging ports"],
-"花川本線、松歲線／特急あおさぎ": ["花川本線、松歳線／特急あおさぎ", "Hanakawa Main Line, Matsutoshi Line / Limited Express AOSAGI"],
-"花川本線、環狀線、白藏山線／特急こばな": ["花川本線、環状線、白蔵山線／特急こばな", "Hanakawa Main Line, Circular Line, Shirakurayama Line / Limited Express KOBANA"],
-"花川本線、松歲線／特別快速": ["花川本線、松歳線／特別快速", "Hanakawa Main Line, Matsutoshi Line / Special Rapid"],
+"花川本線、松歲線／特急あおさぎ": ["花川本線、松歳線／特急あおさぎ", "Hanagawa Main Line, Matsutoshi Line / Limited Express AOSAGI"],
+"花川本線、環狀線、白藏山線／特急こばな": ["花川本線、環状線、白蔵山線／特急こばな", "Hanagawa Main Line, Circular Line, Shirakurayama Line / Limited Express KOBANA"],
+"花川本線、松歲線／特別快速": ["花川本線、松歳線／特別快速", "Hanagawa Main Line, Matsutoshi Line / Special Rapid"],
 "8 輛（快速）・6 輛（各停）": ["8両（快速）・6両（各停）", "8 cars (Rapid) / 6 cars (Local)"],
 "4・5 号車指定席車廂備有 USB 充電口": ["4・5号車の指定席車両にUSB充電口", "USB charging ports in reserved cars 4–5"],
-"環狀快速、花川本線快速、新中央線白藏山線各停": ["環状快速、花川本線快速、新中央線白蔵山線各停", "Circular Rapid, Hanakawa Main Line Rapid, Shin-Chuo Line / Shirakurayama Line Local"],
+"環狀快速、花川本線快速、新中央線白藏山線各停": ["環状快速、花川本線快速、新中央線白蔵山線各停", "Circular Rapid, Hanagawa Main Line Rapid, Shin-Chuo Line / Shirakurayama Line Local"],
 "混合動力（蓄電池）": ["ハイブリッド（蓄電池）", "Hybrid (battery)"],
 "快速運用時 4・5 号車為指定席車廂": ["快速運用時は4・5号車が指定席車両", "Cars 4–5 are reserved cars when running as Rapid"],
-"花川本線、環狀線、白藏山線／環狀快速": ["花川本線、環状線、白蔵山線／環状快速", "Hanakawa Main Line, Circular Line, Shirakurayama Line / Circular Rapid"],
+"花川本線、環狀線、白藏山線／環狀快速": ["花川本線、環状線、白蔵山線／環状快速", "Hanagawa Main Line, Circular Line, Shirakurayama Line / Circular Rapid"],
 "水音車輛": ["水音車両", "Mizune Rolling Stock"],
 "8 輛（快速）・4 輛（各停）": ["8両（快速）・4両（各停）", "8 cars (Rapid) / 4 cars (Local)"],
 "4・5 号車指定席車廂（2026 年改造）": ["4・5号車指定席車両（2026年改造）", "Reserved cars 4–5 (converted in 2026)"],
-"花川本線快速（8 輛）、各停（4 輛）": ["花川本線快速（8両）、各停（4両）", "Hanakawa Main Line Rapid (8 cars), Local (4 cars)"],
+"花川本線快速（8 輛）、各停（4 輛）": ["花川本線快速（8両）、各停（4両）", "Hanagawa Main Line Rapid (8 cars), Local (4 cars)"],
 "鶴島精工": ["鶴島精工", "Tsurushima Seiko"],
 "新中央線白藏山線各停（6 輛）、環狀線（8 輛）": ["新中央線白蔵山線各停（6両）、環状線（8両）", "Shin-Chuo Line / Shirakurayama Line Local (6 cars), Circular Line (8 cars)"],
 "停在月台的新1750形": ["ホームに停車中の新1750形", "New 1750 Series at a platform"],
@@ -4928,7 +4928,7 @@ window.HK_I18N_DICT = {
 "環狀線": ["環状線", "Mitsuse Loop Line"],
 "白藏山線": ["白蔵山線", "Shirakura Line"],
 "新中央線": ["新中央線", "Shin-Chuo Line"],
-"上羽本線": ["上羽本線", "Kamiha Main Line"],
+"上羽本線": ["上羽本線", "Kamihane Main Line"],
 "松歲線": ["松歳線", "Matsutoshi Line"],
 "光瀨都市單軌": ["光瀬都市モノレール", "Hikarise Monorail"],
 "種別停車": ["種別停車", "Stops by Service"],
@@ -4940,9 +4940,9 @@ window.HK_I18N_DICT = {
 "滝井川・五原・御笠市方面。全車指定席（8 輛編組）。": ["滝井川・五原・御笠市方面。全車指定席（8両編成）。", "Toward Takiigawa, Goen and Mikasa. All cars reserved (8-car trains)."],
 "新 8000 形 2000 番台": ["新8000形2000番台", "New 8000 Series, 2000s"],
 "USB 充電口、閱讀燈、大型行李架": ["USB充電口、読書灯、大型荷物棚", "USB charging ports, reading lights, large luggage racks"],
-"花川本線、松歲線／特急スーパーしらたか": ["花川本線、松歳線／特急スーパーしらたか", "Hanakawa Main Line, Matsutoshi Line / Limited Express Super Shirataka"],
-"學園線、花川本線、松歲線／特急あおさぎ": ["学園線、花川本線、松歳線／特急あおさぎ", "Gakuen Line, Hanakawa Main Line, Matsutoshi Line / Limited Express Aosagi"],
-"咲海研究學園都市・東平倉～松澤國際空港。": ["咲海研究学園都市・東平倉～松沢国際空港。", "Seiumi Science City and Higashi-Hekura – Matsuzawa International Airport."],
+"花川本線、松歲線／特急スーパーしらたか": ["花川本線、松歳線／特急スーパーしらたか", "Hanagawa Main Line, Matsutoshi Line / Limited Express Super Shirataka"],
+"學園線、花川本線、松歲線／特急あおさぎ": ["学園線、花川本線、松歳線／特急あおさぎ", "Gakuen Line, Hanagawa Main Line, Matsutoshi Line / Limited Express Aosagi"],
+"咲海研究學園都市・東平倉～松澤國際空港。": ["咲海研究学園都市・東平倉～松沢国際空港。", "Sekiumi Science City and Tohekura – Matsuzawa International Airport."],
 "夕陽下行駛在田園間的新8000形2000番台特急スーパーしらたか": ["夕日の中、田園を走る新8000形2000番台 特急スーパーしらたか", "New 8000 Series 2000s Ltd. Exp. Super Shirataka running through farmland at sunset"],
 "夕陽下的田園": ["夕日の田園", "Farmland at sunset"],
 "停在五原千歲站月台的新8000形2000番台": ["五原千歳駅のホームに停車する新8000形2000番台", "New 8000 Series 2000s at a platform of Goen-Chitose Station"],
@@ -4959,9 +4959,9 @@ window.HK_I18N_DICT = {
 "新8000形2000番台・特急スーパーしらたか": ["新8000形2000番台・特急スーパーしらたか", "New 8000 Series 2000s · Ltd. Exp. Super Shirataka"],
 "滝井川、五原、御笠市方面": ["滝井川・五原・御笠市方面", "Toward Takiigawa, Goen and Mikasa"],
 "新8000形2000番台・全車指定席": ["新8000形2000番台・全車指定席", "New 8000 Series 2000s · All cars reserved"],
-"咲海研究學園都市、松澤國際空港方面": ["咲海研究学園都市・松沢国際空港方面", "Toward Seiumi Science City and Matsuzawa International Airport"],
-"特急スーパーしらたか 登場 花川本線 御笠市延伸，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　花川本線が御笠市まで延伸、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: the Hanakawa Main Line now reaches Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
-"御笠市的中心車站，也是花川本線的終點。特急スーパーしらたか從松澤國際空港、東平倉一車直達，站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅で、花川本線の終点です。特急スーパーしらたかが松沢国際空港・東平倉から直通し、駅前には市役所、商店街、バスターミナルが集まる天照地方の玄関口です。", "The central station of Mikasa and the terminus of the Hanakawa Main Line. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Higashi-Hekura, and the city hall, shopping streets and bus terminal around the station make it the gateway to the Tensho Region."],
+"咲海研究學園都市、松澤國際空港方面": ["咲海研究学園都市・松沢国際空港方面", "Toward Sekiumi Science City and Matsuzawa International Airport"],
+"特急スーパーしらたか 登場 花川本線 御笠市延伸，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　花川本線が御笠市まで延伸、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: the Hanagawa Main Line now reaches Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
+"御笠市的中心車站，也是花川本線的終點。特急スーパーしらたか從松澤國際空港、東平倉一車直達，站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅で、花川本線の終点です。特急スーパーしらたかが松沢国際空港・東平倉から直通し、駅前には市役所、商店街、バスターミナルが集まる天照地方の玄関口です。", "The central station of Mikasa and the terminus of the Hanagawa Main Line. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the city hall, shopping streets and bus terminal around the station make it the gateway to the Tensho Region."],
 "御笠一帶早年以煤礦聞名，山裡的炭坑支撐了整座城市的發展，運煤的貨物線與選煤場就設在今天的車站周邊。閉山之後，城市轉型為漁業與觀光的據點，站前的老喫茶店和食堂裡，還看得到炭坑時代的照片。": ["御笠はかつて石炭の町として知られ、山あいの炭鉱が街の発展を支えました。石炭を運ぶ貨物線や選炭場は、いまの駅の周辺にありました。閉山後は漁業と観光の拠点へと姿を変え、駅前の古い喫茶店や食堂には今も炭鉱時代の写真が飾られています。", "Mikasa was once known as a coal town: the mines in the hills powered its growth, and the coal freight line and coal-preparation plant stood around today's station. After the mines closed the city turned to fishing and tourism, and photos from the mining era still hang in the old cafes and canteens in front of the station."],
 "御笠的外海是寒流與暖流交會的漁場，自古被稱為海產的聖地。從車站東口步行約 10 分鐘就是御笠漁港，每天清晨漁市場都有拍賣，旁邊的市場食堂可以吃到剛上岸的海膽、鮭魚卵與毛蟹。": ["御笠の沖は寒流と暖流がぶつかる好漁場で、昔から海の幸の聖地と呼ばれてきました。駅東口から徒歩約10分の御笠漁港では毎朝せりが行われ、隣の市場食堂では水揚げされたばかりのうに、いくら、毛蟹が味わえます。", "Off Mikasa, cold and warm currents meet to form rich fishing grounds, long called a paradise for seafood. Mikasa Fishing Port is about a 10-minute walk from the East Exit; auctions are held every morning, and the market canteen next door serves freshly landed sea urchin, salmon roe and hairy crab."],
 "御笠市站的跨站式站房與站前廣場": ["御笠市駅の橋上駅舎と駅前広場", "The bridge-style station building and plaza of Mikasa-shi Station"],
@@ -4992,7 +4992,7 @@ window.HK_I18N_DICT = {
 "20000 形": ["20000形", "20000 Series"],
 "2004 年": ["2004年", "2004"],
 "3 輛・6 輛": ["3両・6両", "3 or 6 cars"],
-"花川本線、上羽本線": ["花川本線、上羽本線", "Hanakawa Main Line, Kamiha Main Line"],
+"花川本線、上羽本線": ["花川本線、上羽本線", "Hanagawa Main Line, Kamihane Main Line"],
 "行駛在霧中高架彎道的20000形": ["霧の中、高架の曲線を走る20000形", "20000 Series on a curved viaduct in the fog"],
 "霧中的高架彎道": ["霧の中の高架曲線", "Curved viaduct in the fog"],
 "通過古道第一踏切的20000形": ["古道第一踏切を通過する20000形", "20000 Series passing Furumichi No. 1 Level Crossing"],
@@ -5002,7 +5002,7 @@ window.HK_I18N_DICT = {
 "SEWA 論壇": ["SEWA 掲示板", "SEWA Forum"],
 "車10分": ["車10分", "10 min by car"],
 "駅構内": ["駅構内", "Inside the station"],
-"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別、瑞別町、御笠市、照宮、鷹田為中心運行。": ["光瀬市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別・瑞別町・御笠市・照宮・鷹田を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Jumanmura City, Kamiha-Kanbetsu, Mizubetsu Town, Mikasa City, Terunomiya and Takada."],
+"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別、瑞別町、御笠市、照宮、鷹田為中心運行。": ["光瀬市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別・瑞別町・御笠市・照宮・鷹田を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Jumanmura City, Kamihane-Kanbetsu, Mizubetsu Town, Mikasa City, Terunomiya and Takada."],
 "雲中瀬町": ["雲中瀬町", "Kumonakase Town"],
 "天照市": ["天照市", "Tensho City"],
 "鷹田市": ["鷹田市", "Takada City"],
@@ -5015,10 +5015,10 @@ window.HK_I18N_DICT = {
 "特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；特快的 1・2 号車、快速與環狀快速的 4・5 号車為指定席。各停都是全車自由席。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席、特別快速は1・2号車、快速・環状快速は4・5号車が指定席です。各停は全車自由席です。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved. Local trains are all non-reserved."],
 "分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路為全車指定席、沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道は全車指定席で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; high-speed rail is all reserved, with no standing-ticket option, and its fare is calculated separately."],
 "${yen(C.seatFee)}（特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；特快為 1・2 号車指定席，3 号車以後為自由席不收費；快速與環狀快速為 4・5 号車指定席，其他車廂為自由席不收費）。特急的立席特急券為指定席的一半（${yen(Math.round(C.seatFee * C.standRatio))}），不保證有位置、不能選座位。": ["{0}（スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席。特別快速は1・2号車、快速・環状快速は4・5号車が指定席で、その他の自由席は無料）。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。", "{0} (Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved, and the other non-reserved cars are free). A Limited Express standing express ticket is half that ({1}); no seat is guaranteed and you cannot choose one."],
-"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanakawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
+"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
 "1～4号車指定席／5号車以後自由席": ["1～4号車指定席／5号車以降自由席", "Cars 1–4 reserved / car 5 onward non-reserved"],
 "1～6号車指定席／7号車以後自由席": ["1～6号車指定席／7号車以降自由席", "Cars 1–6 reserved / car 7 onward non-reserved"],
-"鷹田市的中心車站，也是花川本線與特急スーパーしらたか的北端終點。鷹田是天照地方的第二大市鎮，跨站式站房以玻璃帷幕連接兩側出口，雨天時亮著燈的站房格外醒目。": ["鷹田市の中心駅で、花川本線と特急スーパーしらたかの北の終点です。鷹田は天照地方で2番目に大きな町。ガラス張りの橋上駅舎が東西の出口を結び、雨の日は灯りのともる駅舎がひときわ目を引きます。", "The central station of Takada City and the northern terminus of the Hanakawa Main Line and the Ltd. Exp. Super Shirataka. Takada is the second-largest town in the Tensho Region; its glass-walled station building spans the tracks, and on rainy days its lights stand out."],
+"鷹田市的中心車站，也是花川本線與特急スーパーしらたか的北端終點。鷹田是天照地方的第二大市鎮，跨站式站房以玻璃帷幕連接兩側出口，雨天時亮著燈的站房格外醒目。": ["鷹田市の中心駅で、花川本線と特急スーパーしらたかの北の終点です。鷹田は天照地方で2番目に大きな町。ガラス張りの橋上駅舎が東西の出口を結び、雨の日は灯りのともる駅舎がひときわ目を引きます。", "The central station of Takada City and the northern terminus of the Hanagawa Main Line and the Ltd. Exp. Super Shirataka. Takada is the second-largest town in the Tensho Region; its glass-walled station building spans the tracks, and on rainy days its lights stand out."],
 "鷹田一年之中有一半以上的日子在下雨。霧雨裡的站前街道、亮著燈的公寓窗戶和濕亮的屋瓦，讓整座城市散發一種安靜的浪漫氣息，常有人專程來拍「雨中的鷹田」。": ["鷹田は一年の半分以上が雨の日。霧雨にけむる駅前通り、灯りのともるマンションの窓、濡れて光る屋根瓦が、町全体に静かなロマンを漂わせます。「雨の鷹田」を撮りにわざわざ訪れる人も少なくありません。", "It rains in Takada on more than half the days of the year. The misty station street, lit apartment windows and wet, shining roof tiles give the town a quiet, romantic mood, and many people come just to photograph \"Takada in the rain\"."],
 "從站前搭 1902 系統公車往北，就是鷹田高地。高地上的上升氣流穩定，是滑翔傘愛好者的天堂，天氣放晴的日子可以看到彩色的傘翼在天空中盤旋。": ["駅前から1902系統のバスで北へ向かうと鷹田高地。上昇気流が安定した高地はパラグライダー愛好家の楽園で、晴れた日にはカラフルな翼が空を舞います。", "Take bus route 1902 north from the station to the Takada Highlands. Its steady updrafts make it a paradise for paragliders, and on clear days colorful wings circle overhead."],
 "雨中的鷹田站跨站式站房與站前街景": ["雨に煙る鷹田駅の橋上駅舎と駅前の街並み", "Takada Station's bridge-style building and the station-front streets in the rain"],
@@ -5037,9 +5037,9 @@ window.HK_I18N_DICT = {
 "石鳥居與拜殿": ["石鳥居と拝殿", "Stone torii and hall"],
 "津布神社": ["津布神社", "Tsubu Shrine"],
 "十万浦郡鷹田市本町3-8-1": ["十万浦郡鷹田市本町3-8-1", "3-8-1 Honmachi, Takada City, Jumanmura District"],
-"御笠市的中心車站。特急スーパーしらたか從松澤國際空港、東平倉一車直達，花川本線也從這裡繼續往照宮、鷹田延伸；站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅。特急スーパーしらたかが松沢国際空港・東平倉から乗り換えなしで結び、花川本線はここから照宮・鷹田へと延びています。駅前には市役所・商店街・バスターミナルがあり、天照地方の玄関口です。", "The central station of Mikasa City. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the Hanakawa Main Line continues on to Terunomiya and Takada. City Hall, a shopping street and the bus terminal are by the station — the gateway to the Tensho Region."],
+"御笠市的中心車站。特急スーパーしらたか從松澤國際空港、東平倉一車直達，花川本線也從這裡繼續往照宮、鷹田延伸；站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅。特急スーパーしらたかが松沢国際空港・東平倉から乗り換えなしで結び、花川本線はここから照宮・鷹田へと延びています。駅前には市役所・商店街・バスターミナルがあり、天照地方の玄関口です。", "The central station of Mikasa City. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the Hanagawa Main Line continues on to Terunomiya and Takada. City Hall, a shopping street and the bus terminal are by the station — the gateway to the Tensho Region."],
 "特急しらたか": ["特急しらたか", "Limited Express Shirataka"],
-"初海市的中央車站，也是花川本線往南延伸後的新終點。初海市是天照地方的直隸市，人口二十多萬，特急スーパーしらたか、特急しらたか與花川本線普通都以這裡為起訖站。": ["初海市の中央駅で、南へ延伸した花川本線の新しい終点です。初海市は天照地方の直轄市で、人口は二十数万人。特急スーパーしらたか、特急しらたか、花川本線普通がここを起終点としています。", "The central station of Hatsumi and the new southern terminus of the extended Hanakawa Main Line. Hatsumi, a directly governed city in the Tensho Region with over 200,000 residents, is where the Limited Express Super Shirataka, the Limited Express Shirataka and Hanakawa Main Line local trains start and end."],
+"初海市的中央車站，也是花川本線往南延伸後的新終點。初海市是天照地方的直隸市，人口二十多萬，特急スーパーしらたか、特急しらたか與花川本線普通都以這裡為起訖站。": ["初海市の中央駅で、南へ延伸した花川本線の新しい終点です。初海市は天照地方の直轄市で、人口は二十数万人。特急スーパーしらたか、特急しらたか、花川本線普通がここを起終点としています。", "The central station of Hatsumi and the new southern terminus of the extended Hanagawa Main Line. Hatsumi, a directly governed city in the Tensho Region with over 200,000 residents, is where the Limited Express Super Shirataka, the Limited Express Shirataka and Hanagawa Main Line local trains start and end."],
 "紫色的大屋頂從站前廣場一路延伸到高架月台上方，是初海的新地標。長長的月台雨棚沿著街區鋪開，從附近公寓的頂樓就能看見列車進出。": ["駅前広場から高架ホームの上まで続く紫色の大屋根は、初海の新しいランドマーク。長いホーム上屋が街並みに沿って延び、近くのマンションの屋上からは列車の発着がよく見えます。", "A great purple roof stretches from the station plaza over the elevated platforms, a new Hatsumi landmark. The long platform canopy runs along the city blocks, and trains can be watched coming and going from nearby apartment rooftops."],
 "出站不遠就是初海一番通，高架橋下的老街藏著許多小店，入夜後炊煙裊裊，是在地人下班後最常去的地方。": ["駅から少し歩けば初海一番通。高架下の古い通りには小さな店が隠れていて、夜になると煙が立ちのぼる、地元の人が仕事帰りに通う場所です。", "A short walk from the station is Hatsumi Ichiban-dori, an old street under the viaduct full of tiny shops. After dark it fills with grill smoke and is where locals head after work."],
 "千瀨初海站的紫色大屋頂與站前廣場": ["千瀬初海駅の紫色の大屋根と駅前広場", "The purple roof and station plaza of Sense-Hatsumi Station"],
@@ -5059,14 +5059,14 @@ window.HK_I18N_DICT = {
 "高架橋下的老街": ["高架下の古い通り", "The old street under the viaduct"],
 "初海市一番通": ["初海市一番通", "Ichiban-dori, Hatsumi City"],
 "初海市": ["初海市", "Hatsumi City"],
-"平倉市咲海地區的城鎮中心，也是花川本線北段沿線的主要車站。": ["平倉市咲海地区の中心で、花川本線北部の主要駅です。", "The town centre of the Seiumi area of Heikura City and a major station on the northern Hanakawa Main Line."],
-"御笠市的中心車站。特急スーパーしらたか從松澤國際空港、東平倉一車直達，花川本線也從這裡繼續開往照宮、鷹田；站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅。特急スーパーしらたかが松沢国際空港・東平倉から乗り換えなしで結び、花川本線はここから照宮・鷹田へと延びています。駅前には市役所・商店街・バスターミナルがあり、天照地方の玄関口です。", "The central station of Mikasa City. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the Hanakawa Main Line continues on to Terunomiya and Takada. City Hall, a shopping street and the bus terminal are by the station — the gateway to the Tensho Region."],
-"初海市的中央車站，也是鷹田～千瀨初海營運移管後花川本線的新終點。初海市是天照地方的直隸市，人口二十多萬，特急スーパーしらたか、特急しらたか與花川本線普通都以這裡為起訖站。": ["初海市の中央駅で、鷹田〜千瀬初海の営業移管後、花川本線の新しい終点です。初海市は天照地方の直轄市で、人口は二十数万人。特急スーパーしらたか、特急しらたか、花川本線普通がここを起終点としています。", "The central station of Hatsumi and the new terminus of the Hanakawa Main Line since the Takada–Chise-Hatsumi section was transferred to Hikarise Urban Railway. Hatsumi, a directly governed city in the Tensho Region with over 200,000 residents, is where the Limited Express Super Shirataka, the Limited Express Shirataka and Hanakawa Main Line local trains start and end."],
+"平倉市咲海地區的城鎮中心，也是花川本線北段沿線的主要車站。": ["平倉市咲海地区の中心で、花川本線北部の主要駅です。", "The town centre of the Sekiumi area of Hekura City and a major station on the northern Hanagawa Main Line."],
+"御笠市的中心車站。特急スーパーしらたか從松澤國際空港、東平倉一車直達，花川本線也從這裡繼續開往照宮、鷹田；站前有市公所、商店街與公車轉運站，是天照地方的玄關。": ["御笠市の中心駅。特急スーパーしらたかが松沢国際空港・東平倉から乗り換えなしで結び、花川本線はここから照宮・鷹田へと延びています。駅前には市役所・商店街・バスターミナルがあり、天照地方の玄関口です。", "The central station of Mikasa City. The Ltd. Exp. Super Shirataka runs here directly from Matsuzawa International Airport and Tohekura, and the Hanagawa Main Line continues on to Terunomiya and Takada. City Hall, a shopping street and the bus terminal are by the station — the gateway to the Tensho Region."],
+"初海市的中央車站，也是鷹田～千瀨初海營運移管後花川本線的新終點。初海市是天照地方的直隸市，人口二十多萬，特急スーパーしらたか、特急しらたか與花川本線普通都以這裡為起訖站。": ["初海市の中央駅で、鷹田〜千瀬初海の営業移管後、花川本線の新しい終点です。初海市は天照地方の直轄市で、人口は二十数万人。特急スーパーしらたか、特急しらたか、花川本線普通がここを起終点としています。", "The central station of Hatsumi and the new terminus of the Hanagawa Main Line since the Takada–Chise-Hatsumi section was transferred to Hikarise Urban Railway. Hatsumi, a directly governed city in the Tensho Region with over 200,000 residents, is where the Limited Express Super Shirataka, the Limited Express Shirataka and Hanagawa Main Line local trains start and end."],
 "特急スーパーしらたか　登場　延長運轉至御笠市，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　御笠市まで延長運転、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: service extended to Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
 "特急スーパーしらたか 登場 延長運轉至御笠市，滝井川、五原、御笠市一車直達（新 8000 形 2000 番台）": ["特急スーパーしらたか デビュー　御笠市まで延長運転、滝井川・五原・御笠市へ直通（新8000形2000番台）", "Ltd. Exp. Super Shirataka debuts: service extended to Mikasa, with direct trains to Takiigawa, Goen and Mikasa (New 8000 Series 2000s)"],
-"月台另一側就是河面和對岸的山林；傍晚時分夕陽映在河面上，方格月台被染成金色，是花川本線北段最受歡迎的拍照地點。": ["ホームの向こうは川面と対岸の山並み。夕方には夕日が川面に映り、市松模様のホームが金色に染まる、花川本線北部でいちばん人気の撮影スポットです。", "Beyond the platform lie the river and wooded hills; at sunset the light on the water turns the checkered platform gold, making it the most popular photo spot on the northern Hanakawa Main Line."],
-"初海市的中央車站，人口二十多萬的初海市屬於直隸的千瀨地方。特急スーパーしらたか、特急しらたか都停靠這裡，花川本線也從這裡繼續往北開往最北端的音織。": ["初海市の中央駅。人口二十数万人の初海市は、直轄の千瀬地方に属しています。特急スーパーしらたか・特急しらたかが停車し、花川本線はここからさらに北の最北端・音織へ向かいます。", "The central station of Hatsumi City, a city of over 200,000 people in the directly administered Sense Region. Limited Express Super Shirataka and Shirataka stop here, and the Hanakawa Main Line continues north to Otori, the northernmost station."],
-"光瀨都市鉄道最北端的車站，也是花川本線的終點。音織是以工業和港口發展起來的城市，人口約二十四萬，是天照地方最大的城市。特急スーパーしらたか、特急しらたか與花川本線普通都從這裡發車。": ["光瀬都市鉄道の最北端の駅で、花川本線の終点です。音織は工業と港で発展してきた街で、人口は約二十四万人、天照地方で最大の都市です。特急スーパーしらたか・特急しらたか・花川本線普通がここから発車します。", "The northernmost station of Hikarise Urban Railway and the terminus of the Hanakawa Main Line. Otori grew up around its industry and port; with about 240,000 people it is the largest city in the Tensho Region. Limited Express Super Shirataka, Shirataka and Hanakawa Main Line local trains all start here."],
+"月台另一側就是河面和對岸的山林；傍晚時分夕陽映在河面上，方格月台被染成金色，是花川本線北段最受歡迎的拍照地點。": ["ホームの向こうは川面と対岸の山並み。夕方には夕日が川面に映り、市松模様のホームが金色に染まる、花川本線北部でいちばん人気の撮影スポットです。", "Beyond the platform lie the river and wooded hills; at sunset the light on the water turns the checkered platform gold, making it the most popular photo spot on the northern Hanagawa Main Line."],
+"初海市的中央車站，人口二十多萬的初海市屬於直隸的千瀨地方。特急スーパーしらたか、特急しらたか都停靠這裡，花川本線也從這裡繼續往北開往最北端的音織。": ["初海市の中央駅。人口二十数万人の初海市は、直轄の千瀬地方に属しています。特急スーパーしらたか・特急しらたかが停車し、花川本線はここからさらに北の最北端・音織へ向かいます。", "The central station of Hatsumi City, a city of over 200,000 people in the directly administered Sense Region. Limited Express Super Shirataka and Shirataka stop here, and the Hanagawa Main Line continues north to Otori, the northernmost station."],
+"光瀨都市鉄道最北端的車站，也是花川本線的終點。音織是以工業和港口發展起來的城市，人口約二十四萬，是天照地方最大的城市。特急スーパーしらたか、特急しらたか與花川本線普通都從這裡發車。": ["光瀬都市鉄道の最北端の駅で、花川本線の終点です。音織は工業と港で発展してきた街で、人口は約二十四万人、天照地方で最大の都市です。特急スーパーしらたか・特急しらたか・花川本線普通がここから発車します。", "The northernmost station of Hikarise Urban Railway and the terminus of the Hanagawa Main Line. Otori grew up around its industry and port; with about 240,000 people it is the largest city in the Tensho Region. Limited Express Super Shirataka, Shirataka and Hanagawa Main Line local trains all start here."],
 "在這裡可以轉乘高之川鉄道，前往宇尾市與高之川。": ["ここで高之川鉄道に乗り換えると、宇尾市や高之川へ行けます。", "Change here to the Takanokawa Railway for Uo City and Takanokawa."],
 "高架站房沿著站前大街延伸，旁邊就是辦公大樓與商店街；從高處看下去，月台上方的長屋頂一路伸進市區。": ["高架駅舎は駅前の大通りに沿って延び、隣にはオフィスビルや商店街が並びます。高い所から見下ろすと、ホームを覆う長い屋根が街の中まで続いています。", "The elevated station building runs along the main street in front of the station, next to office towers and a shopping street. From above, the long roof over the platforms stretches into the city."],
 "從站前大街仰望音織站的高架站房與旁邊的辦公大樓": ["駅前の大通りから見上げた音織駅の高架駅舎と隣のオフィスビル", "Otori Station's elevated building and the office tower next to it, seen from the main street"],
@@ -5081,7 +5081,7 @@ window.HK_I18N_DICT = {
 "縮放：Ctrl＋滾輪、雙擊或兩指；放大後可拖曳": ["拡大縮小：Ctrl＋ホイール、ダブルクリックまたは2本指。拡大後はドラッグで移動できます", "Zoom: Ctrl + wheel, double-click or pinch; drag to move when zoomed in"],
 "顯示方式": ["表示方法", "Display"],
 "範圍": ["範囲", "Area"],
-"花川本線上的小站，位在鷹田北邊、屬於初海市。兩座側式月台以天橋相連，月台上方有長長的雨棚，只有花川本線普通停靠，平常是一座安靜的住宅區車站。": ["花川本線の小さな駅で、鷹田の北に位置し、初海市に属しています。2面の相対式ホームを跨線橋で結び、ホームには長い上屋がかかります。停車するのは花川本線普通のみで、ふだんは静かな住宅街の駅です。", "A small station on the Hanakawa Main Line, just north of Takada in Hatsumi City. Two side platforms under long canopies are linked by a footbridge; only Hanakawa Main Line local trains stop here, and on most days it is a quiet residential station."],
+"花川本線上的小站，位在鷹田北邊、屬於初海市。兩座側式月台以天橋相連，月台上方有長長的雨棚，只有花川本線普通停靠，平常是一座安靜的住宅區車站。": ["花川本線の小さな駅で、鷹田の北に位置し、初海市に属しています。2面の相対式ホームを跨線橋で結び、ホームには長い上屋がかかります。停車するのは花川本線普通のみで、ふだんは静かな住宅街の駅です。", "A small station on the Hanagawa Main Line, just north of Takada in Hatsumi City. Two side platforms under long canopies are linked by a footbridge; only Hanagawa Main Line local trains stop here, and on most days it is a quiet residential station."],
 "車站旁就是日浦海洋公園。從月台就看得到園區的招牌，假日常有全家大小搭車來玩，是這一帶最熱鬧的時候。": ["駅のすぐ隣が日浦海洋公園。ホームからも園の看板が見え、休日には家族連れが電車でやって来て、このあたりがいちばんにぎわいます。", "Hiura Ocean Park lies right next to the station, its sign visible from the platform. On weekends families arrive by train, and the area is at its liveliest."],
 "井上站的月台、雨棚與跨站天橋": ["井上駅のホーム・上屋・跨線橋", "Platforms, canopies and footbridge at Inoue Station"],
 "月台與雨棚": ["ホームと上屋", "Platforms and canopies"],
@@ -5204,7 +5204,7 @@ window.HK_I18N_DICT = {
 "以「搭電車去參拜、去散步」為目標，和沿線的市町、店家一起舉辦各種活動，讓更多人來到天照與鷗別。": ["「電車でお参り、電車でおさんぽ」を合言葉に、沿線の市町やお店と一緒にさまざまなイベントを開き、天照と鷗別にもっと多くの人を迎えます。", "Under the motto \"Go to the shrine by train, go for a stroll by train,\" we hold events with towns and shops along the line to welcome more people to Tensho and Obetsu."],
 "停靠川形鷗別站的神楽線快速": ["川形鷗別駅に停車中の神楽線快速", "A Kagura Line rapid standing at Kawagata-Obetsu"],
 "優惠車票": ["おトクなきっぷ", "Value tickets"],
-"光瀨都市鉄道花川本線轉乘站。神楽線的列車在這裡分出，往西南駛向天照。": ["光瀬都市鉄道花川本線との乗り換え駅。神楽線の列車はここから分かれ、南西の天照へ向かいます。", "Transfer station for the Hikarise Urban Railway Hanakawa Main Line; Kagura Line trains branch off here south-west towards Tensho."],
+"光瀨都市鉄道花川本線轉乘站。神楽線的列車在這裡分出，往西南駛向天照。": ["光瀬都市鉄道花川本線との乗り換え駅。神楽線の列車はここから分かれ、南西の天照へ向かいます。", "Transfer station for the Hikarise Urban Railway Hanagawa Main Line; Kagura Line trains branch off here south-west towards Tensho."],
 "全線一天自由上下車": ["全線1日乗り降り自由", "Unlimited rides on the whole line for a day"],
 "公司名稱": ["会社名", "Company"],
 "公司簡介": ["会社案内", "About us"],
@@ -5294,7 +5294,7 @@ window.HK_I18N_DICT = {
 "這條路線原本是府鉄天照線，連接千瀨初海與天照、鷗別町一帶，川形鷗別的巴洛克式站房就是當年留下來的。": ["この路線はもとは府鉄天照線で、千瀬初海と天照・鷗別町を結んでいました。川形鷗別のバロック様式駅舎はその時代のものです。", "The line was once the Futetsu Tensho Line linking Sense-Hatsumi with Tensho and Obetsu Town; the Baroque station building at Kawagata-Obetsu dates from that era."],
 "運行": ["運行", "Service"],
 "選擇車站與方向。粉紅色的時刻是快速，底線是當日最終班車。": ["駅と方面を選んでください。ピンクの時刻は快速、下線は最終列車です。", "Choose a station and direction. Pink times are rapids; the underlined time is the last train."],
-"部分列車直通光瀨都市鉄道花川本線 鷹田": ["一部列車は光瀬都市鉄道花川本線 鷹田まで直通", "Some trains run through to Takada on the Hikarise Urban Railway Hanakawa Main Line"],
+"部分列車直通光瀨都市鉄道花川本線 鷹田": ["一部列車は光瀬都市鉄道花川本線 鷹田まで直通", "Some trains run through to Takada on the Hikarise Urban Railway Hanagawa Main Line"],
 "限定": ["限定", "Limited"],
 "除夕夜到元旦清晨，千瀨初海～天照之間加開深夜臨時列車。1 月 1 日～3 日白天普通列車增加為兩節運轉。": ["大晦日から元日の朝にかけて、千瀬初海～天照間で終夜の臨時列車を運転。1月1日～3日の日中は普通列車を2両編成に増結します。", "Extra overnight trains run between Sense-Hatsumi and Tensho from New Year's Eve into New Year's morning; daytime locals run as two cars on 1–3 January."],
 "集滿 6 個章，可以在川形鷗別站兌換限定的「巴洛克站房」原創明信片。": ["6つ全部集めると、川形鷗別駅で限定の「バロック駅舎」オリジナルポストカードと交換できます。", "Collect all six stamps to receive a limited \"Baroque station\" postcard at Kawagata-Obetsu."],
@@ -5305,7 +5305,7 @@ window.HK_I18N_DICT = {
 "鷗別町的中央車站，保存著少見的巴洛克式站房，是神楽線的終點。": ["鷗別町の中心駅で、珍しいバロック様式の駅舎が残る神楽線の終点です。", "Obetsu Town's central station and the end of the Kagura Line, keeping a rare Baroque-style building."],
 "鷹田方向": ["鷹田方面", "Towards Takada"],
 /* 2.23.1：連結快速、川形站、天照・千瀨地方二日券 */
-"連續兩天搭乘神楽線各停與快速，加上特急しらたか 3 往復、花川本線 滝井川～音織、新御笠～三浦，以及御笠市煤礦產業博物館的免費參觀券。": ["2日間、神楽線の普通・快速に乗り放題。さらに特急しらたか3往復、花川本線 滝井川～音織、新御笠～三浦、御笠市炭鉱産業博物館の無料入館券付き。", "Two days of unlimited Kagura Line locals and rapids, plus 3 round trips on the Shirataka, the Hanakawa Main Line Takiigawa–Otori, Shin-Mikasa–Miura, and free admission to the Mikasa Coal Mining Industry Museum."],
+"連續兩天搭乘神楽線各停與快速，加上特急しらたか 3 往復、花川本線 滝井川～音織、新御笠～三浦，以及御笠市煤礦產業博物館的免費參觀券。": ["2日間、神楽線の普通・快速に乗り放題。さらに特急しらたか3往復、花川本線 滝井川～音織、新御笠～三浦、御笠市炭鉱産業博物館の無料入館券付き。", "Two days of unlimited Kagura Line locals and rapids, plus 3 round trips on the Shirataka, the Hanagawa Main Line Takiigawa–Otori, Shin-Mikasa–Miura, and free admission to the Mikasa Coal Mining Industry Museum."],
 "鷗別町東側的小站。站旁的山坡上是保留著木造老屋的町並，夜晚亮起燈的窗戶一路延伸到月台邊。": ["鷗別町東部の小さな駅。駅横の坂の上に木造の古い町並みが残り、夜は灯のともる窓がホームのそばまで続きます。", "A small station in eastern Obetsu Town. Old wooden houses line the hillside beside it, and at night their lit windows stretch right up to the platform."],
 "鷗別町東側的車站，天照神楽鉄道神楽線的普通列車停靠。車站旁的山坡上是一整片保留著木造老屋的町並，從月台抬頭就看得到層層排列的屋瓦。": ["鷗別町東部の駅で、天照神楽鉄道神楽線の普通列車が停車します。駅横の坂には木造の古い町並みが広がり、ホームから見上げると幾重にも連なる瓦屋根が見えます。", "A station in eastern Obetsu Town served by Kagura Line local trains. A whole quarter of old wooden houses covers the hillside beside it; look up from the platform to see row upon row of tiled roofs."],
 "入夜後老屋的窗戶一扇扇亮起，和月台的燈光連成一片，是神楽線沿線最有味道的夜景之一。": ["夜になると古い家々の窓に次々と灯がともり、ホームの明かりとつながって、神楽線沿線でも指折りの味わいある夜景になります。", "After dark the old houses' windows light up one by one and merge with the platform lights, one of the most atmospheric night views on the Kagura Line."],
@@ -5327,7 +5327,7 @@ window.HK_I18N_DICT = {
 "新 8210 形": ["新8210形", "New 8210 Series"],
 "2027 年（預定，2027 年 1 月時刻表改正起投入）": ["2027年（予定。2027年1月のダイヤ改正から投入）", "2027 (planned; enters service with the January 2027 timetable revision)"],
 "無（非傾斜車）": ["なし（非振子車）", "None (non-tilting)"],
-"花川本線、松歲線／特急スーパーしらたか（部分班次）": ["花川本線、松歳線／特急スーパーしらたか（一部列車）", "Hanakawa Main Line, Matsutoshi Line / Ltd. Exp. Super Shirataka (some trains)"],
+"花川本線、松歲線／特急スーパーしらたか（部分班次）": ["花川本線、松歳線／特急スーパーしらたか（一部列車）", "Hanagawa Main Line, Matsutoshi Line / Ltd. Exp. Super Shirataka (some trains)"],
 "行駛在彎道堤防上的新8210形特急スーパーしらたか": ["カーブの築堤を走る新8210形 特急スーパーしらたか", "New 8210 Series Ltd. Exp. Super Shirataka on a curved embankment"],
 "彎道上的新8210形": ["カーブを行く新8210形", "New 8210 Series on a curve"],
 "沿著堤防行駛的新8210形": ["築堤を走る新8210形", "New 8210 Series running along an embankment"],
@@ -5367,10 +5367,10 @@ window.HK_I18N_DICT = {
 "為紀念 2027 年 1 月時刻表改正起，特急スーパーしらたか經由音織直通高之川鉄道高之川本線、一路開到千瀨宇尾而發行。卡面是即將成為主力車款的新 8210 形。": ["2027年1月のダイヤ改正から、特急スーパーしらたかが音織経由で高之川鉄道高之川本線に直通し、千瀬宇尾まで走ることを記念して発行。券面は主力車両となる新8210形です。", "Issued to mark the Ltd. Exp. Super Shirataka running through Otori onto the Takanokawa Main Line to Sense-Uo from the January 2027 revision. The design shows the New 8210 Series, soon to be its main train."],
 "卡片的功能與一般 HIKACARD 完全相同，可以儲值、在可使用的區間感應乘車。紀念卡只在本網站介紹，車站的自動售票機與人工櫃台不販售。": ["機能は通常のHIKACARDと同じで、チャージや利用可能区間でのタッチ乗車ができます。記念カードは本サイトでのみ紹介しており、駅の券売機や窓口では販売していません。", "It works exactly like a regular HIKACARD — top it up and tap in wherever the card is accepted. The memorial card is featured on this website only and is not sold at station machines or counters."],
 "搭乘指南與常見問題請見 ": ["ご利用案内とよくある質問は ", "For the guide and FAQ, see "],
-"花川本線、松歲線、高之川本線（直通）／特急スーパーしらたか": ["花川本線・松歳線・高之川本線（直通）／特急スーパーしらたか", "Hanakawa Main, Matsutoshi & Takanokawa Main (through) Lines / Ltd. Exp. Super Shirataka"],
-"花川本線、松歲線、高之川本線（直通）／特急スーパーしらたか（部分班次）": ["花川本線・松歳線・高之川本線（直通）／特急スーパーしらたか（一部列車）", "Hanakawa Main, Matsutoshi & Takanokawa Main (through) Lines / Ltd. Exp. Super Shirataka (some trains)"],
+"花川本線、松歲線、高之川本線（直通）／特急スーパーしらたか": ["花川本線・松歳線・高之川本線（直通）／特急スーパーしらたか", "Hanagawa Main, Matsutoshi & Takanokawa Main (through) Lines / Ltd. Exp. Super Shirataka"],
+"花川本線、松歲線、高之川本線（直通）／特急スーパーしらたか（部分班次）": ["花川本線・松歳線・高之川本線（直通）／特急スーパーしらたか（一部列車）", "Hanagawa Main, Matsutoshi & Takanokawa Main (through) Lines / Ltd. Exp. Super Shirataka (some trains)"],
 "千瀨宇尾・音織～名島港，以及直通松澤國際空港的班次。2027 年 1 月時刻表改正起，經由音織直通高之川鉄道高之川本線到千瀨宇尾（音織～千瀨宇尾 間不停站），千瀨宇尾～松澤國際空港約 102 km，是光瀨都市鉄道運轉距離最長的特急；上行千瀨宇尾→名島港的表定速度約 96.8 km/h，為全線最快。特急あおさぎ於 2026 年底結束運行，往機場的特急由スーパーしらたか承接。全車指定席。主要使用新 8210 形（7 輛編組），部分班次使用新 8000 形 2000 番台（8 輛編組）。": ["千瀬宇尾・音織〜名島港、および松澤国際空港直通列車。2027年1月のダイヤ改正から音織経由で高之川鉄道高之川本線の千瀬宇尾まで直通します（音織〜千瀬宇尾間はノンストップ）。千瀬宇尾〜松澤国際空港は約102kmで光瀬都市鉄道で最も長い距離を走る特急、上り千瀬宇尾→名島港の表定速度約96.8km/hは全線最速です。特急あおさぎは2026年末で運転を終了し、空港方面の特急はスーパーしらたかが引き継ぎます。全車指定席。主に新8210形（7両編成）、一部列車は新8000形2000番台（8両編成）を使用。", "Sense-Uo/Otori – Najimako, plus through trains to Matsuzawa International Airport. From the January 2027 revision trains run through Otori onto the Takanokawa Railway's Takanokawa Main Line to Sense-Uo (non-stop Otori – Sense-Uo). Sense-Uo – Matsuzawa Airport (about 102 km) is the longest limited-express run on Hikarise Railways, and the up Sense-Uo → Najimako run averages about 96.8 km/h, the fastest on the network. The Ltd. Exp. Aosagi ends service at the end of 2026, with Super Shirataka taking over airport limited expresses. All seats reserved. Mainly New 8210 Series (7 cars), with some trains using the New 8000 Series 2000s (8 cars)."],
-"咲海研究學園都市・東平倉～松澤國際空港。2026 年底結束運行，2027 年 1 月時刻表改正起，往機場的特急由スーパーしらたか（千瀨宇尾～松澤國際空港直通班次）承接；所使用的新 8000 形 1000 番台將改造後轉用於白藏山線特急。": ["咲海研究学園都市・東平倉〜松澤国際空港。2026年末で運転を終了し、2027年1月のダイヤ改正から空港方面の特急はスーパーしらたか（千瀬宇尾〜松澤国際空港直通列車）が引き継ぎます。使用していた新8000形1000番台は改造のうえ白蔵山線の特急に転用されます。", "Sakimi Research Gakuen Toshi/Higashi-Heikura – Matsuzawa International Airport. Service ends at the end of 2026; from the January 2027 revision airport limited expresses are taken over by the Super Shirataka (Sense-Uo – Matsuzawa Airport through trains), and the New 8000 Series 1000s will be rebuilt for Shirakurayama Line limited expresses."],
+"咲海研究學園都市・東平倉～松澤國際空港。2026 年底結束運行，2027 年 1 月時刻表改正起，往機場的特急由スーパーしらたか（千瀨宇尾～松澤國際空港直通班次）承接；所使用的新 8000 形 1000 番台將改造後轉用於白藏山線特急。": ["咲海研究学園都市・東平倉〜松澤国際空港。2026年末で運転を終了し、2027年1月のダイヤ改正から空港方面の特急はスーパーしらたか（千瀬宇尾〜松澤国際空港直通列車）が引き継ぎます。使用していた新8000形1000番台は改造のうえ白蔵山線の特急に転用されます。", "Sakimi Research Gakuen Toshi/Higashi-Hekura – Matsuzawa International Airport. Service ends at the end of 2026; from the January 2027 revision airport limited expresses are taken over by the Super Shirataka (Sense-Uo – Matsuzawa Airport through trains), and the New 8000 Series 1000s will be rebuilt for Shirakurayama Line limited expresses."],
 "高之川鉄道（高之川本線 音織～千瀨宇尾）不適用光瀨都市鉄道的多日券與各項周遊券，搭乘時請另外購買乘車券。": ["高之川鉄道（高之川本線 音織〜千瀬宇尾）では、光瀬都市鉄道の各種フリーきっぷ・周遊券はご利用いただけません。別途乗車券をお買い求めください。", "Hikarise Urban Railway multi-day and area passes are not valid on the Takanokawa Railway (Takanokawa Main Line, Otori – Sense-Uo); please buy a separate ticket."],
 "位於宇尾市與音織市交界的高之川鉄道高之川本線車站，平日早晚以通勤、通學的乘客為主。": ["宇尾市と音織市の境に位置する高之川鉄道高之川本線の駅で、平日の朝夕は通勤・通学客が中心です。", "A Takanokawa Main Line station on the boundary between Uo City and Otori City, used mainly by commuters and students on weekday mornings and evenings."],
 "車站原本是為了広岡飛行場而設。飛行場後來擴建為音織広岡空軍基地，並與民航的音織宇尾空港共用跑道，車站也一併改建成現在的跨站式站房。": ["もともとは広岡飛行場のために設けられた駅です。飛行場はのちに音織広岡空軍基地へと拡張され、民間の音織宇尾空港と滑走路を共用するようになり、駅もあわせて現在の橋上駅舎に建て替えられました。", "The station was originally built to serve Hirooka Airfield. The airfield later grew into Otori-Hirooka Air Base, sharing its runway with the civil Otori-Uo Airport, and the station was rebuilt with its present overpass station building."],
@@ -5380,5 +5380,19 @@ window.HK_I18N_DICT = {
 "空港連絡口": ["空港連絡口", "Airport Exit"],
 "音織宇尾空港航站樓（天橋直通）": ["音織宇尾空港ターミナルビル（連絡橋で直結）", "Otori-Uo Airport terminal (direct footbridge link)"],
 "広岡市街、公車站": ["広岡市街・バスのりば", "Hirooka town centre, bus stops"],
-"広岡": ["広岡", "Hirooka"]
+"広岡": ["広岡", "Hirooka"],
+"${d.label}。各站的發車時刻（終點站為到達時刻），一欄是一班車；欄名為班次號（沒有編號的種別則顯示發車時刻）。レ＝通過，—＝不經過。": ["{0}。各駅の発車時刻（終点駅は到着時刻）。1列は1本の列車で、列の見出しは列車番号です（番号のない種別は発車時刻）。レ＝通過、—＝経由しない。", "{0}. Departure time at each stop (arrival time at the terminal); each column is one train, headed by its train number (or departure time for types without numbers). レ = passes, — = does not run via."],
+"勝守、天鳥崎、本磯島　一車直達；新 8000 形車輛介紹": ["勝守・天鳥崎・本磯島へ乗り換えなし。新8000形車両の紹介", "Direct to Katsumori, Tentorizaki and Hon-Izoshima; meet the new 8000 series"],
+"勝守、天鳥崎、本磯島 一車直達；新 8000 形車輛介紹": ["勝守・天鳥崎・本磯島へ乗り換えなし。新8000形車両の紹介", "Direct to Katsumori, Tentorizaki and Hon-Izoshima; meet the new 8000 series"],
+"新8000形特急こばな的車頭": ["新8000形 特急こばなの先頭車", "Front of the new 8000 series Limited Express Kobana"],
+"新8000形特急こばな": ["新8000形 特急こばな", "New 8000 series Limited Express Kobana"],
+"東平倉站的藍白列車": ["東平倉駅の青と白の列車", "A blue-and-white train at Tohekura Station"],
+"霧中高架橋上的列車": ["霧の中の高架橋を走る列車", "A train on a viaduct in the fog"],
+"通過高架橋的高速鉄道": ["高架橋を走る高速鉄道", "High-speed train crossing a viaduct"],
+"停車駅案内": ["停車駅案内", "Stopping pattern"],
+"日浦海洋公園": ["日浦海洋公園", "Hiura Ocean Park"],
+"櫻川宿場町": ["桜川宿場町", "Sakuragawa Post Town"],
+"瑞沼湖畔公園": ["瑞沼湖畔公園", "Mizunuma Lakeside Park"],
+"名島港藝術中心": ["名島港芸術センター", "Najima-Minato Art Center"],
+"HR-新01系": ["HR-新01系", "HR-S01 Series"]
 };

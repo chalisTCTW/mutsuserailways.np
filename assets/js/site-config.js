@@ -186,4 +186,57 @@ window.HK_CONFIG = {
   mapMajorStations: ['みつせ', '東平倉', '戸宮', '谷山', '名島港', '新勝守', '紫市', '松沢国際空港', '御笠市', '千瀨初海', '音織', '汐崎'],
   // 2.21.0：近郊路線圖的範圍。center 往外走到 bounds 為止；bounds 外面還有路線時畫箭頭寫「往○○方向」。
   mapSuburb: { center: 'みつせ', bounds: ['上羽神別', '天鳥崎中央', '十万浦市', '咲海研究学園都市', '松沢国際空港', '滝井川'] },
+  // 2.26.0：網站端的名稱翻譯補充。只在遊戲資料沒有英文名時使用；遊戲裡補上「名稱|ENGLISH」之後自動以遊戲為準。
+  // 格式：'網站上出現的名稱': ['日文顯示', '英文顯示']
+  i18nNames: {
+    '花川本線特別快速學園線直通': ['花川本線特別快速学園線直通', 'Hanagawa Main Line Special Rapid — through service to the Gakuen Line'],
+    '花川本線特別快速松歲線直通': ['花川本線特別快速松歳線直通', 'Hanagawa Main Line Special Rapid — through service to the Matsutoshi Line'],
+    '花川本線特別快速': ['花川本線特別快速', 'Hanagawa Main Line Special Rapid'],
+    '花川本線快速學園線直通': ['花川本線快速学園線直通', 'Hanagawa Main Line Rapid — through service to the Gakuen Line'],
+    '花川本線學園線直通': ['花川本線学園線直通', 'Hanagawa Main Line — through service to the Gakuen Line'],
+    '花川本線普通(區間)': ['花川本線普通（区間）', 'Hanagawa Main Line Local (short working)'],
+    '花川本線(區間)': ['花川本線（区間）', 'Hanagawa Main Line (short working)'],
+    '花川本線普通御笠線直通': ['花川本線普通御笠線直通', 'Hanagawa Main Line Local — through service to the Mikasa Line'],
+    '花川本線御笠線直通': ['花川本線御笠線直通', 'Hanagawa Main Line — through service to the Mikasa Line'],
+    '花川本線普通': ['花川本線普通', 'Hanagawa Main Line Local'],
+    '花川本線快速': ['花川本線快速', 'Hanagawa Main Line Rapid'],
+    '快速たかだ': ['快速たかだ', 'Rapid Takada'],
+    '神楽線快速': ['神楽線快速', 'Kagura Line Rapid'],
+    '神楽線普通': ['神楽線普通', 'Kagura Line Local'],
+    '万瀨高速鉄道線': ['万瀬高速鉄道線', 'Manse High-Speed Rail'],
+    '万瀨高速鉄道線上羽線直通': ['万瀬高速鉄道線上羽線直通', 'Manse High-Speed Rail — through service to the Kamihane Main Line'],
+    '光瀨都市單軌南北線': ['光瀬都市単軌南北線', 'Hikarise Monorail North–South Line'],
+    '環状快速白藏山線直通': ['環状快速白蔵山線直通', 'Circular Rapid — through service to the Shirakura Line'],
+    '環状白藏山線直通': ['環状白蔵山線直通', 'Circular Rapid — through service to the Shirakura Line'],
+    '特急スーパーしらたか': ['特急スーパーしらたか', 'Limited Express Super Shirataka'],
+    '特急しらたか': ['特急しらたか', 'Limited Express Shirataka'],
+    '特急スーパーこばな': ['特急スーパーこばな', 'Limited Express Super Kobana'],
+    '特急 あおさぎ': ['特急あおさぎ', 'Limited Express Aosagi'],
+    'スーパーしらたか': ['スーパーしらたか', 'Super Shirataka'],
+    'しらたか': ['しらたか', 'Shirataka'],
+    'スーパーこばな': ['スーパーこばな', 'Super Kobana'],
+    'こばな': ['こばな', 'Kobana'],
+    'とりさわ': ['とりさわ', 'Torisawa'],
+    'みさこ': ['みさこ', 'Misako'],
+    'たかだ': ['たかだ', 'Takada'],
+    'スーパー': ['スーパー', 'Super'],
+    '普通': ['普通', 'Local'],
+    '天鳥崎': ['天鳥崎', 'Tentorizaki'],
+    '新中央線白藏山線直通': ['新中央線白蔵山線直通', 'Shin-Chuo Line — through service to the Shirakura Line'],
+    '花川本線松歲線直通': ['花川本線松歳線直通', 'Hanagawa Main Line — through service to the Matsutoshi Line'],
+    '花川本線快速松歲線直通': ['花川本線快速松歳線直通', 'Hanagawa Main Line Rapid — through service to the Matsutoshi Line'],
+    '豐守': ['豊守', 'Toyomori'],
+    '新岩沢': ['新岩沢', 'Shin-Iwasawa']
+  },
+  // 2.26.0：英文名的修正（[錯的寫法, 正確寫法]）。以錯字本身比對，遊戲裡改正後就不會再命中，不影響地圖與綁定。
+  enNameFix: [
+    ['SHIMIZHU', 'SHIMIZU'], ['Shimizhu', 'Shimizu'],
+    ['SEKIUMI-Science City', 'Sekiumi-Science City'],
+    ['Hanakawa', 'Hanagawa'],
+    ['SEIUMI', 'SEKIUMI'], ['Seiumi', 'Sekiumi']
+  ],
+  // 2.26.0：日文模式的字形修正（同上，以原字串比對）
+  jaNameFix: [
+    ['千瀨', '千瀬']
+  ],
 };

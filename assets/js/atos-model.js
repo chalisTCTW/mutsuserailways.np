@@ -52,8 +52,11 @@
     const clean = raw.replace(COPY_RE_G, '').replace(/\s+/g, ' ').trim();
     const i = clean.indexOf('||');
     const namePart = i < 0 ? clean : clean.slice(0, i), dirPart = i < 0 ? '' : clean.slice(i + 2);
-    const [zh, en] = splitZhEn(namePart);
-    return [zh.trim(), en.trim(), dirPart.trim(), notes];
+    let [zh, en] = splitZhEn(namePart);
+    let dir = dirPart.trim();
+    // 2.26.0：「名稱|上行」這種少打一條直線的寫法：英文欄位其實是方向，不當英文名（遊戲裡改正後自動恢復正常）
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(en)) { if (!dir) dir = en.trim(); en = ''; }
+    return [zh.trim(), en.trim(), dir, notes];
   }
 
   /* ───────── 幾何 ───────── */

@@ -281,7 +281,7 @@
           const dl = window.HK.dirLabel(H, templateOf(list));
           // 起訖站名先逐一查表再放進句子（句子本身的英文是寫死的，不會再被整句翻譯）
           const dlT = (window.HK_I18N && window.HK_I18N.t) ? dl.split(' → ').map(x => window.HK_I18N.t(x.trim())).join(' → ') : dl;
-          p.textContent = L(`${dlT}。已合併直通上羽本線的班次並按時間排列；各站的發車時刻（終點站為到達時刻），一欄是一班車；欄名為班次號；「レ」＝通過（不停車），「－」＝該班次不經過。`, `${dlT}。上羽線直通の列車も合わせて時刻順に表示。各駅の発車時刻（終点は到着時刻）、1列＝1本。欄名は列車番号。「レ」＝通過、「－」＝その列車は経由しません。`, `${dlT}. Through-service trains to the Ueha Main Line are merged in and sorted by time. Departure time at each stop (arrival at the terminus); one column per run; "レ" = passes without stopping, "－" = the run doesn't serve that section.`);
+          p.textContent = L(`${dlT}。已合併直通上羽本線的班次並按時間排列；各站的發車時刻（終點站為到達時刻），一欄是一班車；欄名為班次號；「レ」＝通過（不停車），「－」＝該班次不經過。`, `${dlT}。上羽線直通の列車も合わせて時刻順に表示。各駅の発車時刻（終点は到着時刻）、1列＝1本。欄名は列車番号。「レ」＝通過、「－」＝その列車は経由しません。`, `${dlT}. Through-service trains to the Kamihane Main Line are merged in and sorted by time. Departure time at each stop (arrival at the terminus); one column per run; "レ" = passes without stopping, "－" = the run doesn't serve that section.`);
           mid.replaceChildren(h3, p, mergedTable(list));
           bottom.replaceChildren();
           const allT = []; list.forEach(sv => window.HK.depTimes(H, sv).forEach(t => allT.push(t))); allT.sort((a, b) => a - b);

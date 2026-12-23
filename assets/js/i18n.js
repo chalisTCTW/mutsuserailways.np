@@ -32,9 +32,17 @@
       // 半吊子的結果）。這類弱樣板改放到 special() 之後才試，讓 special() 裡寫得比較精確的規則優先命中。
       if (lit >= 2) tmpl.push({ re: new RegExp('^' + src + '$'), to: v, lit, lits });
       else if (lit >= 1) weakTmpl.push({ re: new RegExp('^' + src + '$'), to: v, lit, lits });
-    } else exact.set(k, v);
+    } else exact.set(norm(k), v);
   }
   tmpl.sort((a, b) => b.lit - a.lit);
+  // 2.26.0：網站端的名稱補充與英文修正（site-config.js 的 i18nNames／enNameFix）。
+  // i18nNames 只在遊戲資料沒有英文名時才用（遊戲有英文就以遊戲為準）；enNameFix 以「錯字本身」為鍵，遊戲改正後自然不再命中。
+  const CFG = window.HK_CONFIG || {};
+  const FB = new Map(Object.entries(CFG.i18nNames || {}).map(([k, v]) => [norm(k), v]));
+  const FIX = ((lang === 'en' ? CFG.enNameFix : lang === 'ja' ? CFG.jaNameFix : null) || []).filter(x => x && x[0]);
+  const FIXRE = FIX.length ? new RegExp(FIX.map(x => x[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')) : null;
+  const fixEn = s => { if (!FIXRE || !s) return s; for (const [a, b] of FIX) if (s.includes(a)) s = s.split(a).join(b); return s; };
+  const DIRW = { '上行': ['上り', 'Up'], '下行': ['下り', 'Down'], '上': ['上り', 'Up'], '下': ['下り', 'Down'] };
   const OUT = new Set();             // 自己產生的譯文：不再拿去查表（避免譯文又被當成原文比對）
   const names = new Map();           // 站名・路線名（中文原文 → 目前語言）
 
@@ -52,9 +60,33 @@
   function lookup(t) {
     if (exact.has(t)) return exact.get(t);
     if (names.has(t)) return names.get(t);
-    let v = tryTmpl(t, tmpl); if (v !== undefined) return v;
+    if (FB.has(t)) { const f = FB.get(t)[IDX]; if (f != null) return f; }
+    let v = pre(t); if (v != null) return v;
+    v = tryTmpl(t, tmpl); if (v !== undefined) return v;
     const sp = special(t); if (sp != null) return sp;
     v = tryTmpl(t, weakTmpl); if (v !== undefined) return v;
+    return null;
+  }
+  /** 2.26.0：要比樣板先處理的句型。 */
+  function pre(t) {
+    let r;
+    // 「特急スーパーこばな スーパーこばな12号 本磯島行」→ Limited Express Super Kobana No. 12 for …
+    if ((r = /^(.+?) (\S+?)(\d+)号 (.+?)行き?$/.exec(t))) {
+      const a = tr(r[1]), d = tr(r[4]);
+      return lang === 'en' ? `${a} No. ${r[3]} for ${d}` : `${a} ${tr(r[2])}${r[3]}号 ${d}行き`;
+    }
+    if ((r = /^(\S+?)(\d+)号$/.exec(t))) { const a = lookup(r[1]); if (a != null) return lang === 'en' ? `${a} No. ${r[2]}` : `${a}${r[2]}号`; }
+    // 「路線名（上 / 下行）」：路線名與方向分開翻
+    if ((r = /^(.+?)[（(]([^（）()]+)[）)]$/.exec(t)) && /^[上下行／/ ]+$/.test(r[2])) {
+      const ds = r[2].split(/[／/]/).map(x => x.trim()).filter(Boolean).map(x => (DIRW[x] || [x, x])[IDX]);
+      return `${tr(r[1])}${lang === 'en' ? ' (' + ds.join(' / ') + ')' : '（' + ds.join('／') + '）'}`;
+    }
+    if ((r = /^徒歩(\d+)分$/.exec(t))) return lang === 'en' ? `${r[1]} min walk` : null;
+    if ((r = /^→ ?(.+)$/.exec(t))) { const a = lookup(r[1]); if (a != null) return '→ ' + a; }
+    for (const sep of ['・', '〜', '～']) if (t.includes(sep) && !/\s/.test(t)) {
+      const parts = t.split(sep), tt = parts.map(x => { const v = lookup(x); return v == null ? x : v; });
+      if (tt.every((x, i) => x !== parts[i] || !/[\u3040-\u30ff\u3400-\u9fff]/.test(x))) return tt.join(lang === 'en' ? (sep === '・' ? ' / ' : '–') : sep);
+    }
     return null;
   }
   /** 程式裡用巢狀條件拼出來的幾種句型。 */
@@ -98,10 +130,13 @@
   const tr = s => { const v = lookup(norm(s)); return v == null ? s : v; };
 
   function fixText(n) {
-    const raw = n.nodeValue; if (!raw || !CJK.test(raw)) return;
+    const raw = n.nodeValue; if (!raw) return;
+    if (!CJK.test(raw)) { if (FIXRE && FIXRE.test(raw) && !(n.parentElement && n.parentElement.closest('[data-i18n-off]'))) { const f = fixEn(raw); if (f !== raw) n.nodeValue = f; } return; }
     if (n.parentElement && n.parentElement.closest('[data-i18n-off]')) return;   /* 1.2.5：車票等自帶日英雙語的區塊，不再被語言切換改寫 */
     const t = norm(raw); if (!t || OUT.has(t)) return;
-    const v = lookup(t); if (v == null || v === t) return;
+    let v = lookup(t);
+    if (v == null || v === t) { if (FIXRE && FIXRE.test(raw)) { const f = fixEn(raw); if (f !== raw) { OUT.add(norm(f)); n.nodeValue = f; } } return; }
+    v = fixEn(v);
     OUT.add(norm(v));
     const lead = /^\s*/.exec(raw)[0], trail = /\s*$/.exec(raw)[0];
     const nv = lead + v + trail; if (nv !== raw) n.nodeValue = nv;
@@ -111,7 +146,7 @@
     for (const a of ATTRS) {
       const raw = el.getAttribute && el.getAttribute(a); if (!raw || !CJK.test(raw)) continue;
       if (el.closest && el.closest('[data-i18n-off]')) continue;
-      const t = norm(raw); if (OUT.has(t)) continue; const v = lookup(t); if (v != null && v !== raw) { OUT.add(norm(v)); el.setAttribute(a, v); }
+      const t = norm(raw); if (OUT.has(t)) continue; let v = lookup(t); v = fixEn(v == null ? raw : v); if (v != null && v !== raw) { OUT.add(norm(v)); el.setAttribute(a, v); }
     }
   }
   function scan(root) {
@@ -147,7 +182,7 @@
   const pretty = s => s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s\-/])([a-z])/g, (_, a, b) => a + b.toUpperCase()) : s;
   function addNames(pairs) {
     if (lang !== 'en') return;
-    for (const [zh, en] of pairs) if (zh && en && !names.has(zh)) names.set(zh, pretty(String(en).trim()).replace(/內回/g, 'Inner loop').replace(/外回/g, 'Outer loop'));
+    for (const [zh, en] of pairs) if (zh && en && !CJK.test(String(en).replace(/內回|外回/g, '')) && !names.has(zh)) names.set(zh, fixEn(pretty(String(en).trim()).replace(/內回/g, 'Inner loop').replace(/外回/g, 'Outer loop')));
     setTimeout(() => scan(document.body), 0);
   }
   /** 語言切換鈕（放在最上方細條）。 */
@@ -162,7 +197,7 @@
     });
     box.append(sw);
   }
-  window.HK_I18N = { lang, t: tr, names: addNames, scan, has: s => lookup(norm(s)) != null };
+  window.HK_I18N = { lang, t: s => fixEn(tr(s)), names: addNames, scan, has: s => lookup(norm(s)) != null };
   function init() { addSwitch(); if (lang === 'zh') return; scan(document.body); fixHead(); startObserver();
     // 車站頁等會在載入後才改 <title>：改了就再翻一次
     const tt = document.querySelector('title'); if (tt) new MutationObserver(fixHead).observe(tt, { childList: true, characterData: true, subtree: true }); }
