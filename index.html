@@ -1,132 +1,114 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEWA</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%231f78b8%22/%3E%3Cpath d=%22M7 20c3-6 6-6 9 0s6 6 9 0%22 stroke=%22%23fff%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE 輕鬆、像真的在滑的匿名論壇
-   IDEA 光瀨市民的匿名討論區 SEWA
-   PICTURE 文章列表本身＋點開的單篇與樓層留言
-   COLOUR 淡藍頂欄、白卡片、深藍強調
-   LAYOUT 左看板欄＋中間列表；手機改成橫向看板 */
-:root{color-scheme:light dark;--bg:light-dark(#eef6fc,#0e1720);--card:light-dark(#fff,#16222e);--ink:light-dark(#1d2a35,#e4edf4);--mut:light-dark(#6b7d8c,#93a6b6);--line:light-dark(#dce8f1,#243444);--top:light-dark(#a9daf7,#1c3a50);--pri:light-dark(#1f78b8,#7cc4f0);--chip:light-dark(#e2f1fb,#1c2f3f);--m:#3d8fd1;--mb:light-dark(#d4e9f9,#1f3a52);--f:#e07aa0;--fb:light-dark(#fbe2ec,#4a2636)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:5;background:var(--top);box-shadow:0 1px 0 var(--line)}
-.hb{max-width:1080px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:.02em}
-.logo svg{width:30px;height:30px}
-.logo small{font-size:12px;font-weight:500;color:var(--mut)}
-.srch{flex:1;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:8px;background:light-dark(#ffffffcc,#0e1720aa);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mut)}
-.srch input{all:unset;flex:1;font-size:16px;color:var(--ink)}
-.wrap{max-width:1080px;margin:auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px 16px 40px}
-nav.boards{position:sticky;top:70px;align-self:start;display:flex;flex-direction:column;gap:2px}
-.bd{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:15px;cursor:pointer;border:0;background:none;color:inherit;font-family:inherit;text-align:left;min-height:44px}
-.bd i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;flex:none}
-.bd[aria-pressed=true]{background:var(--chip);color:var(--pri);font-weight:700}
-.bd:focus-visible,.post:focus-visible,.back:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
-.list{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.tabs{display:flex;gap:18px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15px}
-.tabs{align-items:center}.tabs button{all:unset;cursor:pointer;color:var(--mut);padding:6px 0;border-bottom:2px solid transparent;min-height:32px}
-.tabs button[aria-selected=true]{color:var(--pri);border-color:var(--pri);font-weight:700}.tabs button:focus-visible{outline:2px solid var(--pri)}
-.tabs .cnt{margin-left:auto;color:var(--mut);font-size:13px}
-.off{background:#104e37;color:#fff;border-radius:4px;padding:0 5px;font-size:12px;margin-left:4px}
-.oc{background:light-dark(#f1f8f4,#13261d);margin:0 -10px;padding-inline:10px;border-radius:8px}
-.r18{background:#b03a5b}.bd.ad{margin-top:8px;border-top:1px dashed var(--line);border-radius:0 0 10px 10px}
-.gate{position:fixed;inset:0;z-index:20;background:#0b141ccc;display:grid;place-items:center;padding:16px}.gate[hidden]{display:none}
-.gbox{background:var(--card);border-radius:16px;padding:24px;max-width:380px;box-shadow:0 10px 40px #0006}
-.gbox h2{margin:0 0 8px;font-size:20px}.gbox p{margin:0 0 18px;color:var(--mut);font-size:15px}
-.gbtn{display:flex;gap:10px;justify-content:flex-end}.gbtn button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.gbtn #gy{background:#b03a5b;border-color:#b03a5b;color:#fff}
-.post{display:block;padding:16px 18px;border-bottom:1px solid var(--line);cursor:pointer}
-.post:hover{background:light-dark(#f6fbff,#1a2836)}
-.meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);flex-wrap:wrap}
-.av{width:22px;height:22px;border-radius:50%;flex:none;display:block}
-.post h3{margin:6px 0 4px;font-size:17px;line-height:1.4}
-.ex{margin:0;color:var(--mut);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.st{display:flex;gap:16px;margin-top:8px;font-size:13px;color:var(--mut)}
-.st span{display:flex;align-items:center;gap:4px;white-space:nowrap}
-.hot{font-size:12px;color:#fff;background:#e8713c;border-radius:4px;padding:0 6px}
-.art{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:20px 22px}
-.back{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-size:15px;min-height:44px;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
-.art h1{font-size:clamp(22px,3.4vw,28px);line-height:1.3;margin:10px 0 6px;text-wrap:balance}
-.au{display:flex;align-items:center;gap:10px;margin-top:8px}
-.au .av{width:38px;height:38px}
-.au b{display:block;font-size:15px}
-.uid{color:var(--acc,#1f78b8);font-weight:700}.uid::after{content:'ID';margin-left:4px;padding:0 4px;border-radius:4px;background:#1f78b8;color:#fff;font-size:10px;font-weight:700;vertical-align:1px}
-.au small{color:var(--mut);font-size:13px}
-.body{white-space:pre-line;margin:16px 0 6px;font-size:16.5px;max-width:68ch}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tags span{background:var(--chip);color:var(--pri);border-radius:999px;padding:2px 10px;font-size:13px}
-.cm{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
-.cm .av{width:34px;height:34px}
-.cm .h{font-size:13px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cm .h b{color:var(--ink);font-weight:500}
-.op{background:var(--pri);color:var(--card);border-radius:4px;padding:0 5px;font-size:12px}
-.cm p{margin:4px 0 0;white-space:pre-line}
-.cm .lk{font-size:13px;color:var(--mut);margin-top:4px}
-.sum{font-size:14px;color:var(--mut);margin:18px 0 4px}
-footer{max-width:1080px;margin:auto;padding:0 16px 30px;font-size:13px;color:var(--mut)}
-@media(max-width:760px){.bd.ad{margin-top:0;border-top:1px solid var(--line);border-radius:10px}.wrap{grid-template-columns:1fr;gap:12px;padding-top:12px}nav.boards{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}.bd{flex:none;background:var(--card);border:1px solid var(--line);padding:6px 12px 6px 8px}.srch{display:none}.art{padding:16px}}
-.pic{margin:10px 0 14px;white-space:normal}.pic img{display:block;width:100%;border-radius:10px}.pic figcaption{font-size:13px;color:var(--mut);margin-top:5px;text-align:center}.post{position:relative}.post.hasth{padding-right:112px}.post .th{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:84px;height:84px;object-fit:cover;border-radius:8px}
-.rp{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;margin:10px 0 0;padding:10px 0 0 10px;border-left:2px solid var(--line)}.rp .av{width:26px;height:26px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光瀨都市鉄道</title>
+<meta name="description" content="光瀨都市鉄道 公式網站：時刻表、票價、即時列車動態。（Minecraft 架空鐵路）">
+<link rel="icon" type="image/png" href="assets/img/mark-light.png">
+<link rel="stylesheet" href="assets/css/site.css?v=2.26.0">
+<link rel="stylesheet" href="assets/css/theme.css?v=2.21.7">
+<link rel="stylesheet" href="assets/css/mint.css?v=2.21.7">
+
 </head>
-<body>
-<header><div class="hb">
-<a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1f78b8"/><path d="M7 20c3-6 6-6 9 0s6 6 9 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23" cy="10" r="3" fill="#a9daf7"/></svg>SEWA</a>
-<label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"/></svg><input id="q" placeholder="搜尋文章" aria-label="搜尋文章"></label>
-</div></header>
-<div class="wrap">
-<nav class="boards" id="boards" aria-label="看板"></nav>
-<main id="main"></main>
-</div>
-<div class="gate" id="gate" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gt"><h2 id="gt">此看板含成人內容</h2><p>「西斯」板的文章包含性與親密關係的討論，僅適合年滿 18 歲的讀者。</p><div class="gbtn"><button id="gn">離開</button><button id="gy">我已滿 18 歲</button></div></div></div>
-<footer>SEWA・看板、文章與留言皆為光瀨世界觀的虛構內容，不開放發文。　<a href="../index.html" style="color:var(--pri)">光瀨都市鉄道</a></footer>
-<script>
-{
-let B=[],P=[],cur='all',kw='',sort='hot',adult=false;
-try{adult=sessionStorage.getItem('sewa18')==='1'}catch(e){}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const av=g=>g==='o'?`<svg class="av" viewBox="0 0 40 40" aria-label="官方"><rect width="40" height="40" rx="20" fill="#104e37"/><path d="M9 25c4-8 7-8 11 0s7 8 11 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`:`<svg class="av" viewBox="0 0 40 40" aria-label="${g==='m'?'男':'女'}"><circle cx="20" cy="20" r="20" fill="var(--${g}b)"/><circle cx="20" cy="16" r="7" fill="var(--${g})"/><path d="M7 35c2-8 7-11 13-11s11 3 13 11" fill="var(--${g})"/></svg>`;
-const nm=at=>at[0]==='@'?at.slice(1).split('｜'):null;
-const who=(g,at)=>{if(g==='o')return `${esc(at)}<span class="off">官方</span>`;const n=nm(at);return n?`<span class="uid">${esc(n[0])}</span>・${esc(n[1]||'')}`:`${g==='m'?'男':'女'}・${esc(at)}`};
-const tm=s=>new Date(s.replace(' ','T')+':00+08:00');
-const rel=d=>{const m=(Date.now()-tm(d))/6e4;if(m<60)return Math.max(1,Math.round(m))+' 分鐘前';if(m<1440)return Math.floor(m/60)+' 小時前';const dd=Math.floor(m/1440);if(dd===1)return '昨天';if(dd<7)return dd+' 天前';if(dd<30)return Math.floor(dd/7)+' 週前';const [y,mo,da]=d.slice(0,10).split('-');return `${y}/${mo}/${da}`};
-const bn=id=>B.find(x=>x.id===id)||{n:''};
-const isA=p=>bn(p.b).adult;
-const boardsEl=document.getElementById('boards'),main=document.getElementById('main'),q=document.getElementById('q'),gate=document.getElementById('gate');
-function drawBoards(){boardsEl.innerHTML=B.map(b=>`<button class="bd${b.adult?' ad':''}" data-b="${b.id}" aria-pressed="${b.id===cur}"><i style="background:${b.c}">${b.k}</i>${b.n}</button>`).join('')}
-const nc=p=>p.c.reduce((a,c)=>a+1+((c[4]||[]).length),0);
-const plain=t=>t.replace(/\[\[img:\d+\]\]\n?/g,'');
-const body=p=>esc(p.tx).replace(/\[\[img:(\d+)\]\]\n?/g,(m,n)=>{const im=(p.im||[])[n-1];return im?`<figure class="pic"><img loading="lazy" src="${esc(im[0])}" alt="${esc(im[1])}"><figcaption>${esc(im[1])}</figcaption></figure>`:''});
-const age=p=>Math.max(0,(Date.now()-tm(p.d))/36e5);
-const score=p=>(p.lk+nc(p)*40)/Math.pow(age(p)+8,1.4);
-function hotSet(){const r=P.filter(p=>p.d).sort((a,b)=>score(b)-score(a)).slice(0,10);return new Set(r.map(p=>p.id))}
-function drawList(){
-let ps=P.filter(p=>(cur==='all'?!isA(p)||adult:p.b===cur)&&(!kw||(p.ti+plain(p.tx)+p.tg.join('')).includes(kw)));
-const HS=hotSet();ps=ps.slice().sort(sort==='hot'?(x,y)=>score(y)-score(x):(x,y)=>y.d<x.d?-1:y.d>x.d?1:0);
-main.innerHTML=`<div class="list"><div class="tabs" role="tablist"><button role="tab" aria-selected="${sort==='hot'}" data-s="hot">熱門</button><button role="tab" aria-selected="${sort==='new'}" data-s="new">最新</button><span class="cnt">${ps.length} 篇</span></div>${ps.length?ps.map(p=>`<a class="post${p.im?' hasth':''}" href="#p-${p.id}"><div class="meta">${av(p.g)}<span>${esc(bn(p.b).n)}</span>·<span>${who(p.g,p.at)}</span>·<span class="ago" data-d="${esc(p.d||'')}">${esc(p.d?rel(p.d):p.t)}</span>${HS.has(p.id)?'<span class="hot">熱門</span>':''}${isA(p)?'<span class="hot r18">18+</span>':''}</div><h3>${esc(p.ti)}</h3><p class="ex">${esc(plain(p.tx))}</p>${p.im?`<img class="th" loading="lazy" src="${esc(p.im[0][0])}" alt="">`:''}<div class="st"><span>♥ ${p.lk}</span><span>留言 ${nc(p)}</span></div></a>`).join(''):'<p style="padding:18px;color:var(--mut)">沒有符合的文章。</p>'}</div>`}
-function drawPost(p){
-main.innerHTML=`<article class="art"><button class="back" id="back">← 回到列表</button><div class="meta" style="margin-top:6px"><span>${esc(bn(p.b).n)}</span>·<span>${esc(p.d?p.d.replace(/-/g,"/"):p.t)}</span></div><h1>${esc(p.ti)}</h1><div class="au">${av(p.g)}<div>${nm(p.at)?`<b><span class="uid">${esc(nm(p.at)[0])}</span></b><small>${p.g==='m'?'男':'女'}・${esc(nm(p.at)[1]||'')}</small>`:`<b>${p.g==='m'?'男':'女'}・匿名</b><small>${esc(p.at)}</small>`}</div></div><div class="body">${body(p)}</div><div class="tags">${p.tg.map(t=>`<span>#${esc(t)}</span>`).join('')}</div><div class="st"><span>♥ ${p.lk}</span><span>留言 ${nc(p)}</span></div><p class="sum">共 ${nc(p)} 則留言</p>${p.c.map((c,i)=>{const op=c[0]===p.g&&c[1]===p.at&&c[2].startsWith('原PO');const tx=op?c[2].replace(/^原PO：/,''):c[2];return `<div class="cm${c[0]==='o'?' oc':''}">${av(c[0])}<div><div class="h"><b>${who(c[0],c[1])}</b>${op?'<span class="op">原PO</span>':''}<span>B${i+1}</span></div><p>${esc(tx)}</p><div class="lk">♥ ${c[3]}</div>${(c[4]||[]).map((r,j)=>{const rop=r[0]===p.g&&r[1]===p.at&&r[2].startsWith('原PO');const rt=rop?r[2].replace(/^原PO：/,''):r[2];return `<div class="rp">${av(r[0])}<div><div class="h"><b>${who(r[0],r[1])}</b>${rop?'<span class="op">原PO</span>':''}<span>B${i+1}-${j+1}</span></div><p>${esc(rt)}</p><div class="lk">♥ ${r[3]}</div></div></div>`}).join('')}</div></div>`}).join('')}</article>`;
-document.getElementById('back').addEventListener('click',()=>{history.replaceState(null,'',location.pathname);route()});window.scrollTo(0,0)}
-function route(){const m=/^#p-(\d+)$/.exec(location.hash);const p=m&&P.find(x=>x.id==m[1]);if(p&&isA(p)&&!adult){askGate(()=>drawPost(p),()=>{history.replaceState(null,'',location.pathname);drawList()});return}p?drawPost(p):drawList()}
-let gYes=null,gNo=null;
-function askGate(y,n){gYes=y;gNo=n;gate.hidden=false;document.getElementById('gy').focus()}
-document.getElementById('gy').addEventListener('click',()=>{adult=true;try{sessionStorage.setItem('sewa18','1')}catch(e){}gate.hidden=true;gYes&&gYes()});
-document.getElementById('gn').addEventListener('click',()=>{gate.hidden=true;gNo&&gNo()});
-boardsEl.addEventListener('click',e=>{const b=e.target.closest('.bd');if(!b)return;const go=()=>{cur=b.dataset.b;drawBoards();if(location.hash)history.replaceState(null,'',location.pathname);drawList()};bn(b.dataset.b).adult&&!adult?askGate(go,()=>{}):go()});
-main.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;sort=t.dataset.s;drawList()});
-q.addEventListener('input',()=>{kw=q.value.trim();if(location.hash)history.replaceState(null,'',location.pathname);drawList()});
-window.addEventListener('hashchange',route);
-fetch('forum.json?v=13').then(r=>r.json()).then(d=>{B=d.B;P=d.P;drawBoards();route();setInterval(()=>document.querySelectorAll('.ago[data-d]').forEach(e=>{if(e.dataset.d)e.textContent=rel(e.dataset.d)}),60000)}).catch(()=>{main.innerHTML='<p style="padding:18px">文章載入失敗，請重新整理。</p>'});
-}
-</script>
+<body data-page="home">
+<header class="sh"><div class="sh-in"><a class="sh-brand" href="index.html" aria-label="光瀨都市鉄道 首頁"><img src="assets/img/mark-light.png" alt="" width="30" height="34"><span>光瀨都市鉄道</span></a><nav class="gnav" id="gnav" aria-label="主要選單"><ul><li class="has-sub"><a href="ride.html">乘車<span class="en">Ride</span></a><ul class="subnav"><li><a href="timetable.html">時刻表・票價<span class="en">Timetable / Fares</span></a></li><li><a href="routes.html">設備與服務介紹<span class="en">Facilities &amp; Services</span></a></li><li><a href="hs.html">高速鉄道<span class="en">High-Speed Rail</span><b class="new">NEW</b></a></li><li><a href="kobana.html">特急こばな<span class="en">Ltd. Exp. Kobana</span></a></li><li><a href="hikacard.html">HIKACARD<span class="en">IC Card</span><b class="new">NEW</b></a></li></ul></li><li class="has-sub"><a href="explore.html">出行<span class="en">Explore</span></a><ul class="subnav"><li><a href="sights.html">沿線景點與車站介紹<span class="en">Sights &amp; Stations</span></a></li><li><a href="guide.html">乘車指南・FAQ<span class="en">Guide / FAQ</span></a></li><li><a href="airport.html">機場聯外交通<span class="en">Airport</span></a></li></ul></li><li><a href="booking.html">線上訂票<span class="en">Booking</span></a></li><li><a href="live.html">即時列車動態<span class="en">Train Locator</span></a></li><li><a href="monorail.html">光瀨市交通局<span class="en">Monorail</span><b class="new">NEW</b></a></li><li><a href="kagura.html">天照神楽鉄道<span class="en">Kagura Railway</span><b class="new">NEW</b></a></li><li class="admin"><a id="adminlink" href="atos.html">企業管理登入<span class="en">Staff Login (ATOS)</span></a></li></ul></nav><div class="util"><div class="wrap"></div></div><button class="sh-menu" type="button" aria-expanded="false" aria-controls="gnav" aria-label="選單"><span></span></button></div></header>
+<script>(function(){var h=document.querySelector("header.sh");if(!h)return;var b=h.querySelector(".sh-menu");if(!b)return;function set(o){h.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false")}b.addEventListener("click",function(){set(!h.classList.contains("open"))});h.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".gnav a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});})();</script>
+<div id="svcbar" class="svcbar" role="status" hidden></div>
+<main>
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="最新資訊">
+<div class="slide on" role="group" aria-roledescription="slide" aria-label="1 / 7"><img src="assets/photo/s8210-1.webp" alt="特急スーパーしらたか 新8210形" style="object-position:center 60%"><div class="cap"><span class="tag">2027.1　時刻表改正</span><h2>特急スーパーしらたか　增班</h2><p>2027 年 1 月時刻表改正起加開班次，並新增直通松澤國際空港的班次。新型車輛新 8210 形同步登場，全車指定席。</p><a class="more" href="routes.html?s=shirataka">詳細</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 7"><img src="assets/photo/hs-sunset.webp" alt="万瀨高速鉄道" style="object-position:center bottom"><div class="cap"><span class="tag">2026.11.16　開通</span><h2>万瀨高速鉄道　開通</h2><p>新勝守～新岩沢，一日往返更從容。最高時速 250 公里，全車指定席。</p><a class="more" href="hs.html">詳細</a></div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 7"><img src="assets/photo/ad2.webp" alt="松澤國際機場"><div class="cap"><span class="tag">空港LINER</span><h2>松澤國際機場　一車直達</h2><p>特急・特快直達光瀨市區，最快 11 分鐘。一日券 1,500 円起的優惠套票，可無限次搭乘自由席列車。</p><a class="more" href="airport.html">詳細</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 7"><img src="assets/photo/ad_kobana.webp" alt="特急こばな 新8000形"><div class="cap"><span class="tag">新列車　特急</span><h2>特急こばな　登場</h2><p>勝守、天鳥崎、本磯島　一車直達。新 8000 形，最高時速 160 公里，全車指定席，備有 USB 充電口。</p><a class="more" href="routes.html?s=kobana">詳細</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 7"><img src="assets/photo/ad1.webp" alt="新2100形"><div class="cap"><span class="tag">新型列車</span><h2>新2100形　營運開始</h2><p>2026年10月起投入營運，最高時速 160 公里。連結機場，也行駛名島、勝守、平倉方向，通勤與出遊都更從容。</p><a class="more" href="index.html#n1">詳細</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="6 / 7"><img src="assets/photo/ad3.webp" alt="10000系"><div class="cap"><span class="tag">感謝與道別</span><h2>10000系　即將退役</h2><p>陪伴大家 26 年的 10000系，預定於 2026 年底退役。歡迎把握最後的乘車機會。</p><a class="more" href="index.html#n3">詳細</a></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="7 / 7"><div class="plain" aria-hidden="true"><img src="assets/img/mark-dark.png" alt=""></div><div class="cap"><span class="tag">時刻表・票價</span><h2>時刻表・票價改訂</h2><p>尖峰時段增加班次，等車時間更短。</p><a class="more" href="timetable.html">詳細</a></div></div>
+<div class="hero-ctl"></div>
+</section>
+
+<div class="wrap newsbar"><div class="box" id="newsbar" hidden></div></div>
+
+<section class="band" aria-labelledby="h-find">
+  <div class="wrap">
+    <div class="st"><small>Timetable, Fares &amp; Booking</small><h2 id="h-find">時刻表・票價查詢・訂票</h2></div>
+    <div class="finder" id="finder"></div>
+  </div>
+</section>
+
+<section class="msec alt" aria-labelledby="h-trains">
+  <div class="wrap">
+    <div class="st"><small>Facilities &amp; Equipment</small><h2 id="h-trains">設備與設施介紹</h2></div>
+    <div class="traingrid">
+      <a class="traincard" style="--bc:#104e37" href="routes.html?s=shirataka"><div class="ph"><img src="assets/photo/s8210-1.webp" alt="新8210形・特急スーパーしらたか" loading="lazy"><span class="lbadge">特</span><div class="tt"><h3>特急スーパーしらたか<small>Limited Express Super SHIRATAKA</small></h3></div></div><p class="dest">滝井川、五原、御笠市方面</p><p class="spec">新8210形（部分班次新8000形2000番台）・全車指定席</p><p class="fac">USB 充電座・閱讀燈・大型行李架</p></a>
+      <a class="traincard" style="--bc:#2f6d8c" href="routes.html?s=aosagi"><div class="ph"><img src="assets/photo/n8000k-1.webp" alt="新8000形1000番台・特急あおさぎ" loading="lazy"><span class="lbadge">特</span><div class="tt"><h3>特急あおさぎ<small>Limited Express AOSAGI</small></h3></div></div><p class="dest">咲海研究學園都市、松澤國際空港方面</p><p class="spec">新8000形1000番台・主動擺錘振子式傾斜</p><p class="fac">USB 充電座・閱讀燈・大型行李架</p></a>
+      <a class="traincard" style="--bc:#8c2f3a" href="routes.html?s=kobana"><div class="ph"><img src="assets/photo/kobana1.webp" alt="新8000形0番台・特急こばな" loading="lazy"><span class="lbadge">特</span><div class="tt"><h3>特急こばな・スーパーこばな<small>Limited Express KOBANA / Super KOBANA</small></h3></div></div><p class="dest">勝守、天鳥崎、磯島方面</p><p class="spec">新8000形0番台・全車指定席（另有立席）</p><p class="fac">USB 充電座・閱讀燈・大型行李架</p></a>
+      <a class="traincard" style="--bc:#b8862a" href="routes.html?s=tokkai"><div class="ph"><img src="assets/photo/n2100-1.webp" alt="新2100形・花川本線特別快速" loading="lazy"><span class="lbadge">快</span><div class="tt"><h3>花川本線特別快速<small>Hanakawa Main Line Special Rapid</small></h3></div></div><p class="dest">名島港、十万浦、松澤國際空港方面</p><p class="spec">新2100形・含松歲線直通班次</p><p class="fac">部分指定席服務・充電座</p></a>
+      <a class="traincard" style="--bc:#4f6b3a" href="routes.html?s=kanjo"><div class="ph"><img src="assets/photo/h10000-1.webp" alt="10000形／新1150形・環狀快速白藏山線直通" loading="lazy"><span class="lbadge">環</span><div class="tt"><h3>環狀快速白藏山線直通<small>Loop Semi-Fast (Shirakura Line)</small></h3></div></div><p class="dest">白藏山、紫市、勝守方面</p><p class="spec">10000形・新1150形</p></a>
+      <a class="traincard" style="--bc:#136880" href="hs.html"><div class="ph"><img src="assets/photo/hs-viaduct.webp" alt="HR-新01系・万瀨高速鉄道" loading="lazy"><span class="lbadge">高</span><div class="tt"><h3>万瀨高速鉄道<small>Manse High-Speed Rail</small></h3></div></div><p class="dest">新岩澤、勝守、上羽、汐崎方面</p><p class="spec">HR-新01系・2026.11.16 開通</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="msec" aria-labelledby="h-go">
+  <div class="wrap">
+    <div class="st"><small>Guide</small><h2 id="h-go">ご案内</h2></div>
+    <div class="tiles">
+      <a href="hs.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50h48M14 50V30c0-10 8-16 18-16s18 6 18 16v20"/><path d="M22 36h20M32 14v8M24 50l-4 8M40 50l4 8"/></svg><strong>万瀨高速鉄道</strong><span>2026.11.16 開通；一日往返、路線圖、轉乘方式與車輛介紹</span></a>
+      <a href="routes.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="36" height="40" rx="8"/><path d="M14 30h36M22 56l6-8M42 56l-6-8"/><circle cx="24" cy="39" r="2.4"/><circle cx="40" cy="39" r="2.4"/></svg><strong>設備與服務介紹</strong><span>各種別的車型、停靠站、所要時間與全日時刻表</span></a>
+      <a href="guide.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 014 4v22a4 4 0 01-4 4H30l-12 10V44h-8a4 4 0 01-4-4V18a4 4 0 014-4z"/><path d="M27 25a5 5 0 119 2c-2 2-4 3-4 6M32 38v.5"/></svg><strong>乘車指南與常見問題</strong><span>種別的差別、指定席與自由席、延誤時怎麼辦</span></a>
+      <a href="sights.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58S14 40 14 26a18 18 0 0136 0c0 14-18 32-18 32z"/><circle cx="32" cy="26" r="6"/></svg><strong>沿線景點與車站介紹</strong><span>光瀨城、勝守漁港、車站專屬頁面與沿線餐廳</span></a>
+      <a href="routes.html?s=kobana"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20h52v9a4 4 0 000 8v9H6v-9a4 4 0 000-8z"/><path d="M42 20v26" stroke-dasharray="3 4"/><path d="M20 30l3 6 6-9"/></svg><strong>特急こばな</strong><span>勝守、天鳥崎、本磯島　一車直達</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="msec" aria-label="運行情報與最新消息">
+  <div class="wrap cols">
+    <div class="card" aria-labelledby="h-st">
+      <h3 id="h-st">運行情報<small>Service Status</small></h3>
+      <table class="tbl" id="status"><thead><tr><th>路線</th><th>運行狀況</th></tr></thead><tbody></tbody></table>
+      <p class="note" id="status-note"></p>
+    </div>
+    <div class="card" aria-labelledby="h-news">
+      <h3 id="h-news">最新消息<small>News</small></h3>
+      <dl class="news" id="news"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="spotbox" aria-labelledby="h-spot">
+  <div class="wrap"><div class="st"><small>Sights</small><h2 id="h-spot">沿線景點</h2></div></div>
+  <div class="wrap">
+    <div class="spots" id="spots"><a href="sights.html#fukiage-keibajo"><img src="assets/photo/sight-fukiage1.webp" alt="" loading="lazy"><span>光瀨吹上競馬場<small>花倉街道</small></span></a><a href="sights.html#castle"><img src="assets/photo/castle1.webp" alt="" loading="lazy"><span>光瀨城<small>船井大島</small></span></a><a href="sights.html#port"><img src="assets/photo/port1.webp" alt="" loading="lazy"><span>勝守漁港<small>勝守</small></span></a><a href="sights.html#shrine"><img src="assets/photo/shrine1.webp" alt="" loading="lazy"><span>天鳥崎神社<small>天鳥崎中央</small></span></a><a href="sights.html#museum"><img src="assets/photo/museum1.webp" alt="" loading="lazy"><span>光瀨市立博物館<small>ひがしいち</small></span></a><a href="sights.html#kuribashi"><img src="assets/photo/kuri1.webp" alt="" loading="lazy"><span>九里橋商圈<small>九里橋三丁目</small></span></a><a href="sights.html#tomise"><img src="assets/photo/tomise1.webp" alt="" loading="lazy"><span>多見瀨河濱公園<small>多見瀨</small></span></a><a href="sights.html#heikura"><img src="assets/photo/heikura1.webp" alt="" loading="lazy"><span>平倉市革命紀念公園<small>平倉公園西・東平倉</small></span></a></div>
+    <div class="sctl"><button type="button" id="sp" aria-label="往前">‹</button><button type="button" id="sn" aria-label="往後">›</button></div>
+  </div>
+</section>
+
+<section class="msec" aria-labelledby="h-map">
+  <div class="wrap">
+    <div class="st"><small>Route Map</small><h2 id="h-map">路線圖</h2></div>
+    <div class="mapbox" id="minimap"></div>
+    <p class="note">點選車站，可查看接下來的發車與時刻表；想看列車位置請到「即時列車動態」。</p>
+  </div>
+</section>
+<div id="app" hidden></div>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="assets/img/mark-light.png" alt="">
+    <div class="nav"><a href="ride.html">乘車</a><a href="explore.html">出行</a><a href="timetable.html">時刻表與班次/票價查詢</a><a href="hs.html">高速鉄道</a><a href="routes.html">設備與服務介紹</a><a href="live.html">即時列車動態</a><a href="booking.html">線上訂票</a><a href="sights.html">沿線景點與車站介紹</a><a href="guide.html">乘車指南與常見問題</a><a href="airport.html">機場聯外交通</a><a href="monorail.html">光瀨市交通局（單軌）</a><a href="kagura.html">天照神楽鉄道</a><a href="routes.html?s=kobana">特急こばな</a></div>
+    <div class="copy">© 光瀨都市鉄道　本網站為 Minecraft 架空鐵路「光瀨都市圈」的設定與資訊頁面，內容皆為虛構。</div>
+  </div>
+</footer>
+<script src="assets/js/site-config.js?v=2.26.0"></script>
+<script src="assets/js/i18n-dict.js?v=2.26.0"></script>
+<script src="assets/js/i18n.js?v=2.26.0"></script>
+<script src="assets/js/hk-status.js?v=2.21.7"></script>
+<script src="assets/js/atos-model.js?v=2.26.0"></script>
+<script src="assets/js/hk-core.js?v=2.22.0"></script>
+<script src="assets/js/hk-map.js?v=2.21.7"></script>
+<script src="assets/js/layout-seed.js?v=2.21.7"></script>
+<script src="assets/js/hk-ui.js?v=2.24.2"></script>
+<script src="assets/js/booking.js?v=2.23.1"></script>
+<script src="assets/js/pages2.js?v=2.26.0"></script>
+<script src="assets/js/pages3.js?v=2.21.7"></script>
+<script src="assets/js/site.js?v=2.26.0"></script>
+<script>(function(){var sp=document.getElementById("spots");if(!sp)return;function by(d){sp.scrollBy({left:d,behavior:"smooth"})}document.getElementById("sn").addEventListener("click",function(){by(280)});document.getElementById("sp").addEventListener("click",function(){by(-280)});})();</script>
 </body>
 </html>
