@@ -101,7 +101,7 @@
     const LINES = CF.mapLines || [], byId = {}, pre = {};
     LINES.forEach(l => { byId[l.id] = l; (l.prefixes || []).forEach(p => pre[p] = l.id); });
     const wild = new Set(CF.mapWildCodes || []);
-    const codeLines = id => { const st = new Set(); let w = false; H.codes(id).forEach(c => { const p = String(c).replace(/\d+[A-Z]?$/, ''); if (wild.has(c) || wild.has(p)) { w = true; return; } const l = pre[c] || pre[p]; if (l) st.add(l); }); return { s: st, w }; };
+    const codeLines = id => { const st = new Set(); let w = false; H.codes(id).forEach(c => { const p = String(c).replace(/\d+[A-Z]?$/, ''); if (wild.has(c) || wild.has(p)) { w = true; return; } const l = pre[c] || pre[p]; if (l) st.add(l); }); Object.keys(CF.mapLineStations || {}).forEach(l => { if (byId[l] && CF.mapLineStations[l].includes(H.stName(id))) st.add(l); }); return { s: st, w }; };
     const nameLines = n => LINES.map(l => [String(n).indexOf(l.key), l.id]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const eIdx = new Map(); L.paths.forEach((p, i) => eIdx.set(keyOf(p.a, p.b), i));
     const gKey = sv => String(sv.routeName).replace(/スーパー|通勤/g, '').replace(/松歲線直通|學園線直通/g, '').replace(/（.*?）/g, '').replace(/\s+/g, '');

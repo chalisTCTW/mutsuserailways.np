@@ -303,13 +303,14 @@
       const lens = path.map(entryLen);
       const mainSim = simulatePath(path, lens, acc, dec), tms = mainSim.times;
       const stopEvents = []; for (let i = 0; i < path.length; i++) if (path[i].dwellTime > 0) stopEvents.push([i, path[i].dwellTime / 1000]);
-      const chain = []; let g = 0;
+      /* 2.27.1：和 MTR 一樣，只有「同一個月台」連續出現才併成一站（不是同一站就併），尾軌當運転停車時才對得上 */
+      const chain = []; let g = 0, prevPid = null;
       const rts = d.routeIds.filter(rid => routeById.has(S(rid))).map(rid => routeById.get(S(rid)));
-      rts.forEach((r, ri) => {
-        const n = r.routePlatformData.length; chain.push([r, g, n]);
-        g += (ri < rts.length - 1 && platStation.get(S(r.routePlatformData[r.routePlatformData.length - 1].platformId)) === platStation.get(S(rts[ri + 1].routePlatformData[0].platformId))) ? n - 1 : n;
+      rts.forEach(r => {
+        const gi = r.routePlatformData.map(rp => { const pid = S(rp.platformId); const k = pid === prevPid ? g - 1 : g++; prevPid = pid; return k; });
+        chain.push([r, gi]);
       });
-      const last = chain[chain.length - 1], totalStops = last[1] + last[2];
+      const totalStops = g;
       if (totalStops !== stopEvents.length + 1) { warn(`車庫 ${d.name}：路線站數 (${totalStops}) 與路徑停靠點數 (${stopEvents.length + 1}) 不一致，略過`); continue; }
       const arr = new Array(totalStops).fill(null), dep = new Array(totalStops).fill(null);
       arr[0] = 0.0; dep[0] = 0.0;
@@ -370,11 +371,11 @@
         }
       }
       rec.depotOffsetSec = off;
-      for (const [r, g0] of chain) {
+      for (const [r, gis] of chain) {
         const mid = S(r.id); if (!routeOfMember.has(mid)) continue;
         const stList = [];
         r.routePlatformData.forEach((rp, j) => {
-          const gi_ = g0 + j, p = plat.get(S(rp.platformId)), base = leadT + firstDwell + off;
+          const gi_ = gis[j], p = plat.get(S(rp.platformId)), base = leadT + firstDwell + off;
           const aAbs = gi_ === 0 ? leadT + off : base + arr[gi_];
           stList.push({ station: p.station, platform: p.id, platformName: p.name, arr: pyRound(aAbs, 1), dep: pyRound(base + dep[gi_], 1), dest: rp.customDestination, op: opSet.has(S(r.id) + ':' + S(rp.platformId)) });
         });
