@@ -366,6 +366,22 @@
       dispNote(H) ? h('p', { class: 'note', style: 'margin:6px 0 0;padding:0 14px' }, dispNote(H)) : null].filter(Boolean));
   }
 
+  /** 2.30.0：景點頁第一層，用代表景點照片的卡片選地方（data/areas.json regions[].cover＝景點 id）。 */
+  function regionLanding(data, pick) {
+    const A = HK._ar; if (!A || !A.regions) return null;
+    const cnt = new Map(); data.forEach(d => { const di = distOf((d.stations && d.stations.length ? d.stations : [d.station])[0]); if (di) cnt.set(di.region, (cnt.get(di.region) || 0) + 1); });
+    const byId = new Map(data.map(d => [d.id, d]));
+    const card = (rid, title, sub, n, ph) => h('button', { type: 'button', class: 'arcard' + (ph ? '' : ' all'), onclick: () => pick(rid, true) },
+      ph ? h('img', { src: ph.src, alt: '', loading: 'lazy' }) : null,
+      h('span', { class: 'artx' }, h('strong', null, title), sub ? h('small', null, sub) : null, h('em', null, h('span', null, '景點'), ' ' + n)));
+    const regs = A.regions.filter(r => cnt.get(r.id));
+    return h('div', { class: 'arland' },
+      h('p', { class: 'lead' }, '搭電車就能到的光瀨都市圈景點。先選擇想去的地方，再查看景點、餐廳與車站介紹。'),
+      h('div', { class: 'argrid' },
+        ...regs.map(r => { const c = byId.get(r.cover) || data.find(d => { const di = distOf((d.stations && d.stations.length ? d.stations : [d.station])[0]); return di && di.region === r.id; }); return card(r.id, aL(r), L() === 'en' ? r.ja : r.en, cnt.get(r.id), c && c.photos && c.photos[0]); }),
+        card('all', '全部地方', L() === 'en' ? '' : 'All regions', data.length, null)));
+  }
+
   /* ───────── 沿線景點（景點＋餐廳兩個分頁） ───────── */
   async function viewSights(H, root) {
     let data = [], dining = null;
@@ -384,8 +400,31 @@
       Object.keys(tabBtns).forEach(k => tabBtns[k].setAttribute('aria-selected', String(k === key)));
       if (push) { try { history.replaceState(null, '', key === 'sights' ? location.pathname + location.search : '#' + key); } catch (e) { /* 忽略 */ } }
     }
-    if (hasDining || hasSt) root.append(h('div', { class: 'stabs', role: 'tablist', 'aria-label': '分類' }, mkTab('sights', '景點'), hasDining ? mkTab('dining', '餐廳') : null, hasSt ? mkTab('stations', '車站介紹') : null));
-    root.append(sightsBox, diningBox, stBox);
+    const body = h('div', { class: 'arbody' });
+    if (hasDining || hasSt) body.append(h('div', { class: 'stabs', role: 'tablist', 'aria-label': '分類' }, mkTab('sights', '景點'), hasDining ? mkTab('dining', '餐廳') : null, hasSt ? mkTab('stations', '車站介紹') : null));
+    body.append(sightsBox, diningBox, stBox);
+    const land = regionLanding(data, (rid, push) => {
+      if (push) { try { history.pushState(null, '', rid === 'all' ? location.pathname : '?area=' + rid); } catch (e) { /* 忽略 */ } }
+      areaSet(rid, 'all'); show('sights', false); land.hidden = true; body.hidden = false;
+      const y = root.getBoundingClientRect().top + scrollY - 80; if (scrollY > y) scrollTo(0, Math.max(0, y));
+    });
+    if (land) {
+      body.prepend(h('button', { type: 'button', class: 'arback', onclick: () => {
+        areaSet('all', 'all'); show('sights', false);
+        try { history.pushState(null, '', location.pathname); } catch (e) { /* 忽略 */ }
+        body.hidden = true; land.hidden = false; scrollTo(0, Math.max(0, root.getBoundingClientRect().top + scrollY - 80));
+      } }, '← 選擇地方'));
+      const atLand = () => { const qs = new URLSearchParams(location.search); return !location.hash && !qs.has('area') && !qs.has('district'); };
+      land.hidden = !atLand(); body.hidden = !land.hidden;
+      addEventListener('popstate', () => {
+        const qs = new URLSearchParams(location.search), r = qs.get('area'), d = qs.get('district'), A = HK._ar;
+        const dd = d && A.districts.find(x => x.id === d);
+        areaSet(dd ? dd.region : (r && A.regions.some(x => x.id === r) ? r : 'all'), dd ? d : 'all');
+        land.hidden = !atLand(); body.hidden = !land.hidden;
+      });
+      root.append(land);
+    }
+    root.append(body);
     if (hasSt) stationsTab(H, stBox, data, dining);
 
     /* ── 景點 ── */

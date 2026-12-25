@@ -43,6 +43,15 @@
     const btns = slides.map((_, i) => h('button', { type: 'button', 'aria-label': `${i + 1} 件目`, onclick: () => { go(i); restart(); } }, String(i + 1)));
     const pause = h('button', { type: 'button', 'aria-label': '自動切換 暫停／繼續', title: '自動切換 暫停／繼續', onclick: () => { paused = !paused; pause.textContent = paused ? '▶' : 'Ⅱ'; if (paused) clearInterval(timer); else restart(); } }, 'Ⅱ');
     ctl.append(...btns, pause);
+    const step = d => { go(cur + d); restart(); };
+    root.append(h('button', { type: 'button', class: 'hero-nav prev', 'aria-label': '上一則', onclick: () => step(-1) }, '‹'),
+      h('button', { type: 'button', class: 'hero-nav next', 'aria-label': '下一則', onclick: () => step(1) }, '›'));
+    let tx = null, ty = 0;
+    root.addEventListener('touchstart', e => { if (e.touches.length !== 1) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; clearInterval(timer); }, { passive: true });
+    root.addEventListener('touchend', e => {
+      if (tx == null) return; const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); else restart();
+    }, { passive: true });
     function go(i) { cur = (i + slides.length) % slides.length; slides.forEach((el, k) => { el.classList.toggle('on', k === cur); el.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); }); btns.forEach((b, k) => b.setAttribute('aria-current', k === cur ? 'true' : 'false')); }
     function restart() { clearInterval(timer); if (!paused && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(cur + 1), 6500); }
     root.addEventListener('mouseenter', () => clearInterval(timer)); root.addEventListener('mouseleave', restart);

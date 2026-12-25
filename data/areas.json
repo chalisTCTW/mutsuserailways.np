@@ -5,49 +5,57 @@
    "id": "city",
    "zh": "市內",
    "ja": "市内",
-   "en": "City Center"
+   "en": "City Center",
+   "cover": "castle"
   },
   {
    "id": "kamiha",
    "zh": "上羽地方",
    "ja": "上羽地方",
-   "en": "Kamiha Region"
+   "en": "Kamiha Region",
+   "cover": "lavender-field"
   },
   {
    "id": "tentori",
    "zh": "天鳥地方",
    "ja": "天鳥地方",
-   "en": "Tentori Region"
+   "en": "Tentori Region",
+   "cover": "port"
   },
   {
    "id": "hekura",
    "zh": "平倉地方",
    "ja": "平倉地方",
-   "en": "Hekura Region"
+   "en": "Hekura Region",
+   "cover": "library"
   },
   {
    "id": "obagawa",
    "zh": "尾羽川地方",
    "ja": "尾羽川地方",
-   "en": "Ohanegawa Region"
+   "en": "Ohanegawa Region",
+   "cover": "kaiei-museum"
   },
   {
    "id": "gohara",
    "zh": "五原地方",
    "ja": "五原地方",
-   "en": "Gohara Region"
+   "en": "Gohara Region",
+   "cover": "chitosegawa"
   },
   {
    "id": "tensho",
    "zh": "天照地方",
    "ja": "天照地方",
-   "en": "Tensho Region"
+   "en": "Tensho Region",
+   "cover": "otensho"
   },
   {
    "id": "sense",
    "zh": "千瀨地方",
    "ja": "千瀬地方",
-   "en": "Sense Region"
+   "en": "Sense Region",
+   "cover": "sakuragawa"
   }
  ],
  "districts": [
