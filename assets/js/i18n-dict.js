@@ -136,6 +136,7 @@ window.HK_I18N_DICT = {
 "停車駅が最も少ない。特急あおさぎ、特急こばな、空港LINERなど",
 "Fewest stops: Limited Express Aosagi, Kobana, Airport LINER, etc."
 ],
+"スーパーこばな：全車指定席（另有立席特急券）／こばな：1～6 号車指定席、7・8 号車自由席": ["スーパーこばな：全車指定席（立席特急券あり）／こばな：1～6号車指定席・7・8号車自由席", "Super Kobana: all reserved (standing tickets available) / Kobana: cars 1–6 reserved, cars 7–8 non-reserved"],
 "全車指定席（另有立席特急券）": [
 "全車指定席（立席特急券あり）",
 "All seats reserved (standing tickets also sold)"
@@ -716,9 +717,9 @@ window.HK_I18N_DICT = {
 "勝守・天鳥崎・本磯島　乗り換えなし",
 "Katsumori, Tentorizaki, Hon-Izoshima — no transfer"
 ],
-"特急こばな直達勝守、天鳥崎、本磯島，沿線是漁港、神社與海岸風景。使用最新的 8000 形，最高時速 160 公里，全車指定席，備有 USB 充電口。": [
-"特急こばなは勝守・天鳥崎・本磯島へ直通し、沿線には漁港、神社、海岸の景色が広がります。最新の8000形（最高時速160km）を使用し、全車指定席、USB充電口を備えています。",
-"Limited Express Kobana runs directly to Katsumori, Tentorizaki and Hon-Izoshima, with fishing ports, shrines and coastline along the way. It uses the latest 8000 series (top speed 160 km/h), all cars reserved, with USB charging ports."
+"特急こばな直達勝守、天鳥崎、本磯島，沿線是漁港、神社與海岸風景。使用最新的 8000 形，最高時速 160 公里，スーパーこばな為全車指定席、こばな為 1～6 号車指定席，備有 USB 充電口。": [
+"特急こばなは勝守・天鳥崎・本磯島へ直通し、沿線には漁港、神社、海岸の景色が広がります。最新の8000形（最高時速160km）を使用し、スーパーこばなは全車指定席、こばなは1～6号車指定席で、USB充電口を備えています。",
+"Limited Express Kobana runs directly to Katsumori, Tentorizaki and Hon-Izoshima, with fishing ports, shrines and coastline along the way. It uses the latest 8000 series (top speed 160 km/h); Super Kobana is all reserved and Kobana has cars 1–6 reserved, with USB charging ports."
 ],
 "新 8000 形": [
 "新8000形",
@@ -864,9 +865,9 @@ window.HK_I18N_DICT = {
 "ご乗車案内",
 "Boarding information"
 ],
-"全車指定席。請先購買乘車券與指定席券；也有立席特急券，但不保證有座位。": [
-"全車指定席です。先に乗車券と指定席券をお買い求めください。立席特急券もありますが、座席は保証されません。",
-"All cars are reserved. Please buy a fare ticket and a reserved-seat ticket in advance. Standing express tickets are also available, but no seat is guaranteed."
+"スーパーこばな為全車指定席，こばな為 1～6 号車指定席、7・8 号車自由席。請先購買乘車券與指定席券；スーパーこばな也有立席特急券，但不保證有座位。": [
+"スーパーこばなは全車指定席、こばなは1～6号車指定席・7・8号車自由席です。先に乗車券と指定席券をお買い求めください。スーパーこばなには立席特急券もありますが、座席は保証されません。",
+"Super Kobana is all reserved; Kobana has cars 1–6 reserved and cars 7–8 non-reserved. Please buy a fare ticket and a reserved-seat ticket in advance. Super Kobana also offers standing express tickets, but no seat is guaranteed."
 ],
 "特急通過許多小站，請先確認目的地是否停車；停靠站請見上表或「路線資訊」。": [
 "特急は多くの小さな駅を通過します。目的地が停車駅か、上の表または「路線情報」でご確認ください。",
@@ -1468,9 +1469,9 @@ window.HK_I18N_DICT = {
 "予約済み",
 "Reserved"
 ],
-"1 号車＝進行方向最前端。": [
-"1号車＝進行方向の先頭。",
-"Car 1 = front of the train in the direction of travel."
+"1 号車在上行方向的一端（下行列車的 1 号車在最後面）。": [
+"1号車は上り方の端です（下り列車では最後尾が1号車）。",
+"Car 1 is at the up-direction end (on down trains, car 1 is at the rear)."
 ],
 "指定席為 1～${ri.reservedCars} 号車。": [
 "指定席は1～{0}号車です。",
@@ -1660,9 +1661,9 @@ window.HK_I18N_DICT = {
 "乗り換え時間は最短",
 "Minimum transfer time is"
 ],
-"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；高速鐵路為全車指定席、沒有立席特急券，票價另計。": [
-"分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席、3号車以降が自由席です；高速鉄道は全車指定席で、立席特急券はなく、運賃は別計算です。",
-"minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Limited Express is all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; high-speed rail is all reserved, with no standing-ticket option, and its fare is calculated separately."
+"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），沒有立席特急券，票價另計。": [
+"分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席、3号車以降が自由席です；高速鉄道はみさこが全車指定席、とりさわが1～6号車指定席（7・8号車は自由席）で、立席特急券はなく、運賃は別計算です。",
+"minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Limited Express is all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on high-speed rail Misako is all reserved and Torisawa has cars 1–6 reserved (cars 7–8 non-reserved), with no standing-ticket option, and its fare is calculated separately."
 ],
 "${s0.platform} 號月台": [
 "{0}番線",
@@ -3868,9 +3869,9 @@ window.HK_I18N_DICT = {
 "ダイヤ・運賃・予約",
 "Timetable, fares and booking"
 ],
-"高速鉄道為全車指定席，沒有立席特急券；票價另計。": [
-"高速鉄道は全車指定席で、立席特急券はありません。運賃は別計算です。",
-"All seats are reserved with no standing tickets; fares are calculated separately."
+"高速鉄道的特急みさこ為全車指定席，特急とりさわ為 1～6 号車指定席（1・2 号車為商務車廂）、7・8 号車自由席；沒有立席特急券，票價另計。": [
+"高速鉄道のみさこは全車指定席、とりさわは1～6号車指定席（1・2号車はビジネスシート）・7・8号車自由席です。立席特急券はなく、運賃は別計算です。",
+"Misako is all reserved; Torisawa has cars 1–6 reserved (cars 1–2 business class) and cars 7–8 non-reserved. There are no standing tickets; fares are calculated separately."
 ],
 "區間": [
 "区間",
@@ -4258,9 +4259,9 @@ window.HK_I18N_DICT = {
 "新2100形・花川本線特別快速": ["新2100形・花川本線特別快速", "New 2100 Series, Hanagawa Main Line Special Rapid"],
 "10000形／新1150形・環狀快速白藏山線直通": ["10000形／新1150形・環状快速白蔵山線直通", "10000/New 1150 Series, Loop Semi-Fast (Shirakura Line)"],
 "HR-新01系・万瀨高速鉄道": ["HR-新01系・万瀨高速鉄道", "HR-S01 Series, Manse High-Speed Rail"],
-"1・2 號車為商務車廂（1+2 配置）：1 號車 4 排 12 席、2 號車 12 排 36 席；3～8 號車為一般車廂（2+2 配置），8 號車（車尾）8 席（2 排），其餘每節 40 席": [
-"1・2号車はビジネスシート車両（1＋2配置）：1号車は4列12席、2号車は12列36席。3～8号車は一般車両（2＋2配置）で、8号車（最後尾）は8席（2列）、その他は各車40席",
-"Cars 1 and 2 are business class (1+2 layout): Car 1 has 4 rows of 12 seats, Car 2 has 12 rows of 36 seats. Cars 3–8 are standard class (2+2 layout); Car 8 (rear) has 8 seats (2 rows), the rest have 40 seats each"
+"1・2 號車為商務車廂（1+2 配置）：1 號車 4 排 12 席、2 號車 12 排 36 席；3～8 號車為一般車廂（2+2 配置），8 號車（下行端）8 席（2 排），其餘每節 40 席": [
+"1・2号車はビジネスシート車両（1＋2配置）：1号車は4列12席、2号車は12列36席。3～8号車は一般車両（2＋2配置）で、8号車（下り方の端）は8席（2列）、その他は各車40席",
+"Cars 1 and 2 are business class (1+2 layout): Car 1 has 4 rows of 12 seats, Car 2 has 12 rows of 36 seats. Cars 3–8 are standard class (2+2 layout); Car 8 (down-direction end) has 8 seats (2 rows), the rest have 40 seats each"
 ],
 "USB 充電口・閱讀燈（商務車廂另有加寬座椅與小桌板）": [
 "USB充電ポート・読書灯（ビジネスシート車両は座席幅拡大・小テーブル付き）",
@@ -4872,10 +4873,10 @@ window.HK_I18N_DICT = {
 "特急、特快 1・2 号車、快速與環狀快速 4・5 号車要有指定席券。": ["特急、特別快速の1・2号車、快速・環状快速の4・5号車には指定席券が必要です。", "Limited Express, Special Rapid cars 1–2, and Rapid / Circular Rapid cars 4–5 need a reserved-seat ticket."],
 "指定席券 ${yen(sf)}；特急的立席特急券為指定席的一半（${yen(st)}），不保證有座位，也不能選座位。特快只有 1・2 号車是指定席，3 号車以後為自由席；快速與環狀快速只有 4・5 号車是指定席，其他車廂為自由席，自由席不用另外付費。": ["指定席券は{0}。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。特別快速は1・2号車のみ指定席で3号車以降は自由席、快速・環状快速は4・5号車のみ指定席でその他は自由席です。自由席は追加料金不要です。", "A reserved-seat ticket is {0}; a Limited Express standing ticket is half that ({1}), with no seat guaranteed and no seat choice. On Special Rapid only cars 1–2 are reserved (car 3 and beyond non-reserved); on Rapid and Circular Rapid only cars 4–5 are reserved. Non-reserved cars cost nothing extra."],
 "特急為全車指定席；特快的 1・2 号車、快速與環狀快速的 4・5 号車為指定席。各停都是全車自由席。": ["特急は全車指定席、特別快速は1・2号車、快速・環状快速は4・5号車が指定席です。各停は全車自由席です。", "Limited Express is all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved. Local trains are all non-reserved."],
-"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路為全車指定席、沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道は全車指定席で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Limited Express is all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; high-speed rail is all reserved, with no standing-ticket option, and its fare is calculated separately."],
+"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道はみさこが全車指定席、とりさわが1～6号車指定席（7・8号車は自由席）で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Limited Express is all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; on high-speed rail Misako is all reserved and Torisawa has cars 1–6 reserved (cars 7–8 non-reserved), with no standing-ticket option, and its fare is calculated separately."],
 "${yen(C.seatFee)}（特急為全車指定席；特快為 1・2 号車指定席，3 号車以後為自由席不收費；快速與環狀快速為 4・5 号車指定席，其他車廂為自由席不收費）。特急的立席特急券為指定席的一半（${yen(Math.round(C.seatFee * C.standRatio))}），不保證有位置、不能選座位。": ["{0}（特急は全車指定席。特別快速は1・2号車、快速・環状快速は4・5号車が指定席で、その他の自由席は無料）。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。", "{0} (Limited Express is all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved, and the other non-reserved cars are free). A Limited Express standing express ticket is half that ({1}); no seat is guaranteed and you cannot choose one."],
 "搭乘特急（指定席）／特快 1・2 号車・快速 4・5 号車（指定席）另加": ["特急（指定席）／特別快速1・2号車・快速4・5号車（指定席）に乗る場合の追加", "Extra for Limited Express (reserved) / Special Rapid cars 1–2 / Rapid cars 4–5 (reserved)"],
-"特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Limited Express is all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
+"特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；神楽線快速為 1～3 号車指定席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），都沒有立席特急券，票價另計。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、神楽線快速は1～3号車が指定席、高速鉄道はみさこが全車指定席、とりさわが1～6号車指定席（7・8号車は自由席）です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Limited Express is all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; Kagura Line Rapid has cars 1–3 reserved; on high-speed rail Misako is all reserved and Torisawa has cars 1–6 reserved (cars 7–8 non-reserved), with no standing tickets and a separately calculated fare. If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
 "${a}号車指定席／其他車廂自由席": ["{0}号車指定席／その他の車両は自由席", "Cars {0} reserved / other cars non-reserved"],
 "自由席 ${a}（${b}号車以外・座位なし）": ["自由席 {0}（{1}号車以外・座席なし）", "Non-reserved {0} (cars other than {1}, no seat)"],
 "自由席は座位が保証されません。座位の指定はできません。（${a}号車以外）": ["自由席は座席が保証されません。席の指定はできません。（{0}号車以外）", "Non-reserved cars do not guarantee a seat and you cannot choose one. (Cars other than {0})"],
@@ -4952,7 +4953,7 @@ window.HK_I18N_DICT = {
 "夜晚的滝井川站": ["夜の滝井川駅", "Takiigawa Station at night"],
 "通過滝井川站旁平交道的新8000形2000番台": ["滝井川駅そばの踏切を通過する新8000形2000番台", "New 8000 Series 2000s passing the level crossing beside Takiigawa Station"],
 "滝井川站旁的平交道": ["滝井川駅そばの踏切", "Level crossing beside Takiigawa Station"],
-"停靠站最少，如特急スーパーしらたか、特急あおさぎ、特急こばな、空港LINER": ["停車駅が最も少ない（特急スーパーしらたか、特急あおさぎ、特急こばな、空港LINERなど）", "Fewest stops, e.g. Ltd. Exp. Super Shirataka, Ltd. Exp. Aosagi, Ltd. Exp. Kobana, Airport LINER"],
+"停靠站最少，如特急スーパーこばな、特急あおさぎ、空港LINER": ["停車駅が最も少ない（特急スーパーこばな、特急あおさぎ、空港LINERなど）", "Fewest stops, e.g. Ltd. Exp. Super Kobana, Ltd. Exp. Aosagi, Airport LINER"],
 "特急スーパーしらたか 新8000形2000番台": ["特急スーパーしらたか 新8000形2000番台", "Ltd. Exp. Super Shirataka, New 8000 Series 2000s"],
 "特急スーパーしらたか 登場": ["特急スーパーしらたか デビュー", "Introducing the Ltd. Exp. Super Shirataka"],
 "滝井川、五原、御笠市 一車直達。新 8000 形 2000 番台，最高時速 160 公里，全車指定席。": ["滝井川・五原・御笠市へ乗り換えなしで直通。新8000形2000番台、最高速度160km/h、全車指定席。", "Direct to Takiigawa, Goen and Mikasa with no changes. New 8000 Series 2000s, top speed 160 km/h, all cars reserved."],
@@ -5010,12 +5011,12 @@ window.HK_I18N_DICT = {
 "十万浦郡雲中瀬町": ["十万浦郡雲中瀬町", "Kumonakase Town, Jumanmura District"],
 "十万浦郡天照市": ["十万浦郡天照市", "Tensho City, Jumanmura District"],
 "十万浦郡鷹田市": ["十万浦郡鷹田市", "Takada City, Jumanmura District"],
-"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；特快為 1・2 号車指定席、3 号車以後自由席。兩者都是直達列車，中途停靠站少，所要時間最短。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席、特別快速は1・2号車が指定席で3号車以降は自由席です。どちらも直通で停車駅が少なく、所要時間が最短です。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved; Special Rapid has reserved cars 1–2 and non-reserved car 3 and beyond. Both run through with few stops for the shortest travel time."],
-"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；沒有指定席券時，可購買立席特急券，但不保證有座位。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席です。指定席券がない場合は立席特急券を購入できますが、座席は保証されません。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved. Without a reserved-seat ticket you can buy a standing express ticket, but no seat is guaranteed."],
-"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；特快的 1・2 号車、快速與環狀快速的 4・5 号車為指定席。各停都是全車自由席。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席、特別快速は1・2号車、快速・環状快速は4・5号車が指定席です。各停は全車自由席です。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved. Local trains are all non-reserved."],
-"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路為全車指定席、沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道は全車指定席で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; high-speed rail is all reserved, with no standing-ticket option, and its fare is calculated separately."],
-"${yen(C.seatFee)}（特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席；特快為 1・2 号車指定席，3 号車以後為自由席不收費；快速與環狀快速為 4・5 号車指定席，其他車廂為自由席不收費）。特急的立席特急券為指定席的一半（${yen(Math.round(C.seatFee * C.standRatio))}），不保證有位置、不能選座位。": ["{0}（スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席。特別快速は1・2号車、快速・環状快速は4・5号車が指定席で、その他の自由席は無料）。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。", "{0} (Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved, and the other non-reserved cars are free). A Limited Express standing express ticket is half that ({1}); no seat is guaranteed and you cannot choose one."],
-"特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["スーパーこばな・こばなは1～6号車、スーパーしらたかは1～4号車が指定席で、その他の特急は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、高速鉄道は全車指定席です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Super Kobana / Kobana have cars 1–6 reserved and Super Shirataka cars 1–4; other Limited Express trains are all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; high-speed rail is all reserved (no standing tickets, fare calculated separately). If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
+"特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席；特快為 1・2 号車指定席、3 号車以後自由席。兩者都是直達列車，中途停靠站少，所要時間最短。": ["こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席、特別快速は1・2号車が指定席で3号車以降は自由席です。どちらも直通で停車駅が少なく、所要時間が最短です。", "Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved; Special Rapid has reserved cars 1–2 and non-reserved car 3 and beyond. Both run through with few stops for the shortest travel time."],
+"特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席；沒有指定席券時，可購買立席特急券，但不保證有座位。": ["こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席です。指定席券がない場合は立席特急券を購入できますが、座席は保証されません。", "Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved. Without a reserved-seat ticket you can buy a standing express ticket, but no seat is guaranteed."],
+"特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席；特快的 1・2 号車、快速與環狀快速的 4・5 号車為指定席。各停都是全車自由席。": ["こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席、特別快速は1・2号車、快速・環状快速は4・5号車が指定席です。各停は全車自由席です。", "Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved. Local trains are all non-reserved."],
+"分鐘計算（中央戸宮／光大前與大學前可步行轉乘，約 6 分鐘；幸村／新光瀨亦可步行轉乘高速鐵路）。乘車券依出發站到抵達站的最短路徑計算，與搭乘的班次無關；特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席（也有半價的立席特急券），特快的 1・2 号車為指定席、3 号車以後為自由席；快速與環狀快速的 4・5 号車為指定席、其他車廂為自由席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），沒有立席特急券，票價另計。": ["分で計算しています（中央戸宮／光大前と大学前は徒歩乗り換え可、約6分；幸村／新光瀬も徒歩で高速鉄道に乗り換え可）。乗車券は出発駅から到着駅までの最短経路で計算し、乗る列車には関係しません。こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、快速・環状快速は4・5号車が指定席でその他が自由席です；高速鉄道はみさこが全車指定席、とりさわが1～6号車指定席（7・8号車は自由席）で、立席特急券はなく、運賃は別計算です。", "minutes (Chuo-Tonomiya / Kodai-mae and Daigaku-mae allow a walking transfer, about 6 min; Yukimura / Shin-Mitsuse also allow a walking transfer to high-speed rail). The fare ticket is calculated on the shortest route from origin to destination, regardless of the trains you take. Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved (half-price standing express tickets exist); on Special Rapid cars 1–2 are reserved and car 3 and beyond are non-reserved; on Rapid and Circular Rapid cars 4–5 are reserved and the other cars are non-reserved; on high-speed rail Misako is all reserved and Torisawa has cars 1–6 reserved (cars 7–8 non-reserved), with no standing-ticket option, and its fare is calculated separately."],
+"${yen(C.seatFee)}（特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席；特快為 1・2 号車指定席，3 号車以後為自由席不收費；快速與環狀快速為 4・5 号車指定席，其他車廂為自由席不收費）。特急的立席特急券為指定席的一半（${yen(Math.round(C.seatFee * C.standRatio))}），不保證有位置、不能選座位。": ["{0}（こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席。特別快速は1・2号車、快速・環状快速は4・5号車が指定席で、その他の自由席は無料）。特急の立席特急券は指定席の半額（{1}）で、座席は保証されず、席の指定もできません。", "{0} (Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved; Special Rapid cars 1–2 and Rapid / Circular Rapid cars 4–5 are reserved, and the other non-reserved cars are free). A Limited Express standing express ticket is half that ({1}); no seat is guaranteed and you cannot choose one."],
+"特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；神楽線快速為 1～3 号車指定席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），都沒有立席特急券，票價另計。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。": ["こばなは1～6号車、しらたか・スーパーしらたかは1～4号車が指定席で、その他の特急（スーパーこばなを含む）は全車指定席（半額の立席特急券もあります）、特別快速は1・2号車が指定席で3号車以降が自由席、花川本線快速・環状快速は4・5号車が指定席でその他が自由席、神楽線快速は1～3号車が指定席、高速鉄道はみさこが全車指定席、とりさわが1～6号車指定席（7・8号車は自由席）です（立席特急券なし、運賃は別計算）。行程のうち1区間でも予約できれば、乗り換えを含む全行程を表示します。", "Kobana has cars 1–6 reserved and Shirataka / Super Shirataka cars 1–4; other Limited Express trains (including Super Kobana) are all reserved (half-price standing tickets exist); Special Rapid has cars 1–2 reserved and car 3 onward non-reserved; Hanagawa Main Line Rapid and Circular Rapid have cars 4–5 reserved and the rest non-reserved; Kagura Line Rapid has cars 1–3 reserved; on high-speed rail Misako is all reserved and Torisawa has cars 1–6 reserved (cars 7–8 non-reserved), with no standing tickets and a separately calculated fare. If any leg of a trip can be booked, the whole trip (including transfers) is listed."],
 "1～4号車指定席／5号車以後自由席": ["1～4号車指定席／5号車以降自由席", "Cars 1–4 reserved / car 5 onward non-reserved"],
 "1～6号車指定席／7号車以後自由席": ["1～6号車指定席／7号車以降自由席", "Cars 1–6 reserved / car 7 onward non-reserved"],
 "鷹田市的中心車站，也是花川本線與特急スーパーしらたか的北端終點。鷹田是天照地方的第二大市鎮，跨站式站房以玻璃帷幕連接兩側出口，雨天時亮著燈的站房格外醒目。": ["鷹田市の中心駅で、花川本線と特急スーパーしらたかの北の終点です。鷹田は天照地方で2番目に大きな町。ガラス張りの橋上駅舎が東西の出口を結び、雨の日は灯りのともる駅舎がひときわ目を引きます。", "The central station of Takada City and the northern terminus of the Hanagawa Main Line and the Ltd. Exp. Super Shirataka. Takada is the second-largest town in the Tensho Region; its glass-walled station building spans the tracks, and on rainy days its lights stand out."],

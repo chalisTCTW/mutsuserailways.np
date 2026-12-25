@@ -12,11 +12,13 @@
     fareStep: 200,                 // 每跨一個分區加算（円）
     seatFee: 500,                  // 指定席費用（円）
     seatsPerCar: 40,               // 2100 形每節座位數（2+2）
-    // 指定席政策（0.21.0）：特急＝全車指定席（另有立席特急券）；特快＝1・2 号車指定席、3 号車以後自由席。1 号車＝進行方向最前端。
+    // 指定席政策（0.21.0）：特急＝全車指定席（另有立席特急券）；特快＝1・2 号車指定席、3 号車以後自由席。2.28.0：1 号車＝上行方向的一端（跟 ATOS 一致）。
     // 2.14.0：花川本線快速・環狀快速 8 輛編組，4・5 号車指定席（reservedList＝指定席車廂號碼），規則比照特快（不收自由席費、沒有立席特急券）。
     // 2.20.1：こばな・スーパーこばな＝1～6号車指定席，スーパーしらたか（6 輛）＝1～4号車指定席，あおさぎ照舊全車指定席。
     // 2.15.0：快速只有 8 輛編組的班次有 4・5 号車指定席（minCars），6 輛的不開放訂位；輛數本身改用快照的實際編組。
-    reserved: [{ re: 'こばな', cars: 8, mode: 'part', reservedList: [1, 2, 3, 4, 5, 6] }, { re: 'しらたか', cars: 6, mode: 'part', reservedList: [1, 2, 3, 4] }, { re: '特急', cars: 8, mode: 'all' }, { re: '特別快速|特快', cars: 6, mode: 'part', reservedCars: 2 }, { re: '花川本線快速|環[状狀]快速', cars: 8, mode: 'part', reservedList: [4, 5], minCars: 8 }],
+    // 2.28.0：スーパーこばな改為全車指定席（こばな維持 1～6 号車）；しらたか・スーパーしらたか 7 輛、1～4 号車；神楽線快速 1～3 号車；高速鉄道とりさわ 1～6 号車（hsPartReserved）。
+    reserved: [{ re: 'スーパーこばな', cars: 8, mode: 'all' }, { re: 'こばな', cars: 8, mode: 'part', reservedList: [1, 2, 3, 4, 5, 6] }, { re: 'しらたか', cars: 7, mode: 'part', reservedList: [1, 2, 3, 4] }, { re: '神楽線快速', cars: 5, mode: 'part', reservedList: [1, 2, 3] }, { re: '特急', cars: 8, mode: 'all' }, { re: '特別快速|特快', cars: 6, mode: 'part', reservedCars: 2 }, { re: '花川本線快速|環[状狀]快速', cars: 8, mode: 'part', reservedList: [4, 5], minCars: 8 }],
+    hsPartReserved: [{ re: 'とりさわ', reservedList: [1, 2, 3, 4, 5, 6] }],
     standRatio: 0.5,               // 立席特急券＝指定席費用的比例
     // 1.1.0：高速鐵路（routeType＝HIGH_SPEED）獨立票價制度，不套用一般的分區運費與 CFG.reserved：
     // 票價＝hsFareStep × 跨越的收費區數（沿用一般鐵路同一套分區；至少算跨 1 區）；全車指定席、沒有立席特急券，
@@ -907,7 +909,7 @@
         if (!last && o.pass) return;
         stops.push(last ? { station: s.id, arr: o.arr + sh } : { station: s.id, arr: o.arr + sh, dep: o.dep + sh });
       });
-      const sv = { isHS: true, routeName: (CFG.hsExt && CFG.hsExt.routeName) || '万瀨高速鉄道線', idx: -2, member: {}, stops };
+      const sv = { isHS: true, routeName: (CFG.hsExt && CFG.hsExt.routeName) || '万瀨高速鉄道線', idx: -2, member: {}, hsKind: String(gou || '').replace(/\d+号$/, ''), stops };
       return { sv, stops, board: 0, trip: null, walk: false, gou: /号/.test(gou || '') ? gou : '', ext: true, fare: f };
     };
     /** 1.1.3：把 H.hsExtLeg 產生的延伸段，合併進相鄰「真正那一班車」的 leg 裡，顯示成同一班車直接開到地圖外，
@@ -1101,6 +1103,8 @@
           carSeats.push(n); seats += n;
         }
         out = { mode: 'all', cars, reservedCars: cars, seats, fee: CFG.hsSeatFee, bizFee: CFG.hsBusinessFee, bizCars: biz, carSeats, standFee: 0, noStanding: true, perCar: CFG.seatsPerCar, edgeCarSeats: edge };
+        const kind = String((sv.member && sv.member.number) || sv.hsKind || ''), pr = (CFG.hsPartReserved || []).find(x => new RegExp(x.re).test(kind));
+        if (pr) Object.assign(out, { mode: 'part', reservedCars: pr.reservedList.length, rList: pr.reservedList.slice(), seats: pr.reservedList.reduce((a, c) => a + carSeats[c - 1], 0) });
       } else {
         for (const r of CFG.reserved) if (new RegExp(r.re).test(sv.routeName)) {
           // 2.15.0：編組用這班實際的輛數（快照沒有資料才用規則裡的 cars）；指定席車廂超出實際輛數（例如 6 輛的快速沒有 4・5 号車以外…）就不開放訂位

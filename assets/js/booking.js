@@ -80,7 +80,7 @@
         h('label', { class: 'f hs-field', style: 'flex-direction:row;display:flex;gap:6px;align-items:center;padding:6px 10px' }, useHS, h('span', null, h('span', { class: 'hs-tag' }, '高速鉄道'), '可以利用高速鐵路（含延伸路段）')),
         h('button', { class: 'btn', type: 'submit' }, '查詢班次')));
     const out = h('div', { class: 'bk-out' });
-    root.append(h('p', { class: 'lead' }, '特急スーパーこばな・こばな為 1～6 号車、スーパーしらたか為 1～4 号車指定席，其他特急為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；高速鐵路為全車指定席（沒有立席特急券，票價另計）。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。'), h('div', { style: 'margin-top:12px' }, form), out);
+    root.append(h('p', { class: 'lead' }, '特急こばな為 1～6 号車、特急しらたか・スーパーしらたか為 1～4 号車指定席，其他特急（含スーパーこばな）為全車指定席（也有半價的立席特急券）；特快為 1・2 号車指定席、3 号車以後自由席；花川本線快速・環狀快速為 4・5 号車指定席、其他車廂自由席；神楽線快速為 1～3 号車指定席；高速鐵路的特急みさこ為全車指定席、特急とりさわ為 1～6 号車指定席（7・8 号車自由席），都沒有立席特急券，票價另計。行程中只要有一段可以預約，就會列出完整行程（含轉乘）。'), h('div', { style: 'margin-top:12px' }, form), out);
 
     const pax = () => ({ a: Number(nA.value), c: Number(nC.value), s: Number(nS.value), n: Number(nA.value) + Number(nC.value) + Number(nS.value) });
 
@@ -290,7 +290,7 @@
     function seatPicker(l, st, P) {
       const ri = l.ri, wrap = h('div'), carTabs = h('div', { class: 'bk-cars' }), grid = h('div', { class: 'bk-grid' }), info = h('div', { class: 'bk-info' });
       wrap.append(carTabs, grid, info, h('div', { class: 'bk-legend' }, h('span', null, h('i', { class: 'st free' }), '空位'), h('span', null, h('i', { class: 'st sel' }), '已選'), h('span', null, h('i', { class: 'st taken' }), '已被預約')),
-        h('p', { class: 'note' }, h('span', null, '1 号車＝進行方向最前端。'), ri.mode === 'part' ? h('span', null, ri.head ? `指定席為 1～${ri.reservedCars} 号車。` : `指定席為 ${ri.rList.join('・')} 号車。`) : null));
+        h('p', { class: 'note' }, h('span', null, '1 号車在上行方向的一端（下行列車的 1 号車在最後面）。'), ri.mode === 'part' ? h('span', null, ri.head ? `指定席為 1～${ri.reservedCars} 号車。` : `指定席為 ${ri.rList.join('・')} 号車。`) : null));
       const cars = l.occ;   // 2.14.0：用完整車廂陣列，tab 只列指定席車廂（ri.rIdx，例如 4・5 号車）
       // 1.9.0：有商務車廂時，車廂 tab 只顯示目前選擇的那一種（商務＝ri.bizCars、一般＝其餘），不能混選；
       // 商務車廂（1+2）用 3 欄、走道在第 1 欄之後，一般車廂（2+2）維持原本 4 欄、走道在第 2 欄之後。
