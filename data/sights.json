@@ -903,5 +903,38 @@
   ],
   "address": "天照市",
   "addressEn": "Tensho City"
+ },
+ {
+  "id": "lavender-field",
+  "name": "衣川ラベンダー田",
+  "kana": "ころもがわラベンダーばたけ",
+  "en": "Koromogawa Lavender Fields",
+  "station": "ラベンダー",
+  "tag": "花田・田園",
+  "lead": "沿著山坡排成一條條紫色與白色的花海，就在上羽本線旁邊。",
+  "body": [
+   "衣川ラベンダー田原本是一般的農場。農場主在下一次播種前，利用土地閒置的時間種植花卉養土，沒想到一排排的薰衣草、白色與粉色的花沿著坡地展開，成了上羽地方最受歡迎的風景。",
+   "花列順著山坡的等高線排列，後方是一排針葉林。上羽本線的列車就從花田旁經過，搭配列車拍照是最經典的構圖；傍晚時整片山丘會被夕陽染成粉紫色。"
+  ],
+  "points": [
+   "原本是為了養土種下的花卉",
+   "沿著山坡等高線排列的條紋花田",
+   "上羽本線列車從花田旁經過",
+   "夕陽時整片山丘染成粉紫色"
+  ],
+  "photos": [
+   {
+    "src": "assets/photo/sight-lavender1.webp",
+    "alt": "沿著鐵路與水圳展開的條紋花田山坡",
+    "cap": "鐵路旁的花田"
+   },
+   {
+    "src": "assets/photo/sight-lavender2.webp",
+    "alt": "夕陽下的薰衣草丘陵與旁邊的聚落",
+    "cap": "夕陽下的花田"
+   }
+  ],
+  "address": "光瀨郡汐崎市衣川ラベンダー1-1",
+  "addressEn": "1-1 Lavender, Koromogawa, Shiozaki City, Hikarise District"
  }
 ]

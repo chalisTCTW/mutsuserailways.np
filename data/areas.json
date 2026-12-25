@@ -136,6 +136,18 @@
    }
   },
   {
+   "id": "harukawa",
+   "region": "kamiha",
+   "zh": "榛川町",
+   "ja": "榛川町",
+   "en": "Harukawa Town",
+   "full": {
+    "zh": "光瀨郡榛川町",
+    "ja": "光瀬郡榛川町",
+    "en": "Harukawa Town, Hikarise District"
+   }
+  },
+  {
    "id": "namibetsu",
    "region": "kamiha",
    "zh": "波別町",
@@ -516,7 +528,7 @@
   "寺岩": "izoshima",
   "上羽伊島": "shiozaki",
   "子見": "shiozaki",
-  "榛川": "shiozaki",
+  "榛川": "harukawa",
   "ラベンダー": "shiozaki",
   "衣川": "shiozaki"
  },
