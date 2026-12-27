@@ -152,8 +152,8 @@
       h('div', { class: 'txt' },
         h('p', null, '南北向的光瀨都市單軌，加上東西向的市營地下鉄名花新中央線。兩條路線在多見瀬交會，並在多處與光瀨都市鉄道轉乘，串起市區的每一天。'),
         h('div', { class: 'meta' },
-          h('span', { class: 'chip', style: '--lc:' + LINE.mono.color }, LINE.mono.zh + '　' + MM.order.length + ' 站'),
-          h('span', { class: 'chip', style: '--lc:' + LINE.meika.color }, LINE.meika.zh + '　' + ME.order.length + ' 站' + (meikaOpen() ? '' : '（2027.1.1 開業）')))));
+          h('span', { class: 'chip', style: '--lc:' + LINE.mono.color }, h('span', null, LINE.mono.zh), '　', h('span', null, MM.order.length + ' 站')),
+          h('span', { class: 'chip', style: '--lc:' + LINE.meika.color }, h('span', null, LINE.meika.zh), '　', h('span', null, ME.order.length + ' 站'), meikaOpen() ? '' : h('span', null, '（2027.1.1 開業）')))));
     return box;
   }
 
@@ -164,13 +164,13 @@
     const mono = MM.order.slice().reverse().concat((CFG.monoFuture || []).filter(zh => !MM.order.some(id => normSt(H.stName(id)) === normSt(zh))).map(zh => ({ future: zh })));
     const monoN = MM.order.slice().reverse();
     const meika = ME.order.slice();
-    const X = 470, DY = 46, DX = 92;
+    const X = 470, DY = 46, DX = 104;
     const ix = monoN.findIndex(id => ME.ids.has(id) || meika.some(m => normSt(H.stName(m)) === normSt(H.stName(id))));
     const jx = ix >= 0 ? meika.findIndex(m => normSt(H.stName(m)) === normSt(H.stName(monoN[ix]))) : 0;
     const Y0 = 64, G1 = 34, G2 = 78, yOf = i => Y0 + i * DY + (ix >= 0 && i >= ix ? G1 : 0) + (ix >= 0 && i > ix ? G2 : 0), YC = yOf(Math.max(0, ix));
     const mx = i => X + (i - jx) * DX + (i > jx ? 46 : 0);
-    const W = Math.max(mx(meika.length - 1) + 250, X + 300), Ht = yOf(monoN.length - 1) + 40;
-    const xmin = Math.min(mx(0) - 120, 20), off = 20 - xmin;
+    const W = Math.max(mx(meika.length - 1) + 380, X + 320), Ht = yOf(monoN.length - 1) + 40;
+    const xmin = Math.min(mx(0) - 170, 20), off = 20 - xmin;
     const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const railAt = id => transfersAt(H, id, null).filter(n => n !== '名花新中央線').length || transfersAt(H, id, ME).filter(n => n !== '光瀨都市單軌').length;
     const walkAt = id => (H.walkLinks || []).find(w => w.a === id || w.b === id);
@@ -178,44 +178,46 @@
     const tag = (x, y) => `<g transform="translate(${x},${y})"><rect x="0" y="-8" width="30" height="16" rx="8" fill="#2f8a4e"/><text x="15" y="4" text-anchor="middle" class="nm-tag">鉄道</text></g>`;
     g += `<line x1="${X + off}" y1="${Y0 - 30}" x2="${X + off}" y2="${yOf(monoN.length - 1) + 26}" stroke="${LINE.mono.color}" stroke-width="9" stroke-linecap="round"/>`;
     g += `<line x1="${mx(0) + off - 80}" y1="${YC}" x2="${mx(0) + off}" y2="${YC}" stroke="${LINE.meika.color}" stroke-width="9" stroke-dasharray="10 9" opacity=".55"/>`;
-    g += `<text x="${mx(0) + off - 84}" y="${YC + 26}" class="nm-sub">新光瀨方面</text><text x="${mx(0) + off - 84}" y="${YC + 42}" class="nm-sub">（建設中）</text>`;
+    g += `<text x="${mx(0) + off - 16}" y="${YC - 32}" text-anchor="end" class="nm-sub">新光瀨方面</text><text x="${mx(0) + off - 16}" y="${YC - 16}" text-anchor="end" class="nm-sub">（建設中）</text>`;
     g += `<line x1="${mx(0) + off}" y1="${YC}" x2="${mx(meika.length - 1) + off}" y2="${YC}" stroke="${LINE.meika.color}" stroke-width="9" stroke-linecap="round"/>`;
     const ex = mx(meika.length - 1) + off;
     g += `<line x1="${ex}" y1="${YC}" x2="${ex + 120}" y2="${YC}" stroke="#2f8a4e" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M${ex + 124} ${YC - 7} l10 7 l-10 7 z" fill="#2f8a4e"/>`;
-    g += `<text x="${ex + 18}" y="${YC - 14}" class="nm-sub">直通 光瀨都市鉄道 白藏山線</text><text x="${ex + 18}" y="${YC + 22}" class="nm-sub">天鳥崎中央方面</text>`;
+    g += `<text x="${ex + 18}" y="${YC - 14}" class="nm-sub">直通 光瀨都市鉄道 白藏山線</text><text x="${ex + 18}" y="${YC + 22}" class="nm-sub"><tspan>天鳥崎中央</tspan> <tspan>方面</tspan></text>`;
     g += `<text x="${X + off + 18}" y="${Y0 - 34}" class="nm-ln" fill="${LINE.mono.color}">單軌 南北線</text>`;
-    g += `<text x="${mx(1) + off - 30}" y="${YC - 18}" class="nm-ln" fill="${LINE.meika.color}">地下鉄 名花新中央線</text>`;
+    g += `<text x="${mx(0) + off + 6}" y="${YC - 18}" class="nm-ln" fill="${LINE.meika.color}">地下鉄 名花新中央線</text>`;
     monoN.forEach((id, i) => {
       const y = yOf(i), x = X + off, inter = i === ix;
       if (inter) return;
       const w = walkAt(id);
       g += `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${LINE.mono.color}" stroke-width="4"/>`;
-      g += `<text x="${x + 18}" y="${y + 5}" class="nm-st">${esc(H.stName(id))}</text>`;
-      let tx = x + 26 + String(H.stName(id)).length * 15;
-      if (railAt(id)) { g += tag(tx, y); tx += 36; }
-      if (w) { const o = w.a === id ? w.b : w.a; g += `<text x="${tx}" y="${y + 5}" class="nm-walk">⋯ ${esc(H.stName(o))}</text>`; }
+      let t = `<tspan>${esc(H.stName(id))}</tspan>`;
+      if (railAt(id)) t += `<tspan dx="10" class="nm-rail">鉄道</tspan>`;
+      if (w) { const o = w.a === id ? w.b : w.a; t += `<tspan dx="10" class="nm-walk">⋯</tspan><tspan dx="4" class="nm-walk">${esc(H.stName(o))}</tspan>`; }
+      g += `<text x="${x + 18}" y="${y + 5}" class="nm-st">${t}</text>`;
     });
     meika.forEach((id, j) => {
       const x = mx(j) + off, y = YC, inter = j === jx && ix >= 0;
       const code = (H.codes(id) || []).filter(c => /^T/.test(c)).join(' ');
       if (inter) {
         g += `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="9" fill="#fff" stroke="#1d2733" stroke-width="4"/>`;
-        g += `<text x="${x - 24}" y="${y - 16}" text-anchor="end" class="nm-sub">單軌・地下鉄 轉乘</text>`;
+
       } else g += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="4" fill="#fff" stroke="${LINE.meika.color}" stroke-width="4"/>`;
-      const nm = String(H.stName(id)).split('/');
+      const nm = [String(H.stName(id))];
       const ty = y + 32, cx = inter ? x + 42 : x;
+      if (inter) g += `<text x="${x - 20}" y="${y - 16}" text-anchor="end" class="nm-sub">單軌・地下鉄 轉乘</text>`;
       if (code) g += `<g transform="translate(${cx},${ty - 4})"><rect x="-17" y="-9" width="34" height="17" rx="3" fill="${LINE.meika.color}"/><text y="4" text-anchor="middle" class="nm-code">${esc(code)}</text></g>`;
       nm.forEach((t, k) => { g += `<text x="${cx}" y="${ty + 22 + k * 17}" text-anchor="middle" class="nm-st${inter ? ' b' : ' s'}">${esc((k ? '/' : '') + t)}</text>`; });
       let by = ty + 30 + nm.length * 17;
-      if (railAt(id) && !inter) { g += tag(cx - 15, by); by += 20; }
+
+      if (railAt(id) && !inter) { g += `<text x="${cx}" y="${by + 2}" text-anchor="middle" class="nm-rail">鉄道</text>`; by += 18; }
       const w = walkAt(id);
-      if (w) { const o = w.a === id ? w.b : w.a; g += `<text x="${cx}" y="${by + 4}" text-anchor="middle" class="nm-walk">⋯ ${esc(H.stName(o))}</text>`; }
+      if (w) { const o = w.a === id ? w.b : w.a; g += `<text x="${cx}" y="${by + 4}" text-anchor="middle" class="nm-walk"><tspan>⋯</tspan> <tspan>${esc(H.stName(o))}</tspan></text>`; }
     });
     const card = text('div', 'mb-card');
     const fig = h('figure', { class: 'mb-net' });
     fig.innerHTML = `<svg viewBox="0 0 ${W + off} ${Ht + 40}" role="img" aria-label="光瀨市交通局路線圖">${g}</svg>`;
     card.append(h('h2', null, text('span', 'en', 'Network map'), '交通局路線圖'), fig,
-      h('div', { class: 'mb-note' }, h('span', { class: 'nm-key' }, '鉄道'), '＝可轉乘光瀨都市鉄道　⋯＝站外步行轉乘'));
+      h('div', { class: 'mb-note' }, h('span', { class: 'nm-key' }, '鉄道'), h('span', null, '＝可轉乘光瀨都市鉄道'), '　', h('span', null, '⋯＝站外步行轉乘')));
     return card;
   }
 
@@ -297,7 +299,7 @@
 
     LS.forEach(M => {
       const c3 = text('div', 'mb-card');
-      c3.append(h('h2', null, text('span', 'en', 'Next departures'), LINE[M.key].zh + '　各站的下一班發車'));
+      c3.append(h('h2', null, text('span', 'en', 'Next departures'), h('span', null, LINE[M.key].zh), '　', h('span', null, '各站的下一班發車')));
       const rows = M.order.map(id => {
         const next = (H.departures(id) || []).filter(e => M.svSet.has(e.sv) && e.t >= now && e.sv.stops[e.i + 1]).sort((a, b) => a.t - b.t).slice(0, 2);
         return h('tr', null,
@@ -319,7 +321,7 @@
     const card = text('div', 'mb-card');
     card.append(h('h2', null, text('span', 'en', 'Timetable'), '時刻表'),
       lineSwitch(() => { el.replaceChildren(); tabTimetable(H, null, el); }),
-      text('p', 'lead', '選擇車站與方向，顯示該站一整天的發車時刻。紅色＝當日最終班車。' + (M.key === 'meika' ? '名花新中央線的列車在北倉間直通光瀨都市鉄道白藏山線。' : '')));
+      h('p', { class: 'lead' }, h('span', null, '選擇車站與方向，顯示該站一整天的發車時刻。紅色＝當日最終班車。'), M.key === 'meika' ? h('span', null, '名花新中央線的列車在北倉間直通光瀨都市鉄道白藏山線。') : ''));
     const stSel = h('select', null, ...M.order.map(id => h('option', { value: id }, H.stName(id))));
     const dirWrap = text('div', 'mb-seg');
     let dir = 0;
@@ -437,7 +439,7 @@
     el.append(netMap(H));
     card.append(h('h2', null, text('span', 'en', 'Route map & stations'), '路線圖・車站介紹'),
       lineSwitch(() => { el.replaceChildren(); tabStations(H, null, el); }),
-      text('p', 'lead', M.lineName + '　' + (M.order.length ? H.stName(M.order[0]) + '　〜　' + H.stName(M.order[M.order.length - 1]) : '') + '　營業中 ' + M.order.length + ' 站' + (future.length ? '（延伸區間 ' + future.length + ' 站建設中，全線 ' + total + ' 站）' : '')),
+      h('p', { class: 'lead' }, h('span', null, M.lineName), '　', ...(M.order.length ? [h('span', null, H.stName(M.order[0])), '　〜　', h('span', null, H.stName(M.order[M.order.length - 1]))] : []), '　', h('span', null, '營業中 ' + M.order.length + ' 站'), future.length ? h('span', null, '（延伸區間 ' + future.length + ' 站建設中，全線 ' + total + ' 站）') : ''),
       M.key === 'mono' ? text('p', 'mb-note', '每一站都有自己的站點標誌，取材自站名或車站周邊的地標，在月台與站名標上都看得到。') : '');
     const xfAll = transferList(H, M);
     const ul = text('ul', 'mb-line mb-line2' + (M.key === 'meika' ? ' meika' : ''));

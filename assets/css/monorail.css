@@ -287,3 +287,4 @@ html[lang="en"] .mb-idx .en { display: none; }
 .mb-line.meika li .pin { border-color: #c0198e; }
 .mb-fare-mx td.self { background: #f3f5f8; }
 .mb-fare-mx th { white-space: nowrap; }
+.mb-net .nm-rail { font: 800 11px var(--mb-font); fill: #2f8a4e; letter-spacing: .05em; }
