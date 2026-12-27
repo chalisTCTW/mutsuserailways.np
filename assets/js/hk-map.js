@@ -676,7 +676,7 @@
       add([2 * e.j, 2 * e.j + 1, 2 * e.i, 2 * e.i + 1], [c.cx, c.cy, -c.cx, -c.cy], Lt[k], P.wl * pinE(k));
     });
     for (let i = 0; i < n; i++) {
-      const f = fx.get(i), w = f ? 30 : P.lam, tg = f || hp[i];
+      const f = fx.get(i), w = f ? (ov[st[i].zh][3] === 'pin' || (root.HK && root.HK.CFG || root.HK_CONFIG || {}).mapPinAll ? 600 : 30) : P.lam, tg = f || hp[i];   // 2.32.0：第四個值 'pin'＝位置硬性固定
       add([2 * i], [1], tg[0], w); add([2 * i + 1], [1], tg[1], w);
     }
     return solve(N, b);

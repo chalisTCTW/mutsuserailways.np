@@ -194,6 +194,13 @@
       else { const a = L.pos.get(e.a), b = L.pos.get(e.b); if (!a || !b) return; el = s('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: cls }); }
       gHs.append(el); hsEls.push({ e, el });
     });
+    // 2.32.0：一般路線的站外步行轉乘（walkLinks）畫成灰色連結
+    { const seen = new Set();
+      (H.walkLinks || []).forEach(w => {
+        const k = [w.a, w.b].sort().join('~'), a = L.pos.get(w.a), b = L.pos.get(w.b);
+        if (seen.has(k) || !a || !b || (H.hsTransferIds && (H.hsTransferIds.has(w.a) || H.hsTransferIds.has(w.b)) && (L.hsPaths || []).some(e => e.walk && [e.a, e.b].sort().join('~') === k))) return;
+        seen.add(k); gHs.append(s('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'walk-link' }));
+      }); }
 
     // 連結：每站經過的路線數（轉乘站畫大圓）
     const linesAt = new Map(); H.stations.forEach(st => linesAt.set(st.id, new Set()));
@@ -268,15 +275,16 @@
     const LM = 3;
     const overlapPad = (a, b) => !(a.x + a.w + LM <= b.x || b.x + b.w + LM <= a.x || a.y + a.h + LM <= b.y || b.y + b.h + LM <= a.y);
     const order = [...H.stations].sort((a, b) => (H.adj.get(b.id).length - H.adj.get(a.id).length));
-    const labelPos = new Map();
+    const labelPos = new Map(), LAT = CFGX.mapLabelAt || {}, DASHP = new Set((LMD.LINES || []).filter(l => l.dashed).flatMap(l => l.prefixes || []));
     const MAJ = new Set(CFGX.mapMajorStations || []);
     for (const st of order) {
       if (!L.pos.get(st.id)) continue;
       const FSi = MAJ.has(st.zh) ? FS + 3 : FS;
-      const q = L.pos.get(st.id), cstr = H.codeText ? H.codeText(st.id) : '',
+      const badgeSt = !caps.has(st.id) && H.codes(st.id).length && H.codes(st.id).every(c => DASHP.has(String(c).replace(/\d+[A-Z]?$/, '')));
+      const q = L.pos.get(st.id), cstr = badgeSt ? '' : H.codeText ? H.codeText(st.id) : '',
         /* 2.4.0：站名寬度要抓寬一點。車站編號那一段是等寬字體（比 textW 的 0.56em 估計值寬），
          * 估太窄會讓避讓誤以為放得下，實測就是「M01/L08/KU10戸宮」這種長編號的站名疊到別人。 */
-        w = (textW(st.zh, FSi) * (FSi > FS ? 1.06 : 1) + (cstr ? textW(cstr, FS - 3) * 1.18 + 6 : 0)) + 5, hgt = FSi + 3, r = caps.has(st.id) ? Math.max(8, caps.get(st.id).half) : linesAt.get(st.id).size > 1 ? 11 : 8, gap = r + 3;
+        w = (textW(st.zh, FSi) * (FSi > FS ? 1.06 : 1) + (cstr ? textW(cstr, FS - 3) * 1.18 + 6 : 0)) + 5, hgt = FSi + 3, r = caps.has(st.id) ? Math.max(8, caps.get(st.id).half) : badgeSt ? 13 : linesAt.get(st.id).size > 1 ? 11 : 8, gap = r + 3;
       /* 2.4.0：候選位置從 8 個擴成「兩圈 × 8 方向」＝16 個（外圈再退 11px）。
        * 站名互相疊是前輩明確要求要解決的，所以重疊的罰分拉到絕對壓倒性（1200），
        * 寧可把站名放到比較遠、比較醜的位置，也不要兩個站名疊在一起。 */
@@ -292,7 +300,9 @@
       ];
       const cands = ring(gap).concat(ring(gap + 11));
       let best = null;
-      cands.forEach((c, k) => {
+      const lat = LAT[st.zh] == null ? null : [].concat(LAT[st.zh]);
+      if (lat && cands[lat[0]]) { const c = cands[lat[0]], ox = lat[1] || 0, oy = lat[2] || 0; best = { ...c, dx: c.dx + ox, dy: c.dy + oy, box: { ...c.box, x: c.box.x + ox, y: c.box.y + oy }, pen: 0 }; }
+      else cands.forEach((c, k) => {
         let pen = k * 0.6;
         boxes.forEach(b => { if (overlapPad(c.box, b)) pen += 1200; });   // 2.4.0：站名重疊是最不能接受的，罰分壓倒其他項
         pts.forEach(pt => { if (pt[0] > c.box.x - 7 && pt[0] < c.box.x + c.box.w + 7 && pt[1] > c.box.y - 7 && pt[1] < c.box.y + c.box.h + 7) pen += 60; });
@@ -302,7 +312,7 @@
       });
       /* 16 個位置全都卡住時（市區最密的地方會發生）：沿著「離開最近的那個站名」的方向，
        * 以 4px 為一步往外推，最多推 9 步（36px），直到不再重疊為止。推完仍重疊才放棄。 */
-      if (boxes.some(b => overlapPad(best.box, b))) {
+      if (LAT[st.zh] == null && boxes.some(b => overlapPad(best.box, b))) {
         const dirs8 = [[1, 0], [0.7, -0.7], [0, -1], [-0.7, -0.7], [-1, 0], [-0.7, 0.7], [0, 1], [0.7, 0.7]];
         let fixedCand = null;
         for (let step = 1; step <= 14 && !fixedCand; step++) {
@@ -332,6 +342,7 @@
       LMD.LINES.forEach(ln => {
         const sg = (segsBy.get(ln.id) || []).sort((x, y) => y.len - x.len); if (!sg.length) return;
         const total = sg.reduce((t, x) => t + x.len, 0), want = total > 1600 ? 2 : 1, fs = 12, tw = textW(ln.zh, fs) + 8, th = fs + 4, got = [];
+        for (const lim of [60, 100]) { if (got.length) break;
         for (const g of sg.slice(0, 12)) {
           if (got.length >= want) break;
           if (g.len < tw + 26) continue;
@@ -347,12 +358,14 @@
             nb.forEach(b => { if (overlap(bx, b)) pen += 100; });
             if (hsPt.some(pt => pt[0] > bx.x - 2 && pt[0] < bx.x + bx.w + 2 && pt[1] > bx.y - 2 && pt[1] < bx.y + bx.h + 2)) pen += 100;
             pts.forEach(pt => { if (pt[0] > bx.x - 6 && pt[0] < bx.x + bx.w + 6 && pt[1] > bx.y - 6 && pt[1] < bx.y + bx.h + 6) pen += 40; });
+            if (segs.some(q => rectHitSeg(bx, q[0], q[1]))) pen += 60;
             if (got.some(q => Math.hypot(q[0] - cx, q[1] - cy) < 500)) pen += 1000;
             if (!best || pen < best.pen) best = { pen, cx, cy, bx };
           });
-          if (!best || best.pen >= 100) continue;
+          if (!best || best.pen >= lim) continue;
           got.push([best.cx, best.cy]); nb.push(best.bx);
           gLn.append(s('text', { transform: `translate(${best.cx.toFixed(1)} ${best.cy.toFixed(1)}) rotate(${ang.toFixed(1)})`, 'text-anchor': 'middle', dy: '0.36em', class: 'ln-name', style: `fill:${ln.color}` }, ln.zh));
+        }
         }
       });
       boxes.push(...nb);

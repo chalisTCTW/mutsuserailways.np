@@ -939,3 +939,4 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .rmap .st-pill { stroke: #fff; stroke-width: 1.4; }
 .rmap .st-pill-t { font: 800 9px var(--font); fill: #fff; letter-spacing: .2px; }
 .rmap .st.sel .st-badge { fill: #f2c200; }
+.rmap .walk-link { stroke: #8a959c; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 8; }
