@@ -5536,5 +5536,17 @@ window.HK_I18N_DICT = {
 "案": ["案", "i"],
 "駅": ["駅", "St"],
 "光瀨都市鉄道": ["光瀬都市鉄道", "Hikarise Urban Railway"],
-"みつせ車站西口": ["みつせ駅西口", "Mitsuse Station West Exit"]
+"みつせ車站西口": ["みつせ駅西口", "Mitsuse Station West Exit"],
+"汐崎港線": ["汐崎港線", "Shiozaki Port Line"],
+"汐崎市內循環": ["汐崎市内循環", "Shiozaki City Loop"],
+"湖岸線": ["湖岸線", "Lakeshore Line"],
+"衣川－子見": ["衣川－子見", "Kinugawa – Komi"],
+"ラベンダー花田線": ["ラベンダー花田線", "Lavender Fields Line"],
+"磯島町循環": ["磯島町循環", "Isoshima Town Loop"],
+"汐崎": ["汐崎", "Shiozaki"],
+"衣川": ["衣川", "Kinugawa"],
+"本磯島": ["本磯島", "Hon-Isoshima"],
+"汐崎台線": ["汐崎台線", "Shiozakidai Line"],
+"磯島港線": ["磯島港線", "Isoshima Port Line"],
+"光瀨市交通局的市營公車，以みつせ、戸宮、花倉街道、東平倉、紫市、名島港、勝守、十万浦市、上羽神別、汐崎、衣川、本磯島、瑞別町、御笠市、照宮、鷹田為中心運行。": ["光瀬市交通局の市営バスは、みつせ・戸宮・花倉街道・東平倉・紫市・名島港・勝守・十万浦市・上羽神別・汐崎・衣川・本磯島・瑞別町・御笠市・照宮・鷹田を中心に運行しています。", "Hikarise City Transportation Bureau's municipal buses are run around Mitsuse, Tomiya, Hanakura-Kaido, Tohekura, Murasaki City, Najima Port, Katsumori, Jumanmura City, Kamihane-Kanbetsu, Shiozaki, Kinugawa, Hon-Isoshima, Mizubetsu Town, Mikasa City, Terunomiya and Takada."]
 };
