@@ -5447,5 +5447,21 @@ window.HK_I18N_DICT = {
 "搭電車就能到的光瀨都市圈景點。先選擇想去的地方，再查看景點、餐廳與車站介紹。": ["電車で行ける光瀬都市圏のスポットです。まず行きたいエリアを選んで、見どころ・グルメ・駅案内をご覧ください。", "Sights across the Hikarise area, all reachable by train. Choose a region first, then browse its sights, places to eat and stations."],
 "花川本線、上羽本線／快速たかだ": ["花川本線、上羽本線／快速たかだ", "Hanagawa Main Line, Kamihane Main Line / Rapid Takada"],
 "名花新中央線": ["名花新中央線", "Meika Shin-Chuo Line"],
-"光瀨市營地下鉄名花新中央線": ["光瀬市営地下鉄名花新中央線", "Hikarise Municipal Subway Meika Shin-Chuo Line"]
+"光瀨市營地下鉄名花新中央線": ["光瀬市営地下鉄名花新中央線", "Hikarise Municipal Subway Meika Shin-Chuo Line"],
+"空曠": ["空いています", "Not crowded"],
+"尚有座位": ["座れる程度", "Seats available"],
+"稍擁擠": ["やや混雑", "Somewhat crowded"],
+"擁擠": ["混雑", "Crowded"],
+"自由席 空曠": ["自由席 空いています", "Non-reserved: Not crowded"],
+"自由席 尚有座位": ["自由席 座れる程度", "Non-reserved: Seats available"],
+"自由席 稍擁擠": ["自由席 やや混雑", "Non-reserved: Somewhat crowded"],
+"自由席 擁擠": ["自由席 混雑", "Non-reserved: Crowded"],
+"指定席 尚有空位": ["指定席 余裕あり", "Reserved: Available"],
+"指定席 剩餘不多": ["指定席 残りわずか", "Reserved: Limited"],
+"指定席 預估客滿": ["指定席 満席見込み", "Reserved: Likely full"],
+"推計": ["推計", "Est."],
+"預估混雜率 約 ${top.p}%（最擠區間：${H.stName(top.a)} → ${H.stName(top.b)}）": ["推計混雑率 約{0}%（最も混む区間：{1} → {2}）", "Estimated load approx. {0}% (busiest: {1} → {2})"],
+"特急以座位數為 100%，超過的部分為站立乘客。": ["特急は座席数を100%とし、超える分は立席のお客さまです。", "For limited expresses, 100% equals the number of seats; anything above means standing passengers."],
+"以列車定員為 100%。": ["列車の定員を100%としています。", "100% equals the train's rated capacity."],
+"混雜率為依車站利用人數與時刻表推算的推計值，與實際情況可能不同。": ["混雑率は駅の利用者数と時刻表から推計した値で、実際とは異なる場合があります。", "Load figures are estimates based on station usage and the timetable and may differ from actual conditions."]
 };
