@@ -30,16 +30,42 @@
     const lineName = (svcs[0] && (svcs[0].line || svcs[0].routeName)) || '光瀨都市單軌線';
     // 兩個方向的終點（用站序的頭尾，比讀路線名稱可靠）
     const ends = order.length > 1 ? [order[order.length - 1], order[0]] : [];
-    return { svcs, stations, ids, order, lineName, ends };
+    return { key: 'mono', svcs, svSet: new Set(svcs), stations, ids, order, lineName, ends };
+  }
+
+  /** 2.33.0：地下鉄名花新中央線＝站號 T 開頭的車站（T51 以後是往西的延伸段，排在 T01 前面）。 */
+  function meikaOf(H) {
+    const tc = id => (H.codes(id) || []).find(c => /^T\d+$/.test(c));
+    const num = id => { const n = parseInt(tc(id).slice(1), 10); return n >= 50 ? -n : n; };
+    const stations = H.stations.filter(st => tc(st.id));
+    const ids = new Set(stations.map(st => st.id));
+    const order = stations.map(st => st.id).sort((a, b) => num(a) - num(b));
+    const svcs = (H.svcs || []).filter(sv => !sv.isLRT && sv.stops.filter(x => ids.has(x.station)).length >= 2);
+    const ends = order.length > 1 ? [order[order.length - 1], order[0]] : [];
+    return { key: 'meika', svcs, svSet: new Set(svcs), stations, ids, order, lineName: '光瀨市營地下鉄名花新中央線', ends };
+  }
+  const LINE = {
+    mono: { zh: '單軌 南北線', full: '光瀨都市單軌南北線', color: '#1f6fd0', en: 'Monorail' },
+    meika: { zh: '地下鉄 名花新中央線', full: '光瀨市營地下鉄名花新中央線', color: '#c0198e', en: 'Subway Meika Shin-Chuo Line' }
+  };
+  const NET = { mono: null, meika: null, cur: 'mono' };
+  const OPEN_MEIKA = new Date('2027-01-01T00:00:00+08:00');
+  const meikaOpen = () => Date.now() >= OPEN_MEIKA.getTime();
+  const svName = sv => NET.meika && NET.meika.svSet.has(sv) ? '名花新中央線' : sv.isLRT ? '光瀨都市單軌' : (sv.line || sv.routeName);
+  function lineSwitch(onPick) {
+    const box = h('div', { class: 'mb-lsw', role: 'group', 'aria-label': '選擇路線' });
+    ['mono', 'meika'].forEach(k => box.append(h('button', { type: 'button', 'aria-pressed': String(NET.cur === k), style: '--lc:' + LINE[k].color,
+      onclick: () => { if (NET.cur !== k) { NET.cur = k; onPick(); } } }, h('i', null), LINE[k].zh)));
+    return box;
   }
 
   /** 這一站有哪些「非單軌」的路線停靠＝可以轉乘光瀨都市鉄道。 */
-  function transfersAt(H, id) {
+  function transfersAt(H, id, M) {
     const out = [];
     (H.svcs || []).forEach(sv => {
-      if (sv.isLRT) return;
+      if (M ? M.svSet.has(sv) : sv.isLRT) return;
       if (!sv.stops.some(x => x.station === id)) return;
-      const nm = sv.line || sv.routeName;
+      const nm = svName(sv);
       if (nm && out.indexOf(nm) < 0) out.push(nm);
     });
     return out;
@@ -85,7 +111,7 @@
     const nm = id => { const s = H.stById[id]; return s ? s.zh : id; };
     const out = [], seen = new Set();
     M.order.forEach(id => {
-      const xf = transfersAt(H, id);
+      const xf = transfersAt(H, id, M);
       if (!xf.length) return;
       seen.add(nm(id));
       out.push({ at: nm(id), kind: 'same', lines: xf });
@@ -98,9 +124,9 @@
       const key = nm(onMono) + '>' + nm(other);
       if (seen.has(key)) return;
       seen.add(key); seen.add(nm(onMono));
-      out.push({ at: nm(onMono), kind: 'walk', to: nm(other), sec: w.sec, lines: transfersAt(H, other) });
+      out.push({ at: nm(onMono), kind: 'walk', to: nm(other), sec: w.sec, lines: transfersAt(H, other, M) });
     });
-    (CFG.monoExtraTransfers || []).forEach(x => {
+    (M.key === 'mono' ? CFG.monoExtraTransfers || [] : []).forEach(x => {
       if (!x || !x.station || seen.has(x.station) || [...seen].some(k => normSt(k) === normSt(x.station))) return;   // 2.9.0：多見瀬／多見瀨 視為同一站
       seen.add(x.station);
       out.push({ at: x.station, kind: 'future', lines: x.lines || [] });
@@ -114,23 +140,83 @@
     return t.at + '（同一車站）';
   }
 
-  /** 首頁橫幅：大照片＋這條線的來歷。2018 年停運、2026 年由市交通局接手重新出發。 */
-  function heroCard(H, M) {
+  /** 2.33.0：首頁橫幅改成交通局整體（單軌南北線＋地下鉄名花新中央線）。 */
+  function heroCard(H) {
     const box = text('div', 'mb-hero');
-    const xf = transferList(H, M);
+    const MM = NET.mono, ME = NET.meika;
     box.append(
       h('div', { class: 'pic' }, img('hero', 'eager'),
         h('div', { class: 'ov' },
-          text('div', 'sm', 'HIKARISE MONORAIL'),
-          h('h1', null, M.lineName || '光瀨都市單軌南北線'))),
+          text('div', 'sm', 'HIKARISE CITY TRANSPORTATION BUREAU'),
+          h('h1', null, '光瀨市交通局'))),
       h('div', { class: 'txt' },
-        h('p', null, '2006 年 12 月通車的這條線，在 2018 年因為經營不善停止營運，月台空了八年。2026 年，光瀨市交通局接手，讓它重新出發——帶著這座城市一直沒有放棄的期待。'),
+        h('p', null, '南北向的光瀨都市單軌，加上東西向的市營地下鉄名花新中央線。兩條路線在多見瀬交會，並在多處與光瀨都市鉄道轉乘，串起市區的每一天。'),
         h('div', { class: 'meta' },
-          h('span', { class: 'chip' }, '全線 ' + M.order.length + ' 站'),
-          h('span', { class: 'chip' }, '全線均一 ¥290'),
-          h('span', { class: 'chip' }, '一日券 ¥800'),
-          h('span', { class: 'chip' }, '光瀨都市鉄道 轉乘 ' + xf.length + ' 站'))));
+          h('span', { class: 'chip', style: '--lc:' + LINE.mono.color }, LINE.mono.zh + '　' + MM.order.length + ' 站'),
+          h('span', { class: 'chip', style: '--lc:' + LINE.meika.color }, LINE.meika.zh + '　' + ME.order.length + ' 站' + (meikaOpen() ? '' : '（2027.1.1 開業）')))));
     return box;
+  }
+
+  /** 2.33.0：交通局自家路網圖。單軌直走南北、名花新中央線橫走東西，兩線在多見瀬交會。 */
+  function netMap(H) {
+    const MM = NET.mono, ME = NET.meika;
+    const CFG = (root.HK && root.HK.CFG) || root.HK_CONFIG || {};
+    const mono = MM.order.slice().reverse().concat((CFG.monoFuture || []).filter(zh => !MM.order.some(id => normSt(H.stName(id)) === normSt(zh))).map(zh => ({ future: zh })));
+    const monoN = MM.order.slice().reverse();
+    const meika = ME.order.slice();
+    const X = 470, DY = 46, DX = 92;
+    const ix = monoN.findIndex(id => ME.ids.has(id) || meika.some(m => normSt(H.stName(m)) === normSt(H.stName(id))));
+    const jx = ix >= 0 ? meika.findIndex(m => normSt(H.stName(m)) === normSt(H.stName(monoN[ix]))) : 0;
+    const Y0 = 64, G1 = 34, G2 = 78, yOf = i => Y0 + i * DY + (ix >= 0 && i >= ix ? G1 : 0) + (ix >= 0 && i > ix ? G2 : 0), YC = yOf(Math.max(0, ix));
+    const mx = i => X + (i - jx) * DX + (i > jx ? 46 : 0);
+    const W = Math.max(mx(meika.length - 1) + 250, X + 300), Ht = yOf(monoN.length - 1) + 40;
+    const xmin = Math.min(mx(0) - 120, 20), off = 20 - xmin;
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const railAt = id => transfersAt(H, id, null).filter(n => n !== '名花新中央線').length || transfersAt(H, id, ME).filter(n => n !== '光瀨都市單軌').length;
+    const walkAt = id => (H.walkLinks || []).find(w => w.a === id || w.b === id);
+    let g = '';
+    const tag = (x, y) => `<g transform="translate(${x},${y})"><rect x="0" y="-8" width="30" height="16" rx="8" fill="#2f8a4e"/><text x="15" y="4" text-anchor="middle" class="nm-tag">鉄道</text></g>`;
+    g += `<line x1="${X + off}" y1="${Y0 - 30}" x2="${X + off}" y2="${yOf(monoN.length - 1) + 26}" stroke="${LINE.mono.color}" stroke-width="9" stroke-linecap="round"/>`;
+    g += `<line x1="${mx(0) + off - 80}" y1="${YC}" x2="${mx(0) + off}" y2="${YC}" stroke="${LINE.meika.color}" stroke-width="9" stroke-dasharray="10 9" opacity=".55"/>`;
+    g += `<text x="${mx(0) + off - 84}" y="${YC + 26}" class="nm-sub">新光瀨方面</text><text x="${mx(0) + off - 84}" y="${YC + 42}" class="nm-sub">（建設中）</text>`;
+    g += `<line x1="${mx(0) + off}" y1="${YC}" x2="${mx(meika.length - 1) + off}" y2="${YC}" stroke="${LINE.meika.color}" stroke-width="9" stroke-linecap="round"/>`;
+    const ex = mx(meika.length - 1) + off;
+    g += `<line x1="${ex}" y1="${YC}" x2="${ex + 120}" y2="${YC}" stroke="#2f8a4e" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M${ex + 124} ${YC - 7} l10 7 l-10 7 z" fill="#2f8a4e"/>`;
+    g += `<text x="${ex + 18}" y="${YC - 14}" class="nm-sub">直通 光瀨都市鉄道 白藏山線</text><text x="${ex + 18}" y="${YC + 22}" class="nm-sub">天鳥崎中央方面</text>`;
+    g += `<text x="${X + off + 18}" y="${Y0 - 34}" class="nm-ln" fill="${LINE.mono.color}">單軌 南北線</text>`;
+    g += `<text x="${mx(1) + off - 30}" y="${YC - 18}" class="nm-ln" fill="${LINE.meika.color}">地下鉄 名花新中央線</text>`;
+    monoN.forEach((id, i) => {
+      const y = yOf(i), x = X + off, inter = i === ix;
+      if (inter) return;
+      const w = walkAt(id);
+      g += `<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${LINE.mono.color}" stroke-width="4"/>`;
+      g += `<text x="${x + 18}" y="${y + 5}" class="nm-st">${esc(H.stName(id))}</text>`;
+      let tx = x + 26 + String(H.stName(id)).length * 15;
+      if (railAt(id)) { g += tag(tx, y); tx += 36; }
+      if (w) { const o = w.a === id ? w.b : w.a; g += `<text x="${tx}" y="${y + 5}" class="nm-walk">⋯ ${esc(H.stName(o))}</text>`; }
+    });
+    meika.forEach((id, j) => {
+      const x = mx(j) + off, y = YC, inter = j === jx && ix >= 0;
+      const code = (H.codes(id) || []).filter(c => /^T/.test(c)).join(' ');
+      if (inter) {
+        g += `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="9" fill="#fff" stroke="#1d2733" stroke-width="4"/>`;
+        g += `<text x="${x - 24}" y="${y - 16}" text-anchor="end" class="nm-sub">單軌・地下鉄 轉乘</text>`;
+      } else g += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="4" fill="#fff" stroke="${LINE.meika.color}" stroke-width="4"/>`;
+      const nm = String(H.stName(id)).split('/');
+      const ty = y + 32, cx = inter ? x + 42 : x;
+      if (code) g += `<g transform="translate(${cx},${ty - 4})"><rect x="-17" y="-9" width="34" height="17" rx="3" fill="${LINE.meika.color}"/><text y="4" text-anchor="middle" class="nm-code">${esc(code)}</text></g>`;
+      nm.forEach((t, k) => { g += `<text x="${cx}" y="${ty + 22 + k * 17}" text-anchor="middle" class="nm-st${inter ? ' b' : ' s'}">${esc((k ? '/' : '') + t)}</text>`; });
+      let by = ty + 30 + nm.length * 17;
+      if (railAt(id) && !inter) { g += tag(cx - 15, by); by += 20; }
+      const w = walkAt(id);
+      if (w) { const o = w.a === id ? w.b : w.a; g += `<text x="${cx}" y="${by + 4}" text-anchor="middle" class="nm-walk">⋯ ${esc(H.stName(o))}</text>`; }
+    });
+    const card = text('div', 'mb-card');
+    const fig = h('figure', { class: 'mb-net' });
+    fig.innerHTML = `<svg viewBox="0 0 ${W + off} ${Ht + 40}" role="img" aria-label="光瀨市交通局路線圖">${g}</svg>`;
+    card.append(h('h2', null, text('span', 'en', 'Network map'), '交通局路線圖'), fig,
+      h('div', { class: 'mb-note' }, h('span', { class: 'nm-key' }, '鉄道'), '＝可轉乘光瀨都市鉄道　⋯＝站外步行轉乘'));
+    return card;
   }
 
   /** 沿革年表。 */
@@ -140,7 +226,8 @@
       ['2018.03', '因經營不善全線停運', 0],
       ['2018—2026', '停運期間（設施僅維持保養）', 0],
       ['2026.11', '光瀨市交通局接手營運', 1],
-      ['2026.12', '恢復營業運轉', 1]
+      ['2026.12', '單軌恢復營業運轉', 1],
+      ['2027.01', '地下鉄名花新中央線 天台～北倉間 開業（中央戸宮/光大前～北倉間由光瀨都市鉄道移管）', 1]
     ];
     const ul = text('ul', 'mb-hist');
     rows.forEach(([d, t, on]) => ul.append(h('li', { class: on ? 'on' : '' }, h('time', null, d), h('span', null, t))));
@@ -172,58 +259,67 @@
   }
 
   /* ───────── 運行情報 ───────── */
-  function tabStatus(H, M, el, go) {
+  function lineStatus(H, M, now) {
+    const anyToday = M.order.some(id => (H.departures(id) || []).some(e => M.svSet.has(e.sv)));
+    const running = (H.activeTrains(now) || []).some(a => M.svSet.has(a.sv) && M.ids.has(a.from));
+    const pre = M.key === 'meika' && !meikaOpen();
+    return h('div', { class: 'mb-status' + (anyToday ? '' : ' warn'), style: '--lc:' + LINE[M.key].color },
+      text('span', 'dot'),
+      h('div', null,
+        h('b', null, h('span', { class: 'lnm' }, LINE[M.key].zh), !anyToday ? '本日無運行' : pre ? '試運轉中（2027.1.1 開業）' : running ? '正常運行' : '目前沒有運行中的列車'),
+        text('div', 'sub', pre ? '開業前的試運轉列車，不載客。' : anyToday ? '沒有誤點或停駛的資訊。' : '快照裡還沒有這條路線的班次資料。')));
+  }
+  function tabStatus(H, M0, el, go) {
     const now = H.nowSec();
-    if (go) { el.append(heroCard(H, M)); el.append(quickIndex(go)); }
+    const LS = [NET.mono, NET.meika];
+    if (go) { el.append(heroCard(H)); }
     const card = text('div', 'mb-card');
-    const active = (H.activeTrains(now) || []).filter(a => a.sv.isLRT);
-    const stDeps = M.order.map(id => {
-      const ev = (H.departures(id) || []).filter(e => e.sv.isLRT && e.t >= now).sort((a, b) => a.t - b.t);
-      return { id: id, next: ev.slice(0, 2) };
-    });
-    const running = active.length > 0;
-    const anyToday = M.order.some(id => (H.departures(id) || []).some(e => e.sv.isLRT));
-    card.append(
-      text('div', 'mb-status' + (anyToday ? '' : ' warn'),
-        text('span', 'dot'),
-        h('div', null,
-          h('b', null, !anyToday ? '本日無運行' : running ? '正常運行' : '目前沒有運行中的列車'),
-          text('div', 'sub', anyToday ? '沒有誤點或停駛的資訊。' : '快照裡還沒有單軌的班次資料。'))),
-      h('div', { class: 'mb-now', style: 'margin-top:10px' }, hm(now)));
+    card.append(h('h2', null, text('span', 'en', 'Service status'), '運行情報'), ...LS.map(M => lineStatus(H, M, now)), h('div', { class: 'mb-now', style: 'margin-top:10px' }, hm(now)));
     el.append(card);
+    if (go) { el.append(netMap(H)); el.append(quickIndex(go)); }
 
     const c2 = text('div', 'mb-card');
     c2.append(h('h2', null, text('span', 'en', 'Trains in service'), '運行中的列車'));
-    if (!active.length) c2.append(text('div', 'mb-empty', '目前沒有運行中的單軌列車。'));
+    const active = [];
+    LS.forEach(M => (H.activeTrains(now) || []).forEach(a => { if (M.svSet.has(a.sv) && M.ids.has(a.from) && (a.dwelling || M.ids.has(a.to))) active.push([M, a]); }));
+    if (!active.length) c2.append(text('div', 'mb-empty', '目前沒有運行中的列車。'));
     else {
-      const rows = active.sort((a, b) => a.arr - b.arr).slice(0, 20).map(a => h('tr', null,
+      const rows = active.sort((x, y) => x[1].arr - y[1].arr).slice(0, 24).map(([M, a]) => h('tr', null,
+        h('td', null, h('span', { class: 'mb-lchip', style: '--lc:' + LINE[M.key].color }, M.key === 'mono' ? '單軌' : '名花')),
         h('td', null, '開往 ' + H.destOf(a.sv, a.i)),
         h('td', null, a.dwelling ? H.stName(a.from) + ' 停車中' : H.stName(a.from) + ' → ' + H.stName(a.to)),
         h('td', { class: 'num' }, hm(a.arr))));
       c2.append(text('div', 'mb-scroll', h('table', { class: 'mb-tb' },
-        h('thead', null, h('tr', null, h('th', null, '終點站'), h('th', null, '現在位置'), h('th', null, '下站到達'))),
+        h('thead', null, h('tr', null, h('th', null, '路線'), h('th', null, '終點站'), h('th', null, '現在位置'), h('th', null, '下站到達'))),
         h('tbody', null, ...rows))));
     }
     el.append(c2);
 
-    const c3 = text('div', 'mb-card');
-    c3.append(h('h2', null, text('span', 'en', 'Next departures'), '各站的下一班發車'));
-    const rows = stDeps.map(x => h('tr', null,
-      h('td', null, H.stName(x.id)),
-      h('td', { class: 'num' }, x.next[0] ? hm(x.next[0].t) : '—'),
-      h('td', null, x.next[0] ? '開往 ' + H.destOf(x.next[0].sv, x.next[0].i) : ''),
-      h('td', { class: 'num' }, x.next[1] ? hm(x.next[1].t) : '')));
-    c3.append(text('div', 'mb-scroll', h('table', { class: 'mb-tb' },
-      h('thead', null, h('tr', null, h('th', null, '車站'), h('th', null, '下一班'), h('th', null, '終點站'), h('th', null, '再下一班'))),
-      h('tbody', null, ...rows))));
-    el.append(c3);
+    LS.forEach(M => {
+      const c3 = text('div', 'mb-card');
+      c3.append(h('h2', null, text('span', 'en', 'Next departures'), LINE[M.key].zh + '　各站的下一班發車'));
+      const rows = M.order.map(id => {
+        const next = (H.departures(id) || []).filter(e => M.svSet.has(e.sv) && e.t >= now && e.sv.stops[e.i + 1]).sort((a, b) => a.t - b.t).slice(0, 2);
+        return h('tr', null,
+          h('td', null, H.stName(id)),
+          h('td', { class: 'num' }, next[0] ? hm(next[0].t) : '—'),
+          h('td', null, next[0] ? '開往 ' + H.destOf(next[0].sv, next[0].i) : ''),
+          h('td', { class: 'num' }, next[1] ? hm(next[1].t) : ''));
+      });
+      c3.append(text('div', 'mb-scroll', h('table', { class: 'mb-tb' },
+        h('thead', null, h('tr', null, h('th', null, '車站'), h('th', null, '下一班'), h('th', null, '終點站'), h('th', null, '再下一班'))),
+        h('tbody', null, ...rows))));
+      el.append(c3);
+    });
   }
 
   /* ───────── 時刻表 ───────── */
-  function tabTimetable(H, M, el) {
+  function tabTimetable(H, M0, el) {
+    const M = NET[NET.cur];
     const card = text('div', 'mb-card');
     card.append(h('h2', null, text('span', 'en', 'Timetable'), '時刻表'),
-      text('p', 'lead', '選擇車站與方向，顯示該站一整天的發車時刻。紅色＝當日最終班車。'));
+      lineSwitch(() => { el.replaceChildren(); tabTimetable(H, null, el); }),
+      text('p', 'lead', '選擇車站與方向，顯示該站一整天的發車時刻。紅色＝當日最終班車。' + (M.key === 'meika' ? '名花新中央線的列車在北倉間直通光瀨都市鉄道白藏山線。' : '')));
     const stSel = h('select', null, ...M.order.map(id => h('option', { value: id }, H.stName(id))));
     const dirWrap = text('div', 'mb-seg');
     let dir = 0;
@@ -240,7 +336,7 @@
       const idx = M.order.indexOf(id);
       const wantIdx = M.order.indexOf(want);
       const evs = (H.departures(id) || []).filter(e => {
-        if (!e.sv.isLRT) return false;
+        if (!M.svSet.has(e.sv)) return false;
         const stops = e.sv.stops;
         const nxt = stops[e.i + 1];
         if (!nxt) return false;
@@ -249,7 +345,7 @@
         return (b > a) === (wantIdx > idx || idx < 0);
       }).sort((a, b) => a.t - b.t);
       body.replaceChildren();
-      if (!evs.length) { body.append(text('div', 'mb-empty', '這個方向沒有發車（可能是終點站，或快照裡還沒有單軌班次）。')); return; }
+      if (!evs.length) { body.append(text('div', 'mb-empty', '這個方向沒有發車（可能是終點站，或快照裡還沒有這條路線的班次）。')); return; }
       const lastT = evs[evs.length - 1].t;
       const byHour = new Map();
       evs.forEach(e => { const hh = Math.floor((e.t % DAY) / 3600); if (!byHour.has(hh)) byHour.set(hh, []); byHour.get(hh).push(e); });
@@ -287,7 +383,22 @@
         h('tr', null, h('td', null, '光瀨都市鉄道的優惠票券'), h('td', { class: 'num' }, '—'),
           h('td', null, '一日券・三日券・五日券・七日券・地區周遊券全部都含單軌無限搭乘（不需加價）'))))));
     card.append(text('div', 'mb-note', '鉄道與單軌轉乘時，在鉄道的分區票價上加計單軌的 ¥' + FLAT.toLocaleString() + '。持有優惠票券的旅客不需加計。'));
+    card.prepend(h('h3', { class: 'mb-h3', style: '--lc:' + LINE.mono.color }, h('span', { class: 'mb-lchip' }, '單軌'), LINE.mono.full));
     el.append(card);
+    el.append(fareMeika(H));
+  }
+  function fareMeika(H) {
+    const ME = NET.meika;
+    const card = text('div', 'mb-card');
+    card.append(h('h3', { class: 'mb-h3', style: '--lc:' + LINE.meika.color }, h('span', { class: 'mb-lchip' }, '名花'), LINE.meika.full),
+      text('p', 'lead', '名花新中央線與光瀨都市鉄道直通運轉，票價依光瀨都市鉄道的分區票價規則計算。搭到鉄道各站時連續計算，不在北倉間重新起算。'));
+    const ids = ME.order;
+    const yen = (a, b) => { if (a === b) return null; try { const f = H.fare(a, b); return f && f.yen != null ? f.yen : null; } catch (e) { return null; } };
+    const head = h('tr', null, h('th', null, ''), ...ids.map(id => h('th', { class: 'num' }, H.stName(id))));
+    const rows = ids.map(a => h('tr', null, h('th', null, H.stName(a)), ...ids.map(b => { const y = yen(a, b); return h('td', { class: 'num' + (a === b ? ' self' : '') }, y == null ? '—' : '¥' + y.toLocaleString()); })));
+    card.append(text('div', 'mb-scroll', h('table', { class: 'mb-tb mb-fare-mx' }, h('thead', null, head), h('tbody', null, ...rows))));
+    card.append(text('div', 'mb-note', '成人普通票價。兒童半價、HIKACARD 與現金同價。光瀨都市鉄道的一日券等優惠票券也可以搭乘名花新中央線。在多見瀬轉乘單軌時，另加單軌的均一票價。'));
+    return card;
   }
 
   /* ───────── 駅案內 ───────── */
@@ -315,18 +426,21 @@
     return box;
   }
 
-  function tabStations(H, M, el) {
+  function tabStations(H, M0, el) {
+    const M = NET[NET.cur];
     const CFG = (root.HK && root.HK.CFG) || root.HK_CONFIG || {};
-    const info = CFG.monoStationInfo || {};
+    const info = Object.assign({}, CFG.monoStationInfo || {}, CFG.meikaStationInfo || {});
     const infoOf = zh => info[zh] || info[Object.keys(info).find(k => normSt(k) === normSt(zh))] || null;
-    const future = (CFG.monoFuture || []).filter(zh => !M.order.some(id => normSt(H.stName(id)) === normSt(zh)));
+    const future = (M.key === 'mono' ? CFG.monoFuture || [] : []).filter(zh => !M.order.some(id => normSt(H.stName(id)) === normSt(zh)));
     const total = M.order.length + future.length;
     const card = text('div', 'mb-card');
+    el.append(netMap(H));
     card.append(h('h2', null, text('span', 'en', 'Route map & stations'), '路線圖・車站介紹'),
+      lineSwitch(() => { el.replaceChildren(); tabStations(H, null, el); }),
       text('p', 'lead', M.lineName + '　' + (M.order.length ? H.stName(M.order[0]) + '　〜　' + H.stName(M.order[M.order.length - 1]) : '') + '　營業中 ' + M.order.length + ' 站' + (future.length ? '（延伸區間 ' + future.length + ' 站建設中，全線 ' + total + ' 站）' : '')),
-      text('p', 'mb-note', '每一站都有自己的站點標誌，取材自站名或車站周邊的地標，在月台與站名標上都看得到。'));
+      M.key === 'mono' ? text('p', 'mb-note', '每一站都有自己的站點標誌，取材自站名或車站周邊的地標，在月台與站名標上都看得到。') : '');
     const xfAll = transferList(H, M);
-    const ul = text('ul', 'mb-line mb-line2');
+    const ul = text('ul', 'mb-line mb-line2' + (M.key === 'meika' ? ' meika' : ''));
     M.order.forEach(id => {
       const st = H.stById[id];
       const zh = st ? st.zh : id;
@@ -336,9 +450,9 @@
       const li = h('li', { class: xf.length ? 'xfer' : '' },
         text('span', 'pin'),
         h('div', { class: 'mb-st' },
-          logo(zh),
+          M.key === 'mono' ? logo(zh) : h('span', { class: 'mb-tcode' }, ...(codes.filter(c => /^T/.test(c)).map(c => h('b', null, h('i', null, 'T'), c.slice(1))))),
           h('div', { class: 'mb-st-body' },
-            h('span', { class: 'nm' }, codes.length ? h('span', { class: 'mb-code' }, H.codeText(id)) : null, zh),
+            h('span', { class: 'nm' }, codes.length && M.key === 'mono' ? h('span', { class: 'mb-code' }, H.codeText(id)) : null, zh),
             st && st.en ? text('span', 'en', st.en) : null,
             xf.length ? text('div', 'sub', '轉乘：' + xf.map(transferText).join('、')) : null,
             inf && inf.text ? text('p', 'mb-st-txt', inf.text) : null,
@@ -350,11 +464,11 @@
       text('span', 'pin'),
       h('div', { class: 'mb-st' }, logo(zh, 'future'),
         h('div', { class: 'mb-st-body' }, h('span', { class: 'nm' }, zh), text('div', 'sub', '延伸區間・建設中'))))));
-    if (!M.order.length) card.append(text('div', 'mb-empty', '快照裡還沒有單軌路線。在遊戲（MTR）裡把路線類型設成「輕軌（LIGHT_RAIL）」並重新匯出快照後，這裡就會出現。'));
+    if (!M.order.length) card.append(text('div', 'mb-empty', M.key === 'meika' ? '快照裡還沒有名花新中央線的車站。' : '快照裡還沒有單軌路線。在遊戲（MTR）裡把路線類型設成「輕軌（LIGHT_RAIL）」並重新匯出快照後，這裡就會出現。'));
     else card.append(ul);
     if (xfAll.length) {
       const note = text('div', 'mb-note');
-      note.append(h('b', null, '與光瀨都市鉄道的轉乘'));
+      note.append(h('b', null, M.key === 'mono' ? '與光瀨都市鉄道・地下鉄的轉乘' : '與光瀨都市鉄道・單軌的轉乘'));
       const xul = text('ul', 'mb-xfer');
       xfAll.forEach(t => xul.append(h('li', null,
         h('span', { class: 'nm' }, transferText(t)),
@@ -362,7 +476,8 @@
       note.append(xul);
       card.append(note);
     }
-    card.append(photoBand('river', '河岸上空的軌道梁。冬天的傍晚，兩條軌道梁一起倒映在河面上。'));
+    if (M.key === 'mono') card.append(photoBand('river', '河岸上空的軌道梁。冬天的傍晚，兩條軌道梁一起倒映在河面上。'));
+    else card.append(h('figure', { class: 'mb-photo' }, h('img', { src: 'assets/img/kotsu/tendai-03.webp', alt: '天台站的潛盾隧道月台', loading: 'lazy' }), h('figcaption', null, '天台站的月台。潛盾隧道的弧形牆面，全線設有月台門。')));
     el.append(card);
   }
 
@@ -458,7 +573,27 @@
         h('figure', { class: 'mb-shot' }, img('sunset'), h('figcaption', null, '從正下方看懸垂式單軌：車體吊在軌道梁下。')),
         h('figure', { class: 'mb-shot' }, img('platform'), h('figcaption', null, '月台上的先頭部與發車案內。')),
         h('figure', { class: 'mb-shot' }, img('street'), h('figcaption', null, '十字路口上空的軌道梁。'))));
+    card.prepend(h('h3', { class: 'mb-h3', style: '--lc:' + LINE.mono.color }, h('span', { class: 'mb-lchip' }, '單軌'), LINE.mono.full));
     el.append(card);
+    const kimg = (f, alt) => h('img', { src: 'assets/img/kotsu/' + f, alt: alt, loading: 'lazy' });
+    const c2 = text('div', 'mb-card');
+    c2.append(h('h3', { class: 'mb-h3', style: '--lc:' + LINE.meika.color }, h('span', { class: 'mb-lchip' }, '名花'), LINE.meika.full),
+      h('h2', null, text('span', 'en', 'Series 3000'), '3000 形'),
+      text('p', 'lead', '名花新中央線的新型車輛。深灰色的車頭配上交通局的白色標誌，全自動無人運轉，與光瀨都市鉄道白藏山線直通。'),
+      h('figure', { class: 'mb-shot big' }, kimg('3000-01.webp', '3000 形的先頭部'), h('figcaption', null, '3000 形的先頭部。車頭是交通局的白色標誌。')),
+      h('table', { class: 'mb-tb', style: 'margin-top:14px' },
+        h('tbody', null,
+          row('形式', '3000 形'),
+          row('製造', '阿爾斯通（Alstom）'),
+          row('編組', '4 輛（可 2 組連結成 8 輛運轉）'),
+          row('運轉方式', '全自動無人運轉（ATO）'),
+          row('營運區間', '天台～北倉間（直通 光瀨都市鉄道 白藏山線 天鳥崎中央）'),
+          row('登場年', '2026 年'),
+          row('車內', '藍色座椅、寬車門、低地板'))),
+      h('div', { class: 'mb-shots' },
+        h('figure', { class: 'mb-shot' }, kimg('3000-02.webp', '並排停靠的 3000 形'), h('figcaption', null, '開業前借給光瀨都市鉄道，在白藏山線累積營運資料。')),
+        h('figure', { class: 'mb-shot' }, kimg('3000-03.webp', '3000 形的車門'), h('figcaption', null, '車門上方的「乘降注意 MIND THE GAP」標示。'))));
+    el.append(c2);
   }
 
   /* ───────── HIKACARD ───────── */
@@ -506,7 +641,7 @@
     let H, M;
     try {
       H = await HK.load();
-      M = monoOf(H);
+      M = monoOf(H); NET.mono = M; NET.meika = meikaOf(H);
     } catch (e) {
       host.replaceChildren(h('div', { class: 'mb-card' }, h('h2', null, '資料暫時無法顯示'), h('p', null, '載入快照時發生問題，請稍後再試。')));
       return;
@@ -533,7 +668,7 @@
         panels.forEach((q, k) => { q.hidden = k !== t.id; });
       }
       if (push && location.hash !== '#' + t.id) history.replaceState(null, '', '#' + t.id);
-      document.title = t.zh + '｜光瀨市交通局 Hikarise Monorail';
+      document.title = t.zh + '｜光瀨市交通局';
     }
     root.addEventListener('hashchange', () => select((location.hash || '').slice(1) || 'status', false));
     select((location.hash || '').slice(1) || 'status', false);
