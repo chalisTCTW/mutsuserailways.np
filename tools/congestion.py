@@ -117,38 +117,58 @@ pl = norm({9: 8, 10: 16, 11: 16, 12: 12, 13: 12, 14: 12, 15: 10, 16: 8, 17: 6})
 plr = norm({12: 5, 13: 8, 14: 10, 15: 14, 16: 18, 17: 18, 18: 14, 19: 8, 20: 5})
 def prof(i, j, h): return (pl.get(h, 0), plr.get(h, 0)) if RS[j].get('leisure') else (po.get(h, 0), pr.get(h, 0))
 
-load = collections.defaultdict(float)
-for hh in range(5, 24):
-    for mode, G in (('C', GC), ('E', GE)):
-        for o in stations:
-            dist, prev = dij(G, o, hh); flow = collections.defaultdict(float)
-            for dst in stations:
-                if dst == o or dst not in prev: continue
-                q = TT.get((o, dst), 0) * prof(o, dst, hh)[0] + TT.get((dst, o), 0) * prof(dst, o, hh)[1]
-                e = ES.get((o, dst), ES.get((dst, o), 0))
-                q *= e if mode == 'E' else (1 - e)
-                if q <= 0: continue
-                n = dst
-                while n != o:
-                    p, cl = prev[n]; flow[(p, n, cl)] += q; n = p
-            for (p, n, cl), q in flow.items():
-                L = edges[cl].get((p, n, hh)) or []
-                if not L: continue
-                ctot = sum(trains[l[0]]['cap'] for l in L)
-                for ti, i, j, m in L:
-                    sh = q * trains[ti]['cap'] / ctot
-                    for s in range(i, j): load[(ti, s)] += sh
+def assign(G_of):
+    load = collections.defaultdict(float)
+    for hh in range(5, 24):
+        for mode, G in (('C', G_of['C']), ('E', G_of['E'])):
+            for o in stations:
+                dist, prev = dij(G, o, hh); flow = collections.defaultdict(float)
+                for dst in stations:
+                    if dst == o or dst not in prev: continue
+                    q = TT.get((o, dst), 0) * prof(o, dst, hh)[0] + TT.get((dst, o), 0) * prof(dst, o, hh)[1]
+                    e = ES.get((o, dst), ES.get((dst, o), 0))
+                    q *= e if mode == 'E' else (1 - e)
+                    if q <= 0: continue
+                    n = dst
+                    while n != o:
+                        p, cl = prev[n]; flow[(p, n, cl)] += q; n = p
+                for (p, n, cl), q in flow.items():
+                    L = edges[cl].get((p, n, hh)) or []
+                    if not L: continue
+                    ctot = sum(trains[l[0]]['cap'] for l in L)
+                    for ti, i, j, m in L:
+                        sh = q * trains[ti]['cap'] / ctot
+                        for s in range(i, j): load[(ti, s)] += sh
+    return load
+
+def crowd_graph(classes, load):
+    G = {h: collections.defaultdict(list) for h in range(24)}
+    for c in classes:
+        for (a, x, h), L in edges[c].items():
+            m = sorted(l[3] for l in L)[len(L) // 2]
+            cr = sum(max(load.get((ti, s), 0) / trains[ti]['cap'] for s in range(i, j)) for ti, i, j, _ in L) / len(L)
+            G[h][a].append((x, (m + 3 + min(30, 30 / len(L))) + m * CROWD * max(0.0, cr - 0.9) ** 2, c))
+    return G
+
+CROWD = 2.0
+load = assign({'C': GC, 'E': GE})
+for it in range(1, 6):
+    nl = assign({'C': crowd_graph('C', load), 'E': crowd_graph('CE', load)})
+    w = 1 / (it + 1)
+    load = collections.defaultdict(float, {k: load.get(k, 0) * (1 - w) + nl.get(k, 0) * w for k in set(load) | set(nl)})
 
 pk = sorted(q / trains[ti]['cap'] * 100 for (ti, s), q in load.items()
             if not isE(trains[ti]['route']) and 7 <= trains[ti]['ev'][s][2] // 3600000 < 9)
-scale = 114 / pk[int(len(pk) * 0.95)] if pk else 1.0
+core = sorted(q / trains[ti]['cap'] * 100 for (ti, s), q in load.items()
+              if not isE(trains[ti]['route']) and trains[ti]['ev'][s + 1][0] == rid.get('calibStation', 'みつせ') and trains[ti]['ev'][s][2] // 3600000 == 8)
+scale = rid.get('calibPeak', 110) / core[len(core) // 2] if core else 1.0
 
 stIds = sorted({sidOf[n] for n in stations}); sIdx = {x: i for i, x in enumerate(stIds)}
 runs = {}; acc = collections.defaultdict(lambda: [[0.0, 0] for _ in range(24)])
 for ti, tr in enumerate(trains):
     ev = tr['ev']; pcts = []
     for s in range(len(ev) - 1):
-        v = round(load.get((ti, s), 0) / tr['cap'] * 100 * scale); pcts.append(v)
+        v = min(rid.get('maxShow', 250), round(load.get((ti, s), 0) / tr['cap'] * 100 * scale)); pcts.append(v)
         a_ = acc[f"{tr['rid']}|{sIdx[sidOf[ev[s][0]]]}|{sIdx[sidOf[ev[s + 1][0]]]}"][ev[s][2] // 3600000]; a_[0] += v; a_[1] += 1
     runs[tr['key']] = [[sIdx[sidOf[e[0]]] for e in ev], pcts]
 avg = {k: [round(x[0] / x[1]) if x[1] else -1 for x in v] for k, v in acc.items()}
@@ -156,3 +176,11 @@ out = {'v': 1, 'gen': datetime.datetime.now().isoformat(timespec='seconds'), 'sn
        'st': stIds, 'ex': sorted({tr['rid'] for tr in trains if isE(tr['route'])}), 'runs': runs, 'avg': avg}
 json.dump(out, open(os.path.join(ROOT, 'data/congestion.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('runs', len(runs), 'scale', round(scale, 3))
+if os.environ.get('CGDEBUG'):
+    n = len(pk); print('peak raw p25 %.0f p50 %.0f p75 %.0f p90 %.0f p95 %.0f' % (pk[n // 4], pk[n // 2], pk[3 * n // 4], pk[int(n * .9)], pk[int(n * .95)]))
+    by = collections.defaultdict(list)
+    for (ti, s_), q in load.items():
+        tr = trains[ti]; h_ = tr['ev'][s_][2] // 3600000
+        if 7 <= h_ < 9: by[tr['route']].append((q / tr['cap'] * 100, tr['ev'][s_][0], tr['ev'][s_ + 1][0]))
+    for r_, L in sorted(by.items(), key=lambda kv: -max(x[0] for x in kv[1])):
+        L.sort(reverse=True); print('%-20s max %4.0f%% %s→%s  avg %3.0f%%' % (r_[:20], L[0][0], L[0][1], L[0][2], sum(x[0] for x in L) / len(L)))
