@@ -929,3 +929,13 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .arback { margin: 6px 0 4px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--g1); font-size: 13px; font-weight: 700; cursor: pointer; }
 .arback:hover { background: var(--g4, #eef6f2); }
 @media (max-width: 520px) { .argrid { grid-template-columns: 1fr 1fr; gap: 10px; } .arcard { border-radius: 12px; } .arcard .artx { left: 10px; right: 10px; bottom: 9px; } .arcard .artx strong { font-size: 16px; } .arcard .artx small { font-size: 10.5px; } }
+
+/* 2.31.0：他社（光瀨市交通局）路線以虛線表示 */
+.rmap .e-line.dashed { stroke-dasharray: 9 6; stroke-linecap: butt; }
+.rc.dashed { background-image: repeating-linear-gradient(90deg, transparent 0 5px, #fff 5px 8px) !important; background-blend-mode: normal; }
+.rmap .st-badge { fill: #fff; stroke-width: 2.6; }
+.rmap .st-badge-l { font: 700 5.4px var(--font); fill: #fff; }
+.rmap .st-badge-n { font: 900 8.6px var(--font); fill: #1d2a26; }
+.rmap .st-pill { stroke: #fff; stroke-width: 1.4; }
+.rmap .st-pill-t { font: 800 9px var(--font); fill: #fff; letter-spacing: .2px; }
+.rmap .st.sel .st-badge { fill: #f2c200; }

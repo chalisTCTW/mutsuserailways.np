@@ -154,7 +154,8 @@
       const horiz = Math.abs(uy) < 0.414 * Math.abs(ux);
       return (horiz ? ux > 0 : uy > 0) ? gs : gs.reverse();
     });
-    return (L._lm = { LINES, byId, edgeLines, edgeGroups, orient, groups: G, eIdx });
+    const dashEdge = L.paths.map(p => LINES.some(l => l.dashed && codeLines(p.a).s.has(l.id) && codeLines(p.b).s.has(l.id)));   // 2.31.0：兩端都是虛線路線的車站才畫虛線
+    return (L._lm = { LINES, byId, edgeLines, edgeGroups, orient, groups: G, eIdx, dashEdge });
   }
   function offPts(pts, d) {
     if (!d) return pts;
@@ -214,7 +215,7 @@
         gs.forEach((g, k) => {
           const d = roundPath(offPts(pts, (k - (n - 1) / 2) * GAP), CR), w = g.lrt ? 2.4 : SW;
           if (g.light) gSCase.append(s('path', { d, class: 'strip-case', style: `stroke-width:${w + 1.8}px` }));
-          const el = s('path', { d, class: 'e-line strip', style: `--lc:${g.color};--lw:${w}px` }); gEdge.append(el); lines.push(el);
+          const el = s('path', { d, class: 'e-line strip' + (LMD.dashEdge[i] && g.home && LMD.byId[g.home] && LMD.byId[g.home].dashed ? ' dashed' : ''), style: `--lc:${g.color};--lw:${w}px` }); gEdge.append(el); lines.push(el);
           if (g.home && LMD.byId[g.home] && LMD.byId[g.home].hollow) { const inn = s('path', { d, class: 'e-hollow', style: `stroke-width:${(w * 0.45).toFixed(1)}px` }); gEdge.append(inn); lines.push(inn); }
         });
       } else {
@@ -223,7 +224,7 @@
         casing = s('path', { d: roundPath(pts, CR), class: 'e-casing' + (lrt ? ' lrt' : ''), style: n > 1 ? `stroke-width:${n * 5.6 + 5}px` : null }); gCase.append(casing);
         ls.forEach((lid, k) => {
           const ln = lid ? LMD.byId[lid] : null, d = roundPath(offPts(pts, (k - (n - 1) / 2) * 5.6), CR);
-          const el = s('path', { d, class: 'e-line' + (lrt ? ' lrt' : ''), style: ln && !lrt ? `--lc:${ln.color};--lw:${w}px` : null }); gEdge.append(el); lines.push(el);
+          const el = s('path', { d, class: 'e-line' + (lrt ? ' lrt' : '') + (ln && ln.dashed && !lrt && LMD.dashEdge[i] ? ' dashed' : ''), style: ln && !lrt ? `--lc:${ln.color};--lw:${w}px` : null }); gEdge.append(el); lines.push(el);
           if (ln && ln.hollow && !lrt) { const inn = s('path', { d, class: 'e-hollow', style: `stroke-width:${(w * 0.45).toFixed(1)}px` }); gEdge.append(inn); lines.push(inn); }
         });
       }
@@ -382,15 +383,38 @@
       if (!L.pos.get(st.id)) return;
       const q = L.pos.get(st.id), multi = linesAt.get(st.id).size > 1, lp = labelPos.get(st.id);
       const g = s('g', { class: 'st' + (multi ? ' xfer' : ''), 'data-id': st.id, tabindex: opts.interactive ? '0' : null, role: opts.interactive ? 'button' : null, 'aria-label': opts.interactive ? st.zh : null });
-      const cp = caps.get(st.id);
-      if (cp && cp.runs.length) cp.runs.forEach(r => g.append(s('rect', { x: (-r.len / 2).toFixed(1), y: -3.9, width: r.len.toFixed(1), height: 7.8, rx: 3.9, class: 'st-cap', transform: `translate(${r.cx.toFixed(1)} ${r.cy.toFixed(1)}) rotate(${r.ang.toFixed(1)})` })));
+      const cp = caps.get(st.id), codes = H.codes(st.id), CCOL = (HK.CFG && HK.CFG.codeColors) || {}, pfx = c => String(c).replace(/\d+[A-Z]?$/, '');
+      const dashP = new Set((LMD.LINES || []).filter(l => l.dashed).flatMap(l => l.prefixes || []));
+      const tOnly = codes.length > 0 && codes.every(c => dashP.has(pfx(c))), useBadge = tOnly && !(cp && cp.runs.length);
+      const ccol = c => CCOL[pfx(c)] || '#6b7280';
+      if (useBadge) {   // 2.31.0：名花新中央線（他社）車站＝圓角方形編號標誌
+        codes.forEach((c, k) => {
+          const bx = q.x + (k - (codes.length - 1) / 2) * 20, col = ccol(c), n = String(c).slice(pfx(c).length);
+          g.append(s('rect', { x: bx - 9, y: q.y - 9, width: 18, height: 18, rx: 4, class: 'st-badge', style: `stroke:${col}` }));
+          g.append(s('rect', { x: bx - 7.6, y: q.y - 7.6, width: 15.2, height: 6.2, rx: 1.8, style: `fill:${col}` }));
+          g.append(s('text', { x: bx, y: q.y - 2.6, 'text-anchor': 'middle', class: 'st-badge-l' }, pfx(c)));
+          g.append(s('text', { x: bx, y: q.y + 6.6, 'text-anchor': 'middle', class: 'st-badge-n' }, n));
+        });
+      } else if (cp && cp.runs.length) cp.runs.forEach(r => g.append(s('rect', { x: (-r.len / 2).toFixed(1), y: -3.9, width: r.len.toFixed(1), height: 7.8, rx: 3.9, class: 'st-cap', transform: `translate(${r.cx.toFixed(1)} ${r.cy.toFixed(1)}) rotate(${r.ang.toFixed(1)})` })));
       else {
         if (multi) g.append(s('circle', { cx: q.x, cy: q.y, r: 11, class: 'st-ring' }));
         const hl = !multi && (LMD.LINES || []).find(l => l.hollow && H.codes(st.id).length && H.codes(st.id).every(c => (l.prefixes || []).includes(String(c).replace(/\d+[A-Z]?$/, ''))));
         g.append(s('circle', { cx: q.x, cy: q.y, r: multi ? 6.5 : (hl ? 6 : 8), class: 'st-dot' + (hl ? ' st-hollowline' : ''), style: hl ? `fill:${hl.color}` : null }));
       }
-      const label = s('text', { x: q.x + lp.dx, y: q.y + lp.dy, 'text-anchor': lp.a, class: 'st-name' + (MAJ.has(st.zh) ? ' major' : '') }, (H.codes(st.id).length ? [s('tspan', { class: 'st-code' }, H.codeText(st.id)), s('tspan', { dx: 4 }, st.zh)] : st.zh));
-      g.append(label);
+      const tx = q.x + lp.dx, ty = q.y + lp.dy, FSL = MAJ.has(st.zh) ? FS + 3 : FS, nmCls = 'st-name' + (MAJ.has(st.zh) ? ' major' : '');
+      if (!codes.length || useBadge) g.append(s('text', { x: tx, y: ty, 'text-anchor': lp.a, class: nmCls }, st.zh));
+      else {   // 2.31.0：車站編號改成路線色膠囊（名花新中央線單獨的站在種別模式也用方形）
+        const pw = codes.map(c => textW(c, 9) + 8), PW = pw.reduce((t, w) => t + w, 0) + (codes.length - 1) * 2, nw = textW(st.zh, FSL);
+        const px0 = lp.a === 'end' ? tx - nw - 4 - PW : lp.a === 'middle' ? tx - (PW + 4 + nw) / 2 : tx, my = ty - FSL * 0.36;
+        let px = px0;
+        codes.forEach((c, k) => {
+          const sq = tOnly;
+          g.append(s('rect', { x: px, y: my - 6.5, width: pw[k], height: 13, rx: sq ? 3 : 6.5, class: 'st-pill', style: `fill:${ccol(c)}` }));
+          g.append(s('text', { x: px + pw[k] / 2, y: my + 3.3, 'text-anchor': 'middle', class: 'st-pill-t' }, c));
+          px += pw[k] + 2;
+        });
+        g.append(s('text', { x: px0 + PW + 4, y: ty, 'text-anchor': 'start', class: nmCls }, st.zh));
+      }
       if (opts.interactive) {
         g.append(s('circle', { cx: q.x, cy: q.y, r: 16, class: 'st-hit' }));
         const fire = () => cbs.station.forEach(f => f(st));
@@ -595,7 +619,7 @@
     let ctl = null;
     function legend() {
       const LM = lineModel(H, L);
-      if (mode === 'A') leg.replaceChildren(...LM.LINES.filter((l, i) => LM.edgeLines.some(x => x.includes(l.id))).map(l => h('span', null, h('i', { class: 'rc', style: `background:${l.color}` }), l.zh)), h('span', null, '○ 車站'), h('span', null, '◎ 轉乘站'));
+      if (mode === 'A') leg.replaceChildren(...LM.LINES.filter((l, i) => LM.edgeLines.some(x => x.includes(l.id))).map(l => h('span', null, h('i', { class: 'rc' + (l.dashed ? ' dashed' : ''), style: `background:${l.color}` }), l.full || l.zh)), h('span', null, '○ 車站'), h('span', null, '◎ 轉乘站'));
       else leg.replaceChildren(...LM.groups.map(g => h('span', null, h('i', { class: 'rc' + (g.light ? ' light' : ''), style: `background:${g.color}` }), g.name)), h('span', null, '膠囊橫跨的線＝在這站停車，沒有被蓋到的線＝通過'));
     }
     function draw() {

@@ -5445,5 +5445,7 @@ window.HK_I18N_DICT = {
 "HR-新01系": ["HR-新01系", "HR-S01 Series"],
 "← 選擇地方": ["← エリアを選ぶ", "← Choose a region"],
 "搭電車就能到的光瀨都市圈景點。先選擇想去的地方，再查看景點、餐廳與車站介紹。": ["電車で行ける光瀬都市圏のスポットです。まず行きたいエリアを選んで、見どころ・グルメ・駅案内をご覧ください。", "Sights across the Hikarise area, all reachable by train. Choose a region first, then browse its sights, places to eat and stations."],
-"花川本線、上羽本線／快速たかだ": ["花川本線、上羽本線／快速たかだ", "Hanagawa Main Line, Kamihane Main Line / Rapid Takada"]
+"花川本線、上羽本線／快速たかだ": ["花川本線、上羽本線／快速たかだ", "Hanagawa Main Line, Kamihane Main Line / Rapid Takada"],
+"名花新中央線": ["名花新中央線", "Meika Shin-Chuo Line"],
+"光瀨市營地下鉄名花新中央線": ["光瀬市営地下鉄名花新中央線", "Hikarise Municipal Subway Meika Shin-Chuo Line"]
 };

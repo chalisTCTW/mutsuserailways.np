@@ -147,7 +147,7 @@ window.HK_CONFIG = {
   // 2.12.0：花川本線 東平倉以北（滝井川方面）從村下起編 HM01；村下同時是學園線 H51
   codeOverride: { '新勝守': ['S12', 'KB05'], '北倉間': ['KU03', 'T05'], '村下': ['HM01', 'H51'], '桂木': ['HM02'], '南滝井川': ['HM03'], '滝井川': ['HM04'], '御笠市': ['HM15'], '汐崎': ['S21'] },
   // 2.27.0：沒有車站編號、但屬於某條路線的車站（路線圖照這條路線上色）。
-  mapLineStations: { KB: ['汐崎', '上羽伊島', '子見', '榛川', 'ラベンダー', '衣川'] },
+  mapLineStations: { KB: ['汐崎', '上羽伊島', '子見', '榛川', 'ラベンダー', '衣川'], T: ['天台'] },
   // 2.16.0：路線圖的「路線」＝車站編號字首。名稱寫在線旁，顏色為路線色；MTS／HIK 這類特殊編號視為所在路線。
   mapLines: [
     { id: 'L', zh: '環狀線', prefixes: ['L'], color: '#57125e', key: '環状' },
@@ -155,7 +155,7 @@ window.HK_CONFIG = {
     { id: 'KU', zh: '倉浦市區線', prefixes: ['KU', 'KS'], color: '#00a6e0', key: '倉浦' },
     { id: 'H', zh: '花川本線', prefixes: ['H', 'HM'], color: '#429769', key: '花川' },
     { id: 'KAG', zh: '神楽線', prefixes: [], color: '#ff00b0', key: '神楽', operator: '天照神楽鉄道', weak: true },
-    { id: 'T', zh: '新中央線', prefixes: ['T'], color: '#c0198e', key: '新中央' },
+    { id: 'T', zh: '名花新中央線', full: '光瀨市營地下鉄名花新中央線', operator: '光瀨市交通局', prefixes: ['T'], color: '#c0198e', key: '新中央', dashed: true },   // 2.31.0：北倉間～天台 由光瀨都市鉄道解編，改為光瀨市交通局（虛線）
     { id: 'KB', zh: '上羽本線', prefixes: ['KB'], color: '#8cc63f', key: '上羽' },
     { id: 'M', zh: '松歲線', prefixes: ['M', 'M04A'], color: '#6b7280', key: '松歲' },
     { id: 'TK', zh: '高之川本線', prefixes: ['TK'], color: '#1d5fbf', key: '高之川', operator: '高之川鉄道', weak: true, hollow: true },
