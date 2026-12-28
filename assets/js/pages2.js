@@ -306,43 +306,48 @@
     const p = H.shortestPath(sid, nextSt), nb = p && p.length > 1 ? p[1] : nextSt;
     return { key: 'nb|' + nb, label: null, nb };
   }
+  /** 2.35.0：方向名稱重複時（例：兩組都叫「東平倉　方面」）在後面補上第一個經過的車站。 */
+  HK.dirDedupe = function (H, list) {
+    const n = new Map(); list.forEach(g => n.set(g.label, (n.get(g.label) || 0) + 1));
+    list.forEach(g => { if (n.get(g.label) > 1 && g.nb) g.label = `${g.label}（${H.stName(g.nb)}經由）`; });
+  };
   /** 回傳 { el, stop }：el 是看板（每秒更新倒數），不用時呼叫 stop() 停止計時。 */
   function pidsBoard(H, sid, max) {
     max = max || 6;
     let dir = 'all', lastMin = -1, timer = null;
-    const dirs = h('div', { class: 'dirs pidsdirs', role: 'group', 'aria-label': '方向' });
-    const list = h('div', { class: 'pids-list', 'aria-live': 'off' });
-    const clock = h('div', { class: 'pids-clock', 'aria-hidden': 'true' });
-    const st0 = H.stById[sid];
-    const title = h('div', { class: 'pids-st' }, h('span', { class: 'pids-lab' }, '発車案内'), h('strong', null, st0 ? H.codeBadges(st0.id) : null, st0 ? st0.zh : ''), st0 && st0.en ? h('small', null, st0.en) : null);
-    const el = h('div', { class: 'pids compact' }, h('div', { class: 'pids-head' }, title, clock), dirs, list);
+    const dirs = h('div', { class: 'dpb-dirs', role: 'group', 'aria-label': '方向' });
+    const list = h('div', { class: 'dpb-list', 'aria-live': 'off' });
+    const clock = h('div', { class: 'dpb-clock', 'aria-hidden': 'true' });
+    const title = h('div', { class: 'dpb-st' }, h('span', { class: 'dpb-lab' }, '発車案内'));
+    const el = h('div', { class: 'dpb' }, h('div', { class: 'dpb-head' }, title, clock), dirs, list);
     function tick(force) {
       const nowS = H.nowSec();
-      clock.textContent = `${pad(Math.floor(nowS / 3600))}:${pad(Math.floor(nowS % 3600 / 60))}:${pad(Math.floor(nowS % 60))}`;
+      clock.textContent = `${pad(Math.floor(nowS / 3600))}:${pad(Math.floor(nowS % 3600 / 60))} 現在`;
       const mn = Math.floor(nowS / 60); if (!force && mn === lastMin) return; lastMin = mn;
       const evs = (H.events.get(sid) || []).filter(e => e.t >= nowS).slice(0, 80);
       const groups = new Map();
       evs.forEach(e => { const k = dirKeyOf(H, sid, e); const gg = groups.get(k.key) || groups.set(k.key, { key: k.key, label: k.label, nb: k.nb, n: 0, dests: new Map() }).get(k.key); gg.n++; const dn = H.destOf(e.sv, e.i); gg.dests.set(dn, (gg.dests.get(dn) || 0) + 1); e._k = k.key; });
       const gl = [...groups.values()];
       gl.forEach(gg => { if (!gg.label) { let best = null; gg.dests.forEach((n, dn) => { if (!best || n > best[1]) best = [dn, n]; }); gg.label = `${best ? best[0] : H.stName(gg.nb)}　方面`; } });
+      HK.dirDedupe(H, gl);
       gl.sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'ja'));
       if (dir !== 'all' && !groups.has(dir)) dir = 'all';
       dirs.replaceChildren(...[['all', '全部方向'], ...gl.map(g => [g.key, g.label])].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(dir === k), onclick: () => { dir = k; lastMin = -1; tick(true); } }, l)));
       const shown = evs.filter(e => dir === 'all' || e._k === dir).slice(0, max);
-      if (!shown.length) { list.replaceChildren(h('div', { class: 'pids-empty' }, '這個車站沒有接下來的發車（可能是各路線的終點站，或已收車）。')); return; }
-      list.replaceChildren(h('div', { class: 'pids-row pids-hd' }, h('span', null, '時刻'), h('span', null, '種別'), h('span', null, '行先'), h('span', null, '路線・備註'), h('span', { class: 'r' }, '發車まで')),
-        ...shown.map((e, n) => {
-          const sv = e.sv, wait = Math.floor(e.t - nowS), m = Math.floor(wait / 60);
-          const stop = sv.stops[e.i], pf = stop && stop.platformName ? `${stop.platformName}番線` : '';
-          const ri = H.reserveLabel(sv);
-          const nx = wait < 60 ? 'まもなく' : m >= 60 ? `${Math.floor(m / 60)} 時間 ${m % 60} 分` : `${m} 分`;
-          return h('div', { class: 'pids-row' + (n === 0 ? ' first' : '') + (wait < 60 ? ' soon' : '') },
-            h('span', { class: 'tm' }, hm(e.t)),
-            h('span', { class: 'ty' }, typeMark(sv) ? h('b', { class: 'mk ' + sv.tcls }, typeMark(sv)) : null, typeTag(sv)),
-            h('span', { class: 'ds' }, `${H.destOf(sv, e.i)}`, h('small', null, ' 行')),
-            h('span', { class: 'rt' }, sv.routeName, H.gouOf(sv, e.base) ? h('small', { class: 'gou' }, ' ' + H.gouOf(sv, e.base)) : null, pf ? h('small', null, `　${pf}`) : null, ri ? h('small', { class: 'rs' }, `　${ri}`) : null),
-            h('span', { class: 'r wt' }, nx));
-        }));
+      if (!shown.length) { list.replaceChildren(h('div', { class: 'dpb-empty' }, '這個車站沒有接下來的發車（可能是各路線的終點站，或已收車）。')); return; }
+      list.replaceChildren(...shown.map(e => {
+        const sv = e.sv, wait = Math.floor(e.t - nowS), m = Math.floor(wait / 60);
+        const stop = sv.stops[e.i], gou = H.gouOf(sv, e.base);
+        const nx = wait < 120 ? 'まもなく' : m >= 60 ? `${Math.floor(m / 60)} 時間 ${m % 60} 分後` : `${m} 分後`;
+        return h('button', { type: 'button', class: 'dpr' + (wait < 120 ? ' soon' : ''), onclick: () => HK.trainSheet && HK.trainSheet(H, e) },
+          h('span', { class: 'dpr-t' }, h('b', null, hm(e.t)), h('small', null, nx)),
+          h('span', { class: 'dpr-m' },
+            h('span', { class: 'dpr-1' }, typeTag(sv), h('b', null, H.destOf(sv, e.i)), h('small', null, ' 行')),
+            h('span', { class: 'dpr-2' }, h('i', { style: `background:${sv.color || '#5d7d70'}` }), h('span', null, gou || sv.routeName)),
+            HK.congChip ? h('span', { class: 'dpr-3' }, HK.congChip(H, sv, e.base, e.i)) : null),
+          h('span', { class: 'dpr-p' }, stop && stop.platformName ? `${stop.platformName}番線` : null),
+          h('span', { class: 'dpr-c', 'aria-hidden': 'true' }, '›'));
+      }));
     }
     tick(true); timer = setInterval(() => { if (!el.isConnected) { clearInterval(timer); return; } tick(false); }, 1000);
     return { el, stop: () => clearInterval(timer) };

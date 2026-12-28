@@ -80,4 +80,45 @@
     return box;
   };
   HK.congReady = ready;
+
+  /* 2.35.0 列車詳細・發車案內用：整班車逐區間的推計（p[k]＝第 k 站→第 k+1 站，取不到為 null）。 */
+  HK.congSegs = function (H, sv, base) {
+    if (!data || !sv || sv.idx < 0) return null;
+    const stops = sv.stops, D = ((Math.round(base) % DAY) + DAY) % DAY;
+    const ids = stops.map(s => st.get(String(s.station)));
+    const run = data.runs[sv.depotId + '|' + D + '|' + sv.mid];
+    const p = [];
+    let k = run && ids[0] != null ? run[0].indexOf(ids[0]) : -1;
+    for (let i = 0; i < stops.length - 1; i++) {
+      let v = null;
+      if (run && k >= 0 && ids[i + 1] != null) {
+        const e = run[0].indexOf(ids[i + 1], k + 1);
+        if (e >= 0) { v = 0; for (let x = k; x < e; x++) v = Math.max(v, run[1][x]); k = e; }
+      }
+      if (v == null && ids[i] != null && ids[i + 1] != null) {
+        const a = data.avg[sv.mid + '|' + ids[i] + '|' + ids[i + 1]], hr = Math.floor((((base + stops[i].dep) % DAY) + DAY) % DAY / 3600);
+        if (a && a[hr] != null && a[hr] >= 0) v = a[hr];
+      }
+      p.push(v);
+    }
+    const ri = H.reserveInfo ? H.reserveInfo(sv) : null;
+    return { p, ex: data.ex.includes(String(sv.mid)) || !!sv.isHS, allRes: !!(ri && ri.mode === 'all') };
+  };
+  HK.congLv = (p, ex) => ex ? freeLv(p) : lvOf(p);
+  /** 從第 from 站之後最擠區間的標示（不可點的小膠囊）；資料還沒載入時先回傳空容器，載入後補上。 */
+  HK.congChip = function (H, sv, base, from, big) {
+    const box = HK.h('span', { class: 'cg-mini' + (big ? ' big' : '') });
+    const fill = () => {
+      const c = HK.congSegs(H, sv, base), ps = c ? c.p.slice(from).filter(v => v != null) : [];
+      if (!ps.length) { box.remove(); return null; }
+      const top = Math.max(...ps), lv = HK.congLv(top, c.ex);
+      box.className = 'cg-chip cg-mini ' + LV[lv][1] + (big ? ' big' : '');
+      if (c.ex && c.allRes) box.append(HK.h('span', null, seatTx(top)));
+      else box.append(figs(lv), HK.h('span', null, (c.ex ? '自由席 ' : '') + LV[lv][0]));
+      if (window.HK_I18N) window.HK_I18N.scan(box);
+      return { top, lv, c };
+    };
+    if (data) fill(); else ready.then(() => data ? fill() : box.remove());
+    return box;
+  };
 })();

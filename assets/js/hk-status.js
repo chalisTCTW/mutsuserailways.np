@@ -49,6 +49,7 @@
         }
       }
     }
+    window.HK_STATUS = { level, at, routes: at && j && j.service ? (j.service.routes || []) : null };   // 2.35.0：列車詳細的運行狀況
     bar.className = 'svcbar ' + level; bar.hidden = false;
     bar.replaceChildren();
     const wrap = el('div', 'wrap');

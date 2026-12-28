@@ -195,6 +195,7 @@
           g.label = `${best ? best[0] : H.stName(g.nb)}　方面`;
         }
       });
+      if (HKc.dirDedupe) HKc.dirDedupe(H, list);
       list.sort((a, b) => b.evs.length - a.evs.length || a.label.localeCompare(b.label, 'ja'));
       const dirs = h('div', { class: 'dirs', role: 'group', 'aria-label': '方向' }, [['all', '全部方向'], ...list.map(g => [g.key, g.label])].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(dirKey === k), onclick: () => { dirKey = k; draw(); } }, l)));
       out.append(dirs);
@@ -234,10 +235,11 @@
     if (!whole) { const a = Math.max(lo, nowH - 1), b = Math.min(hi, nowH + 3); if (a <= b) { lo = a; hi = b; } else { lo = Math.max(lo, hi - 4); } }
     const multi = new Set(g.evs.filter(e => !typeMark(e.sv)).map(e => e.sv.color)).size > 1;
     const body = h('tbody');
+    const nowS = H.nowSec(), nextE = g.evs.filter(e => e.t >= nowS).sort((a, b) => a.t - b.t)[0];
     for (let hr = lo; hr <= hi; hr++) {
       const es = (rows.get(hr) || []).sort((a, b) => a.t - b.t);
       body.append(h('tr', { class: hr === nowH ? 'now' : null }, h('th', { class: 'h', scope: 'row' }, String(hr)),
-        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('span', { class: 'dep', style: !m && multi && e.sv.color ? `box-shadow:inset 0 -3px 0 ${e.sv.color}` : null, title: `${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行` }, m ? h('b', { class: 'mk ' + e.sv.tcls, style: mkStyle(e.sv) }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null); }))));
+        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('button', { type: 'button', class: 'dep' + (e === nextE ? ' nx' : '') + (e.t < nowS ? ' gone' : ''), style: !m && multi && e.sv.color ? `box-shadow:inset 0 -3px 0 ${e.sv.color}` : null, title: `${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行`, onclick: () => HKc.trainSheet && HKc.trainSheet(H, e) }, m ? h('b', { class: 'mk ' + e.sv.tcls, style: mkStyle(e.sv) }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null, e === nextE ? h('i', { class: 'nxl' }, '次') : null); }))));
     }
     const dl = g.dests.size > 1 ? h('div', { class: 'tlegend' }, dests.map(dn => h('span', null, `${mark.get(dn)}＝${dn}行`))) : null;
     return h('div', { style: 'margin-bottom:18px' }, h('table', { class: 'ttable' }, h('thead', null, h('tr', null, h('th', { colspan: 2 }, g.label))), body), dl);
