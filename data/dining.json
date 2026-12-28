@@ -2184,7 +2184,7 @@
    "genreEn": "Cafe & light meals",
    "price": "2,800〜4,500円",
    "walk": "徒歩2分",
-   "address": "光瀨郡曲江町曲江1-2-1",
+   "address": "光瀨郡曲江街曲江1-2-1",
    "hours": "11:00〜15:00／17:30〜23:00（L.O. 22:30）",
    "closed": "毎週月曜",
    "dish": "ミュージカル気分のコース",
@@ -2193,7 +2193,7 @@
    "en": "A cafe-bar next to the theatre, busy with audiences discussing the show afterwards.",
    "nameEn": "Cafe & Bar Stage Door",
    "dishEn": "Musical-night course meal",
-   "addressEn": "1-2-1 Magarie, Magarie Town, Hikarise District"
+   "addressEn": "1-2-1 Magarie, Magarie Gai, Hikarise District"
   },
   {
    "id": "r102",
@@ -2205,7 +2205,7 @@
    "genreEn": "Set meals",
    "price": "800〜1,300円",
    "walk": "徒歩3分",
-   "address": "光瀨郡曲江町曲江2-1-3",
+   "address": "光瀨郡曲江街曲江2-1-3",
    "hours": "11:00〜15:00／17:00〜20:00",
    "closed": "毎週水曜",
    "dish": "煮魚定食",
@@ -2214,7 +2214,7 @@
    "en": "A local canteen with sweet-simmered fish and refills of rice and miso soup.",
    "nameEn": "Teishoku Magarie Shokudo",
    "dishEn": "Simmered fish set meal",
-   "addressEn": "2-1-3 Magarie, Magarie Town, Hikarise District"
+   "addressEn": "2-1-3 Magarie, Magarie Gai, Hikarise District"
   },
   {
    "id": "r103",
@@ -2268,7 +2268,7 @@
    "genreEn": "Soba",
    "price": "900〜1,600円",
    "walk": "徒歩3分",
-   "address": "光瀨郡曲江町尾羽1-3-2",
+   "address": "光瀨郡曲江街尾羽1-3-2",
    "hours": "11:00〜15:00",
    "closed": "毎週木曜",
    "dish": "鴨せいろ",
@@ -2277,7 +2277,7 @@
    "en": "A riverside soba shop that boils its noodles in spring water from the nearby hills.",
    "nameEn": "Soba Ohanegawa-an",
    "dishEn": "Duck dipping soba",
-   "addressEn": "1-3-2 Ohane, Magarie Town, Hikarise District"
+   "addressEn": "1-3-2 Ohane, Magarie Gai, Hikarise District"
   },
   {
    "id": "r106",
@@ -2289,7 +2289,7 @@
    "genreEn": "Japanese cuisine",
    "price": "2,800〜4,500円",
    "walk": "徒歩3分",
-   "address": "光瀨郡曲江町十万浦1-1-3",
+   "address": "光瀨郡曲江街十万浦1-1-3",
    "hours": "11:30〜14:30／17:30〜20:30",
    "closed": "毎週月曜",
    "dish": "里山の山菜と川魚の膳",
@@ -2298,7 +2298,7 @@
    "en": "Local cuisine of mountain greens and river fish from around Jumanmura, enjoyed in a quiet old house.",
    "nameEn": "Kyodo Ryori Jumanmura Satoyama",
    "dishEn": "Satoyama set of mountain greens and river fish",
-   "addressEn": "1-1-3 Jumanmura, Magarie Town, Hikarise District"
+   "addressEn": "1-1-3 Jumanmura, Magarie Gai, Hikarise District"
   },
   {
    "id": "r107",

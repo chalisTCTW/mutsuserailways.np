@@ -242,25 +242,25 @@
   {
    "id": "magarie",
    "region": "obagawa",
-   "zh": "曲江町",
-   "ja": "曲江町",
-   "en": "Magarie Town",
+   "zh": "曲江街",
+   "ja": "曲江街",
+   "en": "Magarie Gai",
    "full": {
-    "zh": "光瀨郡曲江町",
-    "ja": "光瀬郡曲江町",
-    "en": "Magarie Town, Hikarise District"
+    "zh": "光瀨郡曲江街",
+    "ja": "光瀬郡曲江街",
+    "en": "Magarie Gai, Hikarise District"
    }
   },
   {
    "id": "yukimura",
    "region": "obagawa",
-   "zh": "幸村",
-   "ja": "幸村",
-   "en": "Yukimura",
+   "zh": "幸村市",
+   "ja": "幸村市",
+   "en": "Yukimura City",
    "full": {
-    "zh": "光瀨郡幸村",
-    "ja": "光瀬郡幸村",
-    "en": "Yukimura, Hikarise District"
+    "zh": "光瀨郡幸村市",
+    "ja": "光瀬郡幸村市",
+    "en": "Yukimura City, Hikarise District"
    }
   },
   {
