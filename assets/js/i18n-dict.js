@@ -5604,5 +5604,13 @@ window.HK_I18N_DICT = {
 "早上出發、傍晚回程，在高之川待上一整天": ["朝出発・夕方に帰り、高之川で一日過ごせます", "Leave in the morning, return in the evening"],
 "特急みさこ 直達清音溫泉": ["特急みさこで清音温泉へ直通", "Ltd. Exp. Misako straight to Kiyone Onsen"],
 "速達種別，從新岩沢・新御笠直通上羽本線": ["速達タイプ。新岩沢・新御笠から上羽本線へ直通", "Rapid service from Shin-Iwasawa / Shin-Mikasa onto the Ueha Main Line"],
-"查詢班次 ": ["列車を検索 ", "Find trains "]
+"查詢班次 ": ["列車を検索 ", "Find trains "],
+"30000 形": ["30000形", "30000 Series"],
+"水音重工": ["水音重工", "Mizune Heavy Industries"],
+"停在栗田町站設有月台門的月台的30000形": ["ホームドアのある栗田町駅に停車中の30000形", "30000 Series at Kuritacho, a station with platform doors"],
+"栗田町站": ["栗田町駅", "Kuritacho Station"],
+"停在北倉間站的30000形": ["北倉間駅に停車中の30000形", "30000 Series at Kita-Kuramashi"],
+"北倉間站": ["北倉間駅", "Kita-Kuramashi Station"],
+"停在みつせ站的30000形": ["みつせ駅に停車中の30000形", "30000 Series at Mitsuse"],
+"みつせ站": ["みつせ駅", "Mitsuse Station"],
 };
