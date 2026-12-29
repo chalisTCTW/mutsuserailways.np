@@ -24,11 +24,14 @@
   const $$ = (sel, r) => [...(r || document).querySelectorAll(sel)];
 
   /* ───────── 資料載入 ───────── */
-  async function getJSON(url, optional) {
+  async function getJSON(url, optional, canon) {
     try {
       const r = await fetch(url, { cache: 'no-cache' });
       if (!r.ok) { if (optional) return null; throw new Error(url + ' ' + r.status); }
-      return await r.json();
+      if (!canon || !canon.length) return await r.json();
+      let t = await r.text();
+      canon.forEach(p => { if (p && p[0]) t = t.split(p[0]).join(p[1]); });
+      return JSON.parse(t);
     } catch (e) { if (optional) return null; throw e; }
   }
   /** 載入快照並建立索引；結果在同一頁內共用。 */
@@ -36,7 +39,7 @@
   function load() {
     if (_p) return _p;
     _p = (async () => {
-      const snap = await getJSON('data/snapshot.json');
+      const snap = await getJSON('data/snapshot.json', false, (root.HK_CONFIG || {}).gameNameCanon);
       const sv = (root.HK_CONFIG || {}).server;
       if (sv && snap && (snap.server || 'hikarise') !== sv) throw new Error('snapshot belongs to server ' + snap.server);
       const H = root.HK.build(snap);
