@@ -37,6 +37,8 @@
     if (_p) return _p;
     _p = (async () => {
       const snap = await getJSON('data/snapshot.json');
+      const sv = (root.HK_CONFIG || {}).server;
+      if (sv && snap && (snap.server || 'hikarise') !== sv) throw new Error('snapshot belongs to server ' + snap.server);
       const H = root.HK.build(snap);
       H.exportedAt = snap.exportedAt || (snap.data && snap.data.currentTime) || null;
       const layout = await getJSON('data/layout.json', true);

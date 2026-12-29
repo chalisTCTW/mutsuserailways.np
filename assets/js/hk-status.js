@@ -7,7 +7,9 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const KEY = 'hk-atos-status-v1';
 
-  async function fetchStatus() {
+  const own = o => o && o.j && C.server && (o.j.server || 'hikarise') !== C.server ? { missing: true } : o;
+  async function fetchStatus() { return own(await fetchStatus0()); }
+  async function fetchStatus0() {
     try {   // 同一個瀏覽器分頁裡換頁時，45 秒內直接用上次的結果（避免超過 GitHub 的匿名 API 次數限制）
       const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (c && Date.now() - c.at < 45000) return c.res;

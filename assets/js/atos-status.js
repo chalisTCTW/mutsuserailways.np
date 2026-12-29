@@ -11,7 +11,9 @@
     let d = ''; for (let r = 0; r < q.n; r++) for (let c = 0; c < q.n; c++) if (q.get(r, c)) d += `M${c + quiet},${r + quiet}h1v1h-1z`;
     svg.append(s('path', { d, fill: '#12302a' })); return svg;
   }
-  async function fetchStatus() {
+  const own = o => o && o.j && C.server && (o.j.server || 'hikarise') !== C.server ? { missing: true } : o;
+  async function fetchStatus() { return own(await fetchStatus0()); }
+  async function fetchStatus0() {
     const api = `https://api.github.com/repos/${ST.repo}/contents/${ST.path}?ref=${encodeURIComponent(ST.branch)}`;
     try {
       const r = await fetch(api, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });

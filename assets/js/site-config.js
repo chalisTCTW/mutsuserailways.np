@@ -1,5 +1,7 @@
 /* 入口網站設定（可自行修改）。 */
 window.HK_CONFIG = {
+  // 這個網站對應的 ATOS 伺服器代號（hikarise_atos_profile.json 的 server）；代號不同的快照與心跳一律不採用。
+  server: 'hikarise',
   // 「企業管理登入」要開啟的 ATOS 網址。ATOS 在遊戲所在的電腦上執行；預設只有那台電腦（或同一區域網路）打得開。
   atosUrl: 'http://127.0.0.1:8888/hikarise/app/',
   // ATOS 運作狀態（「企業管理登入」頁）：ATOS（遊戲內）定期把狀態寫到這個倉庫的獨立分支，本站讀它判斷是否上線。
