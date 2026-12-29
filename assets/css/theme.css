@@ -405,3 +405,28 @@ header.sh .gnav .subnav { list-style: none; margin: 0; padding: 8px 0; }
 .tkP-ft .no { font-size: 2.1cqw; }
 .tkP-mem small { font-size: 1.5cqw; }
 .tkA-route .st { margin-bottom: 0; }
+
+/* 2.37.0 車票：等比例縮放（手機不再裁切）、特急券列車名、乗車券改為有效日與經由路線 */
+.tk-set-a { overflow: visible; }
+.tk.tkA { width: 100%; max-width: 600px; min-width: 0; }
+.tkA-train { display: flex; align-items: baseline; gap: 1.6cqw; color: var(--tk); line-height: 1.1; min-width: 0; }
+.tkA-train b { font: 900 3.8cqw/1.1 var(--serif); letter-spacing: .04em; white-space: nowrap; }
+.tkA-train i { font: 700 1.9cqw/1.1 var(--sans, sans-serif); font-style: normal; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk.tkA .tkA-via span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tk.tkA .tkA-via .vd { margin-top: .8cqw; color: var(--ink); font-size: 2.3cqw; }
+.tk.tkA .tkA-foot.ex { align-items: flex-end; border-top: 1px solid var(--line); padding-top: .9cqw; }
+.tk.tkA .tkA-foot.ex .tkA-seat { border: 0; padding: 0; display: flex; flex-direction: column; align-self: auto; }
+.tk.tkA .tkA-foot.ex .tkA-seat small { font-size: 1.9cqw; color: var(--muted); margin-top: .4cqw; }
+.tk.tkA.tkHS .tkA-body::before { height: 14cqw; background-position: center 68%; }
+.tk.tkA.tkHS .tkA-body::after { top: 14cqw; }
+.tk.tkA.tkHS .tkA-top > span { background: rgba(255, 250, 246, .82); padding: .3cqw 1cqw; border-radius: .4cqw; align-self: flex-start; }
+.tk.tkA.tkHS .tkHS-mem { top: 8.6cqw; }
+.tk.tkA.tkHS .tkA-train { justify-self: start; max-width: 70%; background: rgba(255, 250, 246, .92); padding: .3cqw 1.2cqw; border-radius: .4cqw; margin-top: .6cqw; }
+.tk.tkA.tkHS .tkA-route { margin-top: .6cqw; }
+
+/* 2.37.0 車票地紋 */
+.tk.tkA { border-radius: 1.6cqw; }
+.tk.tkA .tkA-body { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2732%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%232f8a5e%27%20stroke-width%3D%27.45%27%20opacity%3D%27.38%27%3E%3Cpath%20d%3D%27M0%208%20Q10%202%2020%208%20T40%208%20T60%208%20T80%208%27/%3E%3Cpath%20d%3D%27M0%2024%20Q10%2018%2020%2024%20T40%2024%20T60%2024%20T80%2024%27/%3E%3Cpath%20d%3D%27M0%2016%20Q10%2022%2020%2016%20T40%2016%20T60%2016%20T80%2016%27%20opacity%3D%27.7%27/%3E%3C/g%3E%3Ctext%20x%3D%273%27%20y%3D%2714%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%232f8a5e%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3Ctext%20x%3D%2743%27%20y%3D%2730%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%232f8a5e%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3C/svg%3E") 0 0 / 12cqw auto, linear-gradient(180deg, #eef7f0, #e4f2e9); }
+.tk.tkA.tkHS .tkA-body { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2732%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23246f8c%27%20stroke-width%3D%27.45%27%20opacity%3D%27.38%27%3E%3Cpath%20d%3D%27M0%208%20Q10%202%2020%208%20T40%208%20T60%208%20T80%208%27/%3E%3Cpath%20d%3D%27M0%2024%20Q10%2018%2020%2024%20T40%2024%20T60%2024%20T80%2024%27/%3E%3Cpath%20d%3D%27M0%2016%20Q10%2022%2020%2016%20T40%2016%20T60%2016%20T80%2016%27%20opacity%3D%27.7%27/%3E%3C/g%3E%3Ctext%20x%3D%273%27%20y%3D%2714%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%23246f8c%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3Ctext%20x%3D%2743%27%20y%3D%2730%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%23246f8c%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3C/svg%3E") 0 0 / 12cqw auto, linear-gradient(180deg, #eef5f8, #e2eef3); }
+.tk.tkA .tkA-side { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2732%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%27.45%27%20opacity%3D%27.38%27%3E%3Cpath%20d%3D%27M0%208%20Q10%202%2020%208%20T40%208%20T60%208%20T80%208%27/%3E%3Cpath%20d%3D%27M0%2024%20Q10%2018%2020%2024%20T40%2024%20T60%2024%20T80%2024%27/%3E%3Cpath%20d%3D%27M0%2016%20Q10%2022%2020%2016%20T40%2016%20T60%2016%20T80%2016%27%20opacity%3D%27.7%27/%3E%3C/g%3E%3Ctext%20x%3D%273%27%20y%3D%2714%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3Ctext%20x%3D%2743%27%20y%3D%2730%27%20font-size%3D%273.6%27%20font-family%3D%27sans-serif%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.26%27%20letter-spacing%3D%27.4%27%3EHIKARISE%3C/text%3E%3C/svg%3E") 0 0 / 12cqw auto, var(--tk); }
+.tk.tkA .tkA-route .st b { color: #111; }

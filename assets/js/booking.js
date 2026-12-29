@@ -336,7 +336,24 @@
       const paxText = `大人 ${P.a}` + (P.c ? `／兒童 ${P.c}` : '') + (P.s ? `／優待 ${P.s}` : '');
       const HSC = H.cfg.hsColor || '#136880';
       const pretty = x => { x = String(x || ''); return x === x.toUpperCase() ? x.toLowerCase().replace(/(^|[\s\-/])([a-z])/g, (_, a, b) => a + b.toUpperCase()) : x; };
-      const enOf = id => { const e = isV(id) ? vInfo(id) : (H.stById[id] || {}); return pretty((e && e.en) || '') || (isV(id) ? (vInfo(id) || {}).zh : H.stName(id)); };
+      const FIXEN = (window.HK_CONFIG && window.HK_CONFIG.enNameFix) || [];
+      const fixEn = x => FIXEN.reduce((a, p) => p && p[0] ? a.split(p[0]).join(p[1]) : a, String(x || ''));
+      const enOf = id => { const e = isV(id) ? vInfo(id) : (H.stById[id] || {}); return fixEn(pretty((e && e.en) || '')) || (isV(id) ? (vInfo(id) || {}).zh : H.stName(id)); };
+      const DICT = window.HK_I18N_DICT || {};
+      const jaW = k => (DICT[k] && DICT[k][0]) || k, enW = k => (DICT[k] && DICT[k][1]) || '';
+      const LINES = (window.HK_CONFIG && window.HK_CONFIG.mapLines) || [];
+      const lineOfPair = (a, b) => {
+        const ls = id => { const o = new Set(); (H.codes ? H.codes(id) : []).forEach(c => { const p = String(c).replace(/\d+[A-Z]?$/, ''); LINES.forEach(l => { if ((l.prefixes || []).includes(p) || (l.prefixes || []).includes(c)) o.add(l.zh); }); }); Object.entries((window.HK_CONFIG || {}).mapLineStations || {}).forEach(([k, v]) => { const l = LINES.find(x => x.id === k); if (l && v.includes(H.stName(id))) o.add(l.zh); }); return o; };
+        const A = ls(a), B = ls(b); for (const x of A) if (B.has(x)) return x; return null;
+      };
+      const viaLines = () => {
+        const out = [], path = (tf.detail && tf.detail.path) || [], hsPairs = new Set();
+        S.c.legs.forEach(l => { if (!l.leg.sv.isHS) return; const ids = l.leg.sv.stops.map(x => x.station); for (let i = 0; i < ids.length - 1; i++) hsPairs.add(ids[i] + '|' + ids[i + 1]); });
+        for (let i = 0; i < path.length - 1; i++) { const a = path[i], b = path[i + 1]; const n = hsPairs.has(a + '|' + b) || isV(a) || isV(b) ? '万瀨高速鉄道' : lineOfPair(a, b); if (n) out.push(n); }
+        return out.filter((x, i) => x !== out[i - 1]);
+      };
+      const ROMA = { 'とりさわ': 'Torisawa', 'みさこ': 'Misako', 'こばな': 'Kobana', 'スーパーこばな': 'Super Kobana', 'しらたか': 'Shirataka', 'スーパーしらたか': 'Super Shirataka', 'あおさぎ': 'Aosagi', 'たかだ': 'Takada' };
+      const typeOf = sv => sv.isHS ? '特急' : (sv.type || '');
       const paxEn = `Adult ${P.a}` + (P.c ? ` / Child ${P.c}` : '') + (P.s ? ` / Senior ${P.s}` : '');
       const seatEn = (car, k, ri) => { const ca = colsOf(car, ri); return `Car ${car + 1} Seat ${Math.floor(k / ca.length) + 1}${ca[k % ca.length]}`; };
       const modeEnOf = m => m === 'seat' ? 'Reserved' : m === 'stand' ? 'Standing' : m === 'free' ? 'Non-reserved' : 'Fare only';
@@ -345,7 +362,8 @@
       const baseRows = [[`乘車券 大人 ${P.a} × ${yen(tf.adult)}`, yen(tf.adult * P.a)]];
       if (P.c) baseRows.push([`乘車券 兒童 ${P.c} × ${yen(tf.child)}`, yen(tf.child * P.c)]);
       if (P.s) baseRows.push([`乘車券 優待 ${P.s} × ${yen(tf.senior)}`, yen(tf.senior * P.s)]);
-      const base = { no: baseNo ? noFor('base') : '', col: 'var(--g1)', kind: '乗車券', en: 'TICKET', sub: '光瀨都市鉄道', from: labelOf(from), to: labelOf(to), fromEn: enOf(from), toEn: enOf(to), paxEn, viaEn: tf.detail.path.map(enOf).join(' → '), dep: HK.hm(S.c.j.dep), arr: HK.hm(S.c.j.arr), date, pax: paxText, via: tf.detail.path.map(id => H.stName(id)).join(' → '), rows: baseRows, total: yen(T.base) };
+      const vl = viaLines();
+      const base = { vl, no: baseNo ? noFor('base') : '', col: 'var(--g1)', kind: '乗車券', en: 'TICKET', sub: '光瀨都市鉄道', from: labelOf(from), to: labelOf(to), fromEn: enOf(from), toEn: enOf(to), paxEn, viaEn: tf.detail.path.map(enOf).join(' → '), dep: HK.hm(S.c.j.dep), arr: HK.hm(S.c.j.arr), date, pax: paxText, via: tf.detail.path.map(id => H.stName(id)).join(' → '), rows: baseRows, total: yen(T.base), calc: [`大人 ${P.a} × ${yen(tf.adult)}`, P.c ? `子供 ${P.c} × ${yen(tf.child)}` : '', P.s ? `優待 ${P.s} × ${yen(tf.senior)}` : ''].filter(Boolean).join('　'), calcEn: [`Adult ${P.a} × ${yen(tf.adult)}`, P.c ? `Child ${P.c} × ${yen(tf.child)}` : '', P.s ? `Senior ${P.s} × ${yen(tf.senior)}` : ''].filter(Boolean).join('  ') };
 
       // 二、每個有指定席（l.ri）的車次各一張特急券
       const ex = [];
@@ -353,7 +371,8 @@
         if (!l.ri) return;
         const st = S.legs[i], sv = l.leg.sv, s0 = l.leg.stops[0], sN = l.leg.stops[l.leg.stops.length - 1];
         const seat = st.mode === 'seat' ? st.seats.map(x => seatName(x.car, x.k, l.ri)).join('、') + (st.cls === 'biz' ? '（商務車廂）' : '') : st.mode === 'stand' ? '立席（座位なし）' : `自由席（${H.freeCarsText(l.ri)}）`;
-        ex.push({ no: noFor('ex' + i), col: sv.isHS ? HSC : 'var(--g1)', kind: '特急券', en: 'EXPRESS TICKET', hs: !!sv.isHS, sub: sv.routeName, from: H.stName(s0.station), to: H.stName(sN.station), fromEn: enOf(s0.station), toEn: enOf(sN.station), subEn: pretty((l.leg.sv.route && l.leg.sv.route.en) || ''), modeEn: modeEnOf(st.mode), seatBi: st.mode === 'seat' ? h('span', { class: 'bi' }, h('span', { class: 'ja', lang: 'ja' }, st.seats.map(x => seatName(x.car, x.k, l.ri)).join('、')), h('span', { class: 'en', lang: 'en' }, st.seats.map(x => seatEn(x.car, x.k, l.ri)).join(', '))) : h('span', { class: 'bi' }, h('span', { class: 'ja', lang: 'ja' }, seat), h('span', { class: 'en', lang: 'en' }, st.mode === 'stand' ? 'Standing (no seat)' : 'Non-reserved seating')), dep: HK.hm(s0.dep), arr: HK.hm(sN.arr), date, sv, gou: l.leg.gou || '', mode: modeLabel(l, st.mode), seat, fee: yen(legFee(l, st)), n: P.n, stops: l.leg.stops.length - 1 });
+        const ty = typeOf(sv), gou = l.leg.gou || '', gNum = (gou.match(/(\d+)号$/) || [])[1], gName = gou.replace(/\d+号$/, '');
+        ex.push({ train: [jaW(ty), gName, gNum ? gNum + '号' : ''].filter(Boolean).join(' '), trainEn: [gName ? '' : (({ '特急': 'Ltd. Exp.', '特別快速': 'Special Rapid', '特快': 'Special Rapid', '快速': 'Rapid', '環状快速': 'Loop Rapid' })[ty] || enW(ty)), gName ? (ROMA[gName] || enW(gName) || '') : '', gNum ? 'No.' + gNum : ''].filter(Boolean).join(' '), op: sv.isHS ? '万瀨高速鉄道' : '光瀨都市鉄道', opEn: sv.isHS ? 'Manse High-Speed Rail' : 'Hikarise Urban Railway', no: noFor('ex' + i), col: sv.isHS ? HSC : 'var(--g1)', kind: '特急券', en: 'EXPRESS TICKET', hs: !!sv.isHS, sub: sv.routeName, from: H.stName(s0.station), to: H.stName(sN.station), fromEn: enOf(s0.station), toEn: enOf(sN.station), subEn: pretty((l.leg.sv.route && l.leg.sv.route.en) || ''), modeEn: modeEnOf(st.mode), seatBi: st.mode === 'seat' ? h('span', { class: 'bi' }, h('span', { class: 'ja', lang: 'ja' }, st.seats.map(x => seatName(x.car, x.k, l.ri)).join('、')), h('span', { class: 'en', lang: 'en' }, st.seats.map(x => seatEn(x.car, x.k, l.ri)).join(', '))) : h('span', { class: 'bi' }, h('span', { class: 'ja', lang: 'ja' }, seat), h('span', { class: 'en', lang: 'en' }, st.mode === 'stand' ? 'Standing (no seat)' : 'Non-reserved seating')), dep: HK.hm(s0.dep), arr: HK.hm(sN.arr), date, sv, gou: l.leg.gou || '', mode: modeLabel(l, st.mode), seat, fee: yen(legFee(l, st)), n: P.n, stops: l.leg.stops.length - 1 });
       });
 
       const logo = () => h('img', { src: 'assets/img/mark-dark.png', alt: '', width: 24, height: 24 });
@@ -377,14 +396,17 @@
       const cardA = (t, isEx) => h('article', { class: 'tk tkA' + (isEx && t.hs ? ' tkHS' : ''), 'data-i18n-off': '', style: `--tk:${t.col}` },
         h('div', { class: 'tkA-side' }, h('b', { lang: 'ja' }, t.kind), h('em', { lang: 'en' }, isEx ? 'EXPRESS TICKET' : 'FARE TICKET'), isEx ? h('small', null, '指定席', h('br'), 'Reserved') : null),
         h('div', { class: 'tkA-body' },
-          h('div', { class: 'tkA-top' }, h('span', null, isEx ? (t.sub + (t.gou ? ' ' + t.gou : '')) : '光瀨都市鉄道', h('br'), h('i', { lang: 'en' }, isEx ? (t.subEn || 'Hikarise Urban Railway') : 'Hikarise Urban Railway')), h('span', { class: 'r' }, t.date + ' 発行', h('br'), h('i', { lang: 'en' }, 'Issued ' + t.date))),
+          h('div', { class: 'tkA-top' }, h('span', null, isEx ? t.op : '光瀨都市鉄道', h('br'), h('i', { lang: 'en' }, isEx ? t.opEn : 'Hikarise Urban Railway')), h('span', { class: 'r' }, t.date + ' 発行', h('br'), h('i', { lang: 'en' }, 'Issued ' + t.date))),
           isEx && t.hs && HK_CFG_MEM() ? h('div', { class: 'tkHS-mem' }, h('b', { lang: 'ja' }, '開業記念'), h('small', { lang: 'en' }, HK_CFG_MEM().replace(/-/g, '.'), h('br'), 'OPENING')) : null,
+          isEx && t.train ? h('div', { class: 'tkA-train' }, h('b', { lang: 'ja' }, t.train), t.trainEn ? h('i', { lang: 'en' }, t.trainEn) : null) : null,
           h('div', { class: 'tkA-route' },
-            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.from), h('i', { lang: 'en' }, t.fromEn), h('em', null, t.dep + ' 発 dep.')),
+            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.from), h('i', { lang: 'en' }, t.fromEn), isEx ? h('em', null, t.dep + ' 発 dep.') : null),
             h('div', { class: 'ar' }, '→'),
-            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.to), h('i', { lang: 'en' }, t.toEn), h('em', null, t.arr + ' 着 arr.'))),
-          isEx ? h('div', { class: 'tkA-seat' }, t.seatBi) : h('div', { class: 'tkA-via' }, h('span', { lang: 'ja' }, '経由：' + t.via), h('span', { lang: 'en' }, 'Via: ' + t.viaEn)),
-          h('div', { class: 'tkA-foot' }, h('span', null, isEx ? T2(`${t.mode}　${t.n} 位`, `${t.modeEn}　${t.n} pax`) : T2(t.pax, t.paxEn)), h('b', null, isEx ? t.fee : t.total)),
+            h('div', { class: 'st' }, h('b', { lang: 'ja' }, t.to), h('i', { lang: 'en' }, t.toEn), isEx ? h('em', null, t.arr + ' 着 arr.') : null)),
+          isEx ? null : h('div', { class: 'tkA-via' },
+            h('span', { lang: 'ja' }, '経由：' + (t.vl && t.vl.length ? t.vl.map(jaW).join('・') : t.via)), h('span', { lang: 'en' }, 'Via: ' + (t.vl && t.vl.length ? t.vl.map(x => enW(x) || x).join(' / ') : t.viaEn)),
+            h('span', { lang: 'ja', class: 'vd' }, t.date + ' 当日限り有効'), h('span', { lang: 'en' }, 'Valid on ' + t.date + ' only')),
+          h('div', { class: 'tkA-foot' + (isEx ? ' ex' : '') }, isEx ? h('div', { class: 'tkA-seat' }, t.seatBi, h('small', null, `${t.mode}　${t.n} 位　${t.modeEn} ${t.n} pax`)) : h('span', null, T2(t.calc, t.calcEn)), h('b', null, isEx ? t.fee : t.total)),
           h('div', { class: 'tkA-no' }, barOf(t.no), h('span', { class: 'n' }, '券番 No.', h('br'), noText(t.no)), h('span', { class: 'n' }, '本券は模擬発行・保存されません', h('br'), 'Simulated ticket, not saved.'))));
 
       // ── 方案 C：券売機・感熱紙風 ──
