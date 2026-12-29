@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=2.35.0">
 <link rel="stylesheet" href="assets/css/theme.css?v=2.21.7">
 
-<link rel="stylesheet" href="assets/css/hs.css?v=2.21.7">
+<link rel="stylesheet" href="assets/css/hs.css?v=2.36.0">
 <link rel="stylesheet" href="assets/css/mint.css?v=2.21.7">
 </head>
 <body data-page="hs">
@@ -19,35 +19,44 @@
 <main class="hs">
 <section class="hs-hero" aria-label="万瀨高速鉄道">
   <img src="assets/photo/hs-sunset.webp" alt="夕陽下行駛在高架橋上的高速列車">
-  <div class="hs-hero-tx"><span class="hs-badge">2026.11.16　開通</span><h1>万瀨高速鉄道</h1><p>一日往返，從容自在。</p><a class="hs-cta" href="#hs-day">看一日往返的行程 <span aria-hidden="true">→</span></a></div>
+  <div class="hs-hero-tx"><span class="hs-badge">2026.11.16　開通</span><h1>万瀨高速鉄道</h1><p>一日往返，從容自在。</p><a class="hs-cta" href="#hs-q">查詢班次 <span aria-hidden="true">↓</span></a></div>
   <div class="hs-count" id="hs-count" aria-live="polite"><small id="hs-count-l"></small><b id="hs-count-n">–</b><span id="hs-count-u"></span></div>
 </section>
+<div class="wrap hsq-wrap"><section class="hsq" id="hs-q" aria-label="查詢班次"></section></div>
 <section class="hs-band" aria-label="開通紀念"><div class="hs-band-in"><div class="hs-d"><small>OPENING MEMORIAL</small>2026.11.16</div><div class="hs-q">万瀨高速鉄道，通車。<br>謹以此頁，紀念這一天。</div><a class="hs-tk" href="booking.html"><img src="assets/img/hs-ticket.webp" alt=""><span><em style="font-style:normal">開業記念 指定席特急券</em> →</span></a></div></section>
 <div class="wrap hs-wrap">
-<section class="hs-sec" id="hs-day" aria-labelledby="hs-h-day"><p class="hs-lbl">DAY TRIP</p><h2 id="hs-h-day">一日往返，剛剛好</h2>
+
+
+
+
+
+<section class="hs-sec" id="hs-map" aria-labelledby="hs-h-map"><h2 id="hs-h-map">路線圖與轉乘</h2><p class="hs-lead">三個主要轉乘站標出了可以前往的地區。點車站可以看轉乘方式和照片。</p><div class="hsr" id="hs-line"></div><p class="hs-note">汐崎～新勝守為上羽本線區間（高速鉄道直通運轉），新勝守～東平倉由光瀨都市鉄道管轄，東平倉～新岩沢由白令鉄道管轄。開到新御笠的列車會繼續開往新岩沢。</p></section>
+<section class="hs-sec" id="hs-ticket" aria-labelledby="hs-h-tk"><h2 id="hs-h-tk">班次・票價・訂票</h2>
+<p class="hs-lead">高速鉄道的特急みさこ為全車指定席，特急とりさわ為 1～6 号車指定席（1・2 号車為商務車廂）、7・8 号車自由席；沒有立席特急券，票價另計。</p>
+<table class="hs-fare"><thead><tr><th>區間</th><th>乘車券</th><th>指定席特急券</th><th>合計（單程）</th></tr></thead><tbody id="hs-fares"></tbody></table>
+<p class="hs-note" id="hs-ext2-note" hidden>以下為「上羽本線」延伸段（新勝守～上羽神別・汐崎）的試算票價：這段是一般鐵路區間，只算乘車券，不是高速鉄道獨立票價。</p>
+<table class="hs-fare" id="hs-ext2-table" hidden><thead><tr><th>區間（一般鐵路・預覽）</th><th>乘車券</th><th>指定席</th><th>合計（單程）</th></tr></thead><tbody id="hs-ext2-fares"></tbody></table>
+<div class="hs-link"><a class="hs-lk" href="timetable.html"><b>時刻表</b><span>高速鉄道各站的全日時刻表與現在的發車。</span></a><a class="hs-lk" href="timetable.html"><b>票價查詢</b><span>查詢乘車券與指定席特急券的合計。</span></a><a class="hs-lk" href="booking.html"><b>線上訂票</b><span>前往訂票頁，選擇座位並發出開業記念車票。</span></a></div></section>
+
+<section class="hs-sec" id="hs-tt" aria-labelledby="hs-h-tt"><h2 id="hs-h-tt">新岩沢～新勝守（上羽神別方向）上下行時刻表</h2>
+<p class="hs-lead">下面是万瀨高速鉄道線的完整停靠站與上下行時刻，跟其他列車卡片同一套格式；用上方「上行／下行」切換方向。</p>
+<div class="hs-card" id="hs-timetable" style="display:block;padding:0;overflow:hidden"></div></section>
+
+<section class="hs-sec" id="hs-trips" aria-labelledby="hs-h-trips"><h2 id="hs-h-trips">旅遊提案</h2><div class="hs-trips"><details class="hs-trip"><summary><img src="assets/photo/hs-sunset.webp" alt=""><span><b>一日往返高之川</b><small>早上出發、傍晚回程，在高之川待上一整天</small></span></summary><div class="hs-trip-in">
 <p class="hs-lead">早上出發，在目的地盡情停留，傍晚再搭高速鉄道回來。從出發到返回，一天之內就能完成。</p>
 <div class="hs-tl">
-<div class="hs-tn"><em>01　OUTBOUND</em><h3>往程</h3><p>新勝守　→　新岩沢</p><span class="hs-big" id="hs-first">–</span><small>新勝守 首班</small><span class="hs-big" id="hs-dur">–</span><small>所要時間（新勝守→新岩沢）</small></div>
-<div class="hs-tn"><em>02　STAY</em><h3>停留</h3><p>在新岩沢・高之川市盡情遊玩</p><span class="hs-big" id="hs-stay">–</span><small>首班抵達到末班發車之間，最長可停留</small></div>
-<div class="hs-tn"><em>03　RETURN</em><h3>返程</h3><p>新岩沢　→　新勝守</p><span class="hs-big" id="hs-ret">–</span><small>新岩沢 末班</small><small id="hs-ret2"></small></div>
-</div><p class="hs-note">時刻依目前的時刻表資料自動計算；尖峰時段約每 8 分鐘一班。</p></section>
-
-<section class="hs-sec hs-misako" id="hs-misako" aria-labelledby="hs-h-misako"><p class="hs-lbl">NEW SERVICE</p><h2 id="hs-h-misako">特急みさこ，直達清音溫泉</h2>
+<div class="hs-tn"><h3>往程</h3><p>新勝守　→　新岩沢</p><span class="hs-big" id="hs-first">–</span><small>新勝守 首班</small><span class="hs-big" id="hs-dur">–</span><small>所要時間（新勝守→新岩沢）</small></div>
+<div class="hs-tn"><h3>停留</h3><p>在新岩沢・高之川市盡情遊玩</p><span class="hs-big" id="hs-stay">–</span><small>首班抵達到末班發車之間，最長可停留</small></div>
+<div class="hs-tn"><h3>返程</h3><p>新岩沢　→　新勝守</p><span class="hs-big" id="hs-ret">–</span><small>新岩沢 末班</small><small id="hs-ret2"></small></div>
+</div><p class="hs-note">時刻依目前的時刻表資料自動計算；尖峰時段約每 8 分鐘一班。</p></div></details><details class="hs-trip"><summary><img src="assets/photo/hs-viaduct.webp" alt=""><span><b>特急みさこ 直達清音溫泉</b><small>速達種別，從新岩沢・新御笠直通上羽本線</small></span></summary><div class="hs-trip-in">
 <p class="hs-lead">新種別「特急みさこ」開始運行。みさこ是速達種別，不停新勝守、咲海、花宮天照、北鷹田、豐守、旭日台，從新岩沢・新御笠一路直通上羽本線，並停靠清音溫泉——高速鉄道第一次直接把溫泉街連起來。</p>
 <div class="hs-ms">
 <dl class="hs-spec hs-ms-spec"><div><dt>停靠站</dt><dd>新岩沢・新御笠・東平倉・新光瀨・上羽神別・清音溫泉・汐崎</dd></div>
 <div><dt>不停車</dt><dd>旭日台・豐守・北鷹田・花宮天照・咲海・新勝守</dd></div>
 <div><dt>所要時間</dt><dd id="hs-ms-dur">–</dd></div></dl>
 <p class="hs-note">特急とりさわ為各站停車，停靠咲海、花宮天照、北鷹田、豐守與旭日台，部分上行班次在花宮天照待避みさこ；清音溫泉另有上羽本線各停可以到達。搭配「上羽・天鳥三日券」入住清音溫泉更划算。</p>
-<div class="hs-link"><a class="hs-lk" href="booking.html"><b>線上訂票</b><span>預訂特急みさこ的指定席特急券。</span></a><a class="hs-lk" href="sights.html"><b>清音溫泉周邊</b><span>溫泉街、清音大社與港町的景點介紹。</span></a></div></div></section>
-
-<section class="hs-sec" id="hs-map" aria-labelledby="hs-h-map"><p class="hs-lbl">ROUTE MAP</p><h2 id="hs-h-map">路線圖</h2>
-<p class="hs-lead">高速鉄道的各種別（特急とりさわ・特急みさこ）都走同一條路線，下圖用平行的線條分別標出各種別的停車站。新勝守至東平倉由光瀨都市鉄道管轄，東平倉至新岩沢由白令鉄道管轄；汐崎至新勝守為上羽本線區間，高速鉄道直通運轉。開到新御笠的列車會繼續開往新岩沢，其餘列車以東平倉為終點。</p>
-<div class="hs-scroll"><div class="hs-pat" id="hs-pat" aria-label="停車駅案内"></div></div>
-<div class="hs-legend"><span><i class="ext2"></i>上羽本線區間・高速鉄道直通（汐崎～新勝守）</span><span><i class="a"></i>光瀨都市鉄道 管轄（新勝守～東平倉）</span><span><i class="b"></i>白令鉄道 管轄（東平倉～新岩沢）</span><span><i class="dot"></i>停車</span><span><i class="pass"></i>通過</span></div>
-<figure class="hs-pic" style="max-width:360px;margin-top:10px"><img src="assets/photo/st-kamibakanbetsu1.webp" alt="上羽神別站的站體設計"><figcaption>上羽神別站・站體設計（<a href="station.html?n=上羽神別">車站介紹</a>）</figcaption></figure></section>
-
-<section class="hs-sec" id="hs-fleet" aria-labelledby="hs-h-fleet"><p class="hs-lbl">FLEET</p><h2 id="hs-h-fleet">HR-新01系</h2>
+<div class="hs-link"><a class="hs-lk" href="booking.html"><b>線上訂票</b><span>預訂特急みさこ的指定席特急券。</span></a><a class="hs-lk" href="sights.html"><b>清音溫泉周邊</b><span>溫泉街、清音大社與港町的景點介紹。</span></a></div></div></div></details></div></section>
+<section class="hs-sec" id="hs-fleet" aria-labelledby="hs-h-fleet"><h2 id="hs-h-fleet">HR-新01系</h2>
 <p class="hs-lead">2026 年登場，擔任万瀨高速鉄道的所有列車。</p>
 <div class="hs-fleet"><dl class="hs-spec">
 <div><dt>登場</dt><dd>2026</dd></div>
@@ -60,29 +69,7 @@
 <figure class="hs-pic"><img src="assets/photo/hs-viaduct.webp" alt=""><figcaption>高架橋上的 HR-新01系</figcaption></figure>
 <div class="hs-two"><figure class="hs-pic"><img src="assets/photo/hs-platform1.webp" alt=""><figcaption>月台上的 HR-新01系</figcaption></figure><figure class="hs-pic"><img src="assets/photo/hs-platform2.webp" alt=""><figcaption>與月台並行</figcaption></figure></div></div>
 <p class="hs-note">商務車廂（1・2 號車）只有指定席特急券漲為 <b>¥1,600</b>／位；3～8 號車的一般車廂指定席特急券維持 ¥800／位不變。</p></div></section>
-
-<section class="hs-sec" id="hs-tr" aria-labelledby="hs-h-tr"><p class="hs-lbl">TRANSFER</p><h2 id="hs-h-tr">轉乘與利用</h2>
-<p class="hs-lead">各站的轉乘方式不同，出發前先確認。</p>
-<div class="hs-trg">
-<article class="hs-card" data-st="新勝守"><header><span class="n">01</span><h3>新勝守</h3><span class="hs-chip g">直接轉乘</span></header><p>可直接持光瀨都市鉄道車票和高速鉄道車票，由 2F 轉乘通道的檢票閘門，直接連接到新幹線車站月台轉乘。</p></article>
-<article class="hs-card" data-st="幸村/新光瀨"><header><span class="n">02</span><h3>新光瀨</h3><span class="hs-chip y">步行轉乘</span></header><p>請由幸村／新光瀨站北口出站，依指標徒步前往新光瀨站搭乘。</p></article>
-<article class="hs-card" data-st="東平倉"><header><span class="n">03</span><h3>東平倉</h3><span class="hs-chip g">直接轉乘</span></header><p>可直接持光瀨都市鉄道車票和高速鉄道車票，由 1F 聯絡通道進入高速鉄道站內。</p></article>
-<article class="hs-card" data-st="咲海"><header><span class="n">04</span><h3>咲海</h3><span class="hs-chip y">步行轉乘</span></header><p>由光瀨都市鉄道花川本線滝井川站經聯絡通道步行，即可到達高速鉄道咲海站。</p></article>
-<article class="hs-card warn"><div><header><span class="n">05</span><h3>新岩沢</h3><span class="hs-chip o">需另購車票</span></header><p>持光瀨都市鉄道車票前往高之川市中心，請在本站轉乘秋葉鉄道新都心線，並另外購買秋葉鉄道新都心線的車票。</p></div><figure class="hs-pic"><img src="assets/photo/hs-takanokawa.webp" alt=""><figcaption>高之川市</figcaption></figure></article>
-</div></section>
-
-<section class="hs-sec" id="hs-ticket" aria-labelledby="hs-h-tk"><p class="hs-lbl">TIMETABLE &amp; TICKET</p><h2 id="hs-h-tk">班次・票價・訂票</h2>
-<p class="hs-lead">高速鉄道的特急みさこ為全車指定席，特急とりさわ為 1～6 号車指定席（1・2 号車為商務車廂）、7・8 号車自由席；沒有立席特急券，票價另計。</p>
-<table class="hs-fare"><thead><tr><th>區間</th><th>乘車券</th><th>指定席特急券</th><th>合計（單程）</th></tr></thead><tbody id="hs-fares"></tbody></table>
-<p class="hs-note" id="hs-ext2-note" hidden>以下為「上羽本線」延伸段（新勝守～上羽神別・汐崎）的試算票價：這段是一般鐵路區間，只算乘車券，不是高速鉄道獨立票價。</p>
-<table class="hs-fare" id="hs-ext2-table" hidden><thead><tr><th>區間（一般鐵路・預覽）</th><th>乘車券</th><th>指定席</th><th>合計（單程）</th></tr></thead><tbody id="hs-ext2-fares"></tbody></table>
-<div class="hs-link"><a class="hs-lk" href="timetable.html"><b>時刻表</b><span>高速鉄道各站的全日時刻表與現在的發車。</span></a><a class="hs-lk" href="timetable.html"><b>票價查詢</b><span>查詢乘車券與指定席特急券的合計。</span></a><a class="hs-lk" href="booking.html"><b>線上訂票</b><span>前往訂票頁，選擇座位並發出開業記念車票。</span></a></div></section>
-
-<section class="hs-sec" id="hs-tt" aria-labelledby="hs-h-tt"><p class="hs-lbl">UP / DOWN TIMETABLE</p><h2 id="hs-h-tt">新岩沢～新勝守（上羽神別方向）上下行時刻表</h2>
-<p class="hs-lead">下面是万瀨高速鉄道線的完整停靠站與上下行時刻，跟其他列車卡片同一套格式；用上方「上行／下行」切換方向。</p>
-<div class="hs-card" id="hs-timetable" style="display:block;padding:0;overflow:hidden"></div></section>
-
-<section class="hs-sec" id="hs-news" aria-labelledby="hs-h-nw"><p class="hs-lbl">NEWS</p><h2 id="hs-h-nw">高速鉄道的最新消息</h2><dl class="news" id="hs-newslist"></dl></section>
+<section class="hs-sec" id="hs-news" aria-labelledby="hs-h-nw"><h2 id="hs-h-nw">高速鉄道的最新消息</h2><dl class="news" id="hs-newslist"></dl></section>
 </div>
 </main>
 <footer>
@@ -109,5 +96,6 @@
 <script src="assets/js/hk-train.js?v=2.35.0"></script>
 <script src="assets/js/site.js?v=2.35.0"></script>
 <script src="assets/js/hs.js?v=2.26.0"></script>
+<script src="assets/js/hs-route.js?v=2.36.0"></script>
 </body>
 </html>
