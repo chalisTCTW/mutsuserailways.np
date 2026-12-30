@@ -5613,4 +5613,10 @@ window.HK_I18N_DICT = {
 "北倉間站": ["北倉間駅", "Kita-Kuramashi Station"],
 "停在みつせ站的30000形": ["みつせ駅に停車中の30000形", "30000 Series at Mitsuse"],
 "みつせ站": ["みつせ駅", "Mitsuse Station"],
+"位於光瀨市區的高架車站，兩座島式月台緊鄰旁邊的辦公大樓，站前設有公車候車亭與綠地。": ["光瀬市街地にある高架駅です。2面の島式ホームが隣のオフィスビルに接し、駅前にはバス停の上屋と緑地があります。", "An elevated station in central Hikarise. Its two island platforms sit right beside an office tower, and the station square has bus shelters and green space."],
+"真跡主教教堂就在附近，是前往教堂最近的車站。這裡也是光瀨都市鉄道與光瀨市營地下鉄名花新中央線的交界站，名花新中央線從這裡往西前往天台。": ["真跡主教教会はすぐ近くで、教会への最寄り駅です。光瀬都市鉄道と光瀬市営地下鉄名花新中央線の境界駅でもあり、名花新中央線はここから西へ天台方面に向かいます。", "Shinseki Cathedral is close by, making this the nearest station to it. It is also the boundary station between Hikarise Urban Railway and the Hikarise Municipal Subway Meika Shin-Chuo Line, which runs west from here toward Tendai."],
+"北倉間站的高架島式月台與旁邊的辦公大樓": ["北倉間駅の高架島式ホームと隣のオフィスビル", "The elevated island platforms of Kita-Kuramashi Station and the office tower beside them"],
+"高架月台與辦公大樓": ["高架ホームとオフィスビル", "Elevated platforms and office tower"],
+"北倉間站前的公車候車亭與綠地，遠方可見教堂尖塔": ["北倉間駅前のバス停上屋と緑地、遠くに教会の尖塔", "Bus shelters and green space in front of Kita-Kuramashi Station, with the cathedral spire in the distance"],
+"站前公車站，遠方是教堂尖塔": ["駅前のバス停、遠くに教会の尖塔", "Station bus stop, cathedral spire in the distance"],
 };
