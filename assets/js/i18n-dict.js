@@ -5619,4 +5619,12 @@ window.HK_I18N_DICT = {
 "高架月台與辦公大樓": ["高架ホームとオフィスビル", "Elevated platforms and office tower"],
 "北倉間站前的公車候車亭與綠地，遠方可見教堂尖塔": ["北倉間駅前のバス停上屋と緑地、遠くに教会の尖塔", "Bus shelters and green space in front of Kita-Kuramashi Station, with the cathedral spire in the distance"],
 "站前公車站，遠方是教堂尖塔": ["駅前のバス停、遠くに教会の尖塔", "Station bus stop, cathedral spire in the distance"],
+"為了東平倉～谷山雙複線工程改建的多層高架車站。上下行分層後消除了過去的平面交叉，也替緩行線延伸到東平倉預留了空間。驗票口與大廳都在一樓。": ["東平倉～谷山の複々線化工事にあわせて改築された多層の高架駅です。上下線を別の階に分けたことで従来の平面交差が解消され、緩行線を東平倉まで延ばす余地も確保されました。改札口とコンコースはいずれも1階にあります。", "A multi-level elevated station rebuilt for the Tohekura–Taniyama quadruple-tracking project. Splitting the two directions onto separate levels removed the old flat junction and left room to extend the local tracks to Tohekura. The ticket gates and concourse are on the ground floor."],
+"車站從三樓往下施工，外觀可以看到大量橫樑，是一座相當高的車站。1、2 番線停靠花川本線的各種列車，3、4 番線是倉浦市區線，5 番線供快速使用，也能讓列車待避。": ["駅は3階から下に向かって建設され、外観には多数の横梁が見られる、かなり背の高い駅です。1・2番線には花川本線の各列車、3・4番線には倉浦市区線が発着し、5番線は快速が使用し、待避にも使えます。", "The station was built from the third floor downward, and its many cross beams make it a notably tall building. Platforms 1 and 2 serve Hanagawa Main Line trains, platforms 3 and 4 serve the Kuraura Line, and platform 5 is used by Rapid trains and for overtaking."],
+"谷山站的多層高架站體與站前公車站": ["谷山駅の多層高架駅舎と駅前バス停", "Taniyama Station's multi-level elevated building and the station bus stop"],
+"高架站體與站前公車站": ["高架駅舎と駅前バス停", "Elevated station building and bus stop"],
+"谷山站外觀的大量橫樑與上下分層的軌道": ["谷山駅外観の多数の横梁と上下に分かれた線路", "The many cross beams and stacked tracks of Taniyama Station"],
+"外觀的橫樑與分層軌道": ["外観の横梁と分層された線路", "Cross beams and stacked tracks"],
+"停靠谷山站月台的紅白塗裝列車": ["谷山駅ホームに停車する赤白塗装の列車", "A red-and-white train stopped at a Taniyama Station platform"],
+"月台與列車": ["ホームと列車", "Platform and train"],
 };
