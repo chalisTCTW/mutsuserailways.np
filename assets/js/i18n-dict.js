@@ -5638,4 +5638,11 @@ window.HK_I18N_DICT = {
 "從站前望向本磯島站與後方的鐘樓、山丘": ["駅前から見た本磯島駅と奥の時計塔・丘", "Hon-Izoshima station with the clock tower and hill behind, seen from the forecourt"],
 "站前與遠方的鐘樓": ["駅前と遠くの時計塔", "Forecourt and the distant clock tower"],
 "名島港": ["名島港", "Najima-Minato"],
+"勝守站的月台、站名標與出發指示": ["勝守駅のホーム、駅名標と出発表示", "Katsumori platforms with station signs and departure displays"],
+"勝守站臨街的站房正面與櫻花行道樹": ["通りに面した勝守駅の駅舎正面と桜並木", "Katsumori station's street frontage with cherry trees"],
+"臨街的站房正面": ["通りに面した駅舎正面", "Street frontage"],
+"從漁港對岸看勝守站與停泊的漁船": ["漁港の対岸から見た勝守駅と停泊中の漁船", "Katsumori station seen across the fishing harbour, with moored boats"],
+"漁港對岸看車站": ["漁港の対岸から見た駅", "The station across the harbour"],
+"傍晚從漁港看勝守站": ["夕方の漁港から見た勝守駅", "Katsumori station from the harbour at dusk"],
+"傍晚的漁港與車站": ["夕方の漁港と駅", "Harbour and station at dusk"],
 };

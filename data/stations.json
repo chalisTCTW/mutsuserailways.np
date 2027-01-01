@@ -78,14 +78,24 @@
    ],
    "photos": [
     {
-     "src": "assets/photo/st-katsumori1.webp",
-     "alt": "黃昏時從高架看到的勝守站月台與港口",
-     "cap": "黃昏的月台與遠方的港口"
+     "src": "assets/photo/st-katsumori-b1.webp",
+     "alt": "勝守站的月台、站名標與出發指示",
+     "cap": "月台與站名標"
     },
     {
-     "src": "assets/photo/st-katsumori2.webp",
-     "alt": "勝守站白色格柵外牆的站房",
-     "cap": "白色格柵外牆的站房"
+     "src": "assets/photo/st-katsumori-b2.webp",
+     "alt": "勝守站臨街的站房正面與櫻花行道樹",
+     "cap": "臨街的站房正面"
+    },
+    {
+     "src": "assets/photo/st-katsumori-b3.webp",
+     "alt": "從漁港對岸看勝守站與停泊的漁船",
+     "cap": "漁港對岸看車站"
+    },
+    {
+     "src": "assets/photo/st-katsumori-b4.webp",
+     "alt": "傍晚從漁港看勝守站",
+     "cap": "傍晚的漁港與車站"
     }
    ]
   },
