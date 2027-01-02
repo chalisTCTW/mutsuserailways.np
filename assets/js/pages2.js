@@ -342,7 +342,7 @@
         return h('button', { type: 'button', class: 'dpr' + (wait < 120 ? ' soon' : ''), onclick: () => HK.trainSheet && HK.trainSheet(H, e) },
           h('span', { class: 'dpr-t' }, h('b', null, hm(e.t)), h('small', null, nx)),
           h('span', { class: 'dpr-m' },
-            h('span', { class: 'dpr-1' }, typeTag(sv), h('b', null, H.destOf(sv, e.i)), h('small', null, ' 行')),
+            h('span', { class: 'dpr-1' }, typeTag(sv), e.extra ? h('span', { class: 'ttag t-xtra' }, '臨時') : null, h('b', null, H.destOf(sv, e.i)), h('small', null, ' 行')),
             h('span', { class: 'dpr-2' }, h('i', { style: `background:${sv.color || '#5d7d70'}` }), h('span', null, gou || sv.routeName)),
             HK.congChip ? h('span', { class: 'dpr-3' }, HK.congChip(H, sv, e.base, e.i)) : null),
           h('span', { class: 'dpr-p' }, stop && stop.platformName ? `${stop.platformName}番線` : null),

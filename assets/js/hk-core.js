@@ -195,6 +195,24 @@
       }
       return actAt(epochS);
     };
+    /* 2.29.0：臨時增班（ATOS 1.20.0）。sc.temp＝視窗，sc.base＝不含臨時增班的原時段；視窗內原本不開、現在照開的班次＝臨時。 */
+    const inTempOf = (sc, epochS) => {
+      if (!sc || !sc.temp || !sc.temp.length) return false;
+      const d0 = dayIdxOf(epochS);
+      for (const x of sc.temp) for (let k = -1; k <= 0; k++) {
+        const di = d0 + k;
+        if (x.date && !appliesOn({ days: x.date }, di)) continue;
+        const s = di * DAY - off + x.s * 60, e = (x.e > x.s ? di : di + 1) * DAY - off + x.e * 60;
+        if (epochS >= s && epochS < e) return true;
+      }
+      return false;
+    };
+    const runsWith = (m, a, raw) => {
+      if (a === 'recall') return false;
+      const n = N[a] || 1; if (n === 1 && a !== 'midday') return true;
+      const i = m.get(raw); if (i == null) return true;
+      return a === 'midday' ? i % 3 !== 0 : i % n === 0;
+    };
     /* 收車區間；首末班只看「時間最長的那一次收車」（較短的不算分界） */
     const recallIv = (from, to) => {
       const pts = [from, to];
@@ -231,6 +249,16 @@
         const i = m.get(raw); if (i == null) return true;
         return a === 'midday' ? i % 3 !== 0 : i % n === 0;
       },
+      /** 2.29.0：這一班是不是臨時增班才開的。 */
+      extra(depotId, raw, epochS) {
+        const m = rankOf[depotId], sc = DEPOT_SCHED[String(depotId)]; if (!m || !inTempOf(sc, epochS)) return false;
+        const o = DEPOT_PLAN[String(depotId)];
+        if (o && o.since && epochS >= Math.floor(o.since / 1000) && epochS < (o.until ? Math.floor(o.until / 1000) : Infinity)) return false;
+        if (!runsWith(m, depotActAt(String(depotId), epochS), raw)) return false;
+        const base = sc.base || [];
+        const h = base.length ? ruleHitIn(base.slice().sort((a, b) => a.m - b.m), epochS) : null;
+        return !runsWith(m, h ? h[0].act : actAt(epochS), raw);
+      },
       current(nowS) { return actAt(nowS != null ? nowS : Math.floor(Date.now() / 1000)); },
     };
   }
@@ -243,6 +271,7 @@
       has: core.has,
       /** raw：UTC 一天秒數的發車時刻；rel：這一班相對於「今天 0:00」的秒數（含跨日）。 */
       runs: (depotId, raw, rel) => core.runs(depotId, raw, midnight + rel),
+      extra: (depotId, raw, rel) => core.extra(depotId, raw, midnight + rel),
       current: () => core.current(nowS),
       /** 1.0.4：主要收車（最長那次）相對於「今天 0:00」的秒數區間，給首末班判斷用。 */
       recallsRel: () => core.mainRecalls(nowS).map(iv => [iv[0] - midnight, iv[1] - midnight]),
@@ -429,9 +458,10 @@
     for (let day = -1; day <= 2; day++) {
       for (const sv of svcs) {
         for (const D of sv.depot.departures) {
-          if (DP && !DP.runs(sv.depot.id, (((D - CFG.tzOffsetSec) % DAY) + DAY) % DAY, D + day * DAY)) continue;   // 調度：離峰・深夜・收車時停發的班次
-          const base = D + day * DAY, ti = trips.length;
-          trips.push({ sv, base });
+          const rawD = (((D - CFG.tzOffsetSec) % DAY) + DAY) % DAY;
+          if (DP && !DP.runs(sv.depot.id, rawD, D + day * DAY)) continue;   // 調度：離峰・深夜・收車時停發的班次
+          const base = D + day * DAY, ti = trips.length, extra = !!(DP && DP.extra(sv.depot.id, rawD, base));
+          trips.push({ sv, base, extra });
           const st = sv.stops;
           for (let i = 0; i < st.length - 1; i++) {
             if (st[i].pax === false) continue;
@@ -440,7 +470,7 @@
           if (day >= 0 && day <= 1) for (let i = 0; i < st.length - 1; i++) {
             if (st[i].pax === false) continue;
             const k = st[i].station; if (!events.has(k)) events.set(k, []);
-            events.get(k).push({ t: base + st[i].dep, sv, i, base });
+            events.get(k).push({ t: base + st[i].dep, sv, i, base, extra });
           }
         }
       }

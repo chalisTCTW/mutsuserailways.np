@@ -239,9 +239,9 @@
     for (let hr = lo; hr <= hi; hr++) {
       const es = (rows.get(hr) || []).sort((a, b) => a.t - b.t);
       body.append(h('tr', { class: hr === nowH ? 'now' : null }, h('th', { class: 'h', scope: 'row' }, String(hr)),
-        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('button', { type: 'button', class: 'dep' + (e === nextE ? ' nx' : '') + (e.t < nowS ? ' gone' : ''), style: !m && multi && e.sv.color ? `box-shadow:inset 0 -3px 0 ${e.sv.color}` : null, title: `${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行`, onclick: () => HKc.trainSheet && HKc.trainSheet(H, e) }, m ? h('b', { class: 'mk ' + e.sv.tcls, style: mkStyle(e.sv) }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null, e === nextE ? h('i', { class: 'nxl' }, '次') : null); }))));
+        h('td', { class: 'm' }, es.map(e => { const mn = Math.floor((e.t % 3600) / 60); const m = typeMark(e.sv); return h('button', { type: 'button', class: 'dep' + (e === nextE ? ' nx' : '') + (e.t < nowS ? ' gone' : '') + (e.extra ? ' xtra' : ''), style: !m && multi && e.sv.color ? `box-shadow:inset 0 -3px 0 ${e.sv.color}` : null, title: `${e.extra ? '【臨時】' : ''}${e.sv.routeName}${H.gouOf(e.sv, e.base) ? ' ' + H.gouOf(e.sv, e.base) : ''} ${H.destOf(e.sv, e.i)}行`, onclick: () => HKc.trainSheet && HKc.trainSheet(H, e) }, m ? h('b', { class: 'mk ' + e.sv.tcls, style: mkStyle(e.sv) }, m) : null, String(mn).padStart(2, '0'), g.dests.size > 1 ? h('sup', null, mark.get(H.destOf(e.sv, e.i))) : null, e === nextE ? h('i', { class: 'nxl' }, '次') : null, e.extra ? h('i', { class: 'xtl' }, '臨') : null); }))));
     }
-    const dl = g.dests.size > 1 ? h('div', { class: 'tlegend' }, dests.map(dn => h('span', null, `${mark.get(dn)}＝${dn}行`))) : null;
+    const dl = g.dests.size > 1 || g.evs.some(e => e.extra) ? h('div', { class: 'tlegend' }, g.dests.size > 1 ? dests.map(dn => h('span', null, `${mark.get(dn)}＝${dn}行`)) : null, g.evs.some(e => e.extra) ? h('span', null, h('i', { class: 'xtl', style: 'position:static' }, '臨'), '＝臨時增班') : null) : null;
     return h('div', { style: 'margin-bottom:18px' }, h('table', { class: 'ttable' }, h('thead', null, h('tr', null, h('th', { colspan: 2 }, g.label))), body), dl);
   }
 

@@ -53,7 +53,7 @@
       busiest >= 0 ? h('p', null, `最擁擠區間：${H.stName(stops[busiest].station)} → ${H.stName(stops[busiest + 1].station)}（約 ${cg.p[busiest]}%）`) : null) : null;
     const panel = h('div', { class: 'ts-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': '列車詳細' },
       h('header', { style: `--rc:${color};--ri:${ink}` },
-        h('div', { class: 'ts-hl' }, HK.typeTag(sv), h('span', null, gou || sv.routeName)),
+        h('div', { class: 'ts-hl' }, HK.typeTag(sv), ev.extra ? h('span', { class: 'ttag t-xtra' }, '臨時') : null, h('span', null, gou || sv.routeName)),
         h('h2', null, dest, h('small', null, ' 行')),
         h('p', null, `${H.stName(stops[here].station)} ${HK.hm(T(here))} 發 → ${H.stName(last.station)} ${HK.hm(A(stops.length - 1))} 到`),
         h('button', { type: 'button', class: 'ts-x', 'aria-label': '關閉', onclick: close }, '×')),

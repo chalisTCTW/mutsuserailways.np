@@ -1026,6 +1026,9 @@ header.sh .gnav li.admin a { padding: 6px 10px; }
 .ttable button.dep.gone { opacity: .45; }
 .ttable button.dep.nx { outline: 2px solid #cf3b2c; background: #fff; }
 .ttable .nxl { position: absolute; top: -9px; right: -5px; font: 700 9px/1.3 var(--font); font-style: normal; background: #cf3b2c; color: #fff; padding: 0 3px; border-radius: 3px; }
+.ttable .xtl, .tlegend .xtl { position: absolute; bottom: -8px; right: -5px; font: 700 9px/1.3 var(--font); font-style: normal; background: #7a4fd0; color: #fff; padding: 0 3px; border-radius: 3px; }
+.ttable .dep.xtra { outline: 1px dashed #7a4fd0; outline-offset: -1px; }
+.ttag.t-xtra { background: #7a4fd0; border-color: #7a4fd0; color: #fff; }
 
 .ts-sheet b, .ts-sheet h2, .dpr b { font-weight: 700; }
 .cg-mini { flex-wrap: nowrap; }
